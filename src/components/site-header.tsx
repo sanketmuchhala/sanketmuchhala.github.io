@@ -8,10 +8,8 @@ import { ThemeToggle } from "./theme-toggle";
 const nav: NavItem[] = [
   { label: "Building", href: "/building/" },
   { label: "Projects", href: "/projects/" },
-  { label: "Certifications", href: "/certifications/" },
   { label: "Writing", href: "/writing/" },
-  { label: "Terminal", href: "/terminal/" },
-  { label: "Skill Map", href: "/skill-map/" },
+  { label: "Experience", href: "/experience/" },
 ];
 
 /** Opens the keyboard jump list; QuickJump listens for this event. */

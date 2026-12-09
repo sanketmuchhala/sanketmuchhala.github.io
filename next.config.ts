@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  // Inlined at build time, so the server HTML and the browser agree on
+  // where "Present" ends on the experience timeline.
+  env: { BUILD_MONTH: new Date().toISOString().slice(0, 7) },
   turbopack: {
     rules: {
       "*.css": {

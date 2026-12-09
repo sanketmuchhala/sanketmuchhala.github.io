@@ -23,7 +23,13 @@ export const metadata: Metadata = {
       .trim(),
   },
   robots: { index: true, follow: true },
-  icons: { apple: "/apple-touch-icon.png" },
+  // Setting `icons` replaces the automatic app/icon.png tag, so the
+  // favicon has to be listed here too.
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {

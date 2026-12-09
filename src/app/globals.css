@@ -161,3 +161,10 @@ body {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* Editorial accent face: the lone serif italic in a sans column. */
+.font-serif-accent {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.005em;
+}

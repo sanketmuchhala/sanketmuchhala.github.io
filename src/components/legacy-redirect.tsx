@@ -5,7 +5,7 @@
  */
 export function LegacyRedirect({ to }: { to: string }) {
   return (
-    <main id="main" className="mx-auto w-full max-w-2xl px-6 py-16 sm:py-20">
+    <main id="main" className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-20">
       <meta httpEquiv="refresh" content={`0; url=${to}`} />
       <p className="text-sm text-secondary">
         This page has moved.{" "}

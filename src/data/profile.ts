@@ -17,8 +17,8 @@ export const profile = {
   role: "AI/ML Engineer",
   location: "New York, USA",
   intro: [
-    "I'm an AI/ML engineer who builds applied AI systems: LLM and agent workflows, decision pipelines, and the practical tools around them.",
-    "Most of my work lives at the line between a model and a real process, where outputs need to be grounded, measurable, and reviewable by people.",
+    "I'm an AI/ML engineer who builds *applied AI systems*: LLM and agent workflows, decision pipelines, and the practical tools around them.",
+    "Most of my work lives *at the line between a model and a real process*, where outputs need to be grounded, measurable, and reviewable by people.",
   ],
   email: "sanketmuchhala1@gmail.com",
   links: {

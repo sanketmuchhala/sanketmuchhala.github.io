@@ -119,7 +119,11 @@ export function QuickJump() {
       }
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("sm:open-jump", open);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("sm:open-jump", open);
+    };
   }, [open]);
 
   function onInputKey(e: React.KeyboardEvent<HTMLInputElement>) {

@@ -40,7 +40,7 @@ export default async function WritingPage({ params }: PageProps<"/blogs/[slug]">
   );
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-2xl outline-none px-6 py-16 sm:py-20">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl outline-none px-6 py-16 sm:py-20">
       <article>
         <header className="space-y-3 border-b border-border pb-6">
           <Link

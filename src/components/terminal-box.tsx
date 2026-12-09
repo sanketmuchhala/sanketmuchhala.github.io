@@ -52,6 +52,20 @@ function runCommand(input: string): string[] {
   }
 }
 
+/** Help rows ("  name   description") get the name in green. */
+function Line({ text }: { text: string }) {
+  const row = /^ {2}(\S+(?: \[\w+\])?)(\s+)(.*)$/.exec(text);
+  if (!row) return <p className="whitespace-pre-wrap break-words">{text}</p>;
+  return (
+    <p className="whitespace-pre-wrap break-words">
+      {"  "}
+      <span className="text-accent">{row[1]}</span>
+      {row[2]}
+      {row[3]}
+    </p>
+  );
+}
+
 export function TerminalBox() {
   const [entries, setEntries] = useState<Entry[]>([
     {
@@ -99,11 +113,14 @@ export function TerminalBox() {
   return (
     <section
       aria-label="Portfolio terminal"
-      className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm"
+      className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm sm:flex-1"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="size-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-accent" />
+          </span>
           <span className="font-mono text-xs text-secondary">portfolio://shell</span>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
@@ -114,7 +131,7 @@ export function TerminalBox() {
       <div
         ref={outputRef}
         aria-live="polite"
-        className="h-[min(52vh,26rem)] min-h-64 space-y-4 overflow-y-auto px-4 py-4 font-mono text-xs leading-6 sm:px-5"
+        className="h-80 min-h-0 space-y-4 overflow-y-auto sm:h-auto sm:flex-1 px-4 py-4 font-mono text-xs leading-6 sm:px-5"
         onClick={() => inputRef.current?.focus()}
       >
         {entries.map((entry, index) => (
@@ -127,7 +144,7 @@ export function TerminalBox() {
             ) : null}
             <div className="text-secondary">
               {entry.output.map((line, lineIndex) => (
-                <p key={`${line}-${lineIndex}`} className="break-words">{line}</p>
+                <Line key={`${line}-${lineIndex}`} text={line} />
               ))}
             </div>
           </div>
@@ -152,7 +169,7 @@ export function TerminalBox() {
               }
             }}
             aria-label="Enter a terminal command"
-            className="min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-muted"
+            className="min-w-0 flex-1 bg-transparent text-primary caret-accent outline-none placeholder:text-muted"
             placeholder="Type a command…"
           />
           <button type="submit" className="sr-only">Run command</button>
@@ -169,7 +186,7 @@ export function TerminalBox() {
               setValue(command);
               inputRef.current?.focus();
             }}
-            className="transition-colors hover:text-primary"
+            className="rounded-md border border-border px-2 py-0.5 transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
           >
             {command}
           </button>

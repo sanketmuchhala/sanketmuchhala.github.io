@@ -43,7 +43,10 @@ function runCommand(input: string): string[] {
         "Python · TypeScript · SQL · PyTorch · TensorFlow · RAG · Cloud infrastructure",
       ];
     case "contact":
-      return ["Email  sanketmuchhala@gmail.com", "GitHub github.com/sanketmuchhala"];
+      return [
+        `Email  ${profile.email}`,
+        `GitHub ${profile.links.github.replace(/^https?:\/\//, "")}`,
+      ];
     default:
       return [`command not found: ${command}. Type “help” to see available commands.`];
   }

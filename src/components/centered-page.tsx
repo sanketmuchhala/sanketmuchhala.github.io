@@ -1,27 +1,34 @@
 import type { ReactNode } from "react";
 
 /**
- * Page body that sits in the vertical center of the space between header
- * and footer. Long content (e.g. the project index) simply grows from the
- * top, because my-auto only centers when there is room to spare.
+ * The one page body every route uses. On screens with room, its height is
+ * fixed to --page-h (see globals.css), so the header, title row, and footer
+ * land in the same place on every page; content fits inside it, and a
+ * section's own list scrolls if it ever runs long. Smaller screens fall
+ * back to natural height.
  */
 export function CenteredPage({
   children,
-  compact = false,
+  center = false,
 }: {
   children: ReactNode;
-  /** Less vertical padding, for pages that need the room. */
-  compact?: boolean;
+  /** Center the content inside the frame (the home intro); pages with a
+   *  title row keep it at the top so titles line up across pages. */
+  center?: boolean;
 }) {
   return (
     <main
       id="main"
       tabIndex={-1}
-      className={`mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 outline-none ${
-        compact ? "py-6 sm:py-8" : "py-16 sm:py-20"
-      }`}
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 py-8 outline-none"
     >
-      <div className="page-enter my-auto w-full">{children}</div>
+      <div
+        className={`page-enter page-frame flex w-full flex-col sm:my-auto ${
+          center ? "justify-center" : ""
+        }`}
+      >
+        {children}
+      </div>
     </main>
   );
 }

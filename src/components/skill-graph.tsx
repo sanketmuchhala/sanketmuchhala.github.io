@@ -633,7 +633,15 @@ export function SkillGraph({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const resizeObserver = new ResizeObserver(resize);
+    // Until the visitor pans or zooms, keep the camera fitted to the box,
+    // which settles its final height only after first layout.
+    let userMoved = false;
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (userMoved) return;
+      if (ui.current.story) fitBounds(ui.current.story.ids, 48);
+      else fitBounds(computeVisible(ui.current));
+    });
     resizeObserver.observe(wrap);
     resize();
 
@@ -713,6 +721,7 @@ export function SkillGraph({
         const dy = sy - drag.sy;
         if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
         if (drag.moved) {
+          userMoved = true;
           state.target.cx -= dx / state.cam.k;
           state.target.cy -= dy / state.cam.k;
           state.cam.cx -= dx / state.cam.k;
@@ -763,6 +772,7 @@ export function SkillGraph({
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      userMoved = true;
       const rect = canvas.getBoundingClientRect();
       const sx = e.clientX - rect.left;
       const sy = e.clientY - rect.top;
@@ -999,7 +1009,7 @@ export function SkillGraph({
   const filterLabel = (id: FilterId) => filters.find((f) => f.id === id)!.label.toLowerCase();
 
   return (
-    <section aria-labelledby="skill-map-heading">
+    <section aria-labelledby="skill-map-heading" className="flex h-full min-h-0 flex-col">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-3">
         <h1 id="skill-map-heading" className="text-sm font-medium text-primary">
           Skill Map
@@ -1041,7 +1051,7 @@ export function SkillGraph({
         </div>
       </div>
 
-      <div className="relative mt-4 grid h-[34rem] grid-rows-[minmax(0,1fr)_13rem] overflow-hidden rounded-lg border border-border sm:h-[24.5rem] sm:grid-cols-[minmax(0,1fr)_15.5rem] sm:grid-rows-1">
+      <div className="relative mt-5 grid h-[34rem] grid-rows-[minmax(0,1fr)_13rem] overflow-hidden rounded-lg border border-border sm:h-[var(--figure-h)] sm:grid-cols-[minmax(0,1fr)_15.5rem] sm:grid-rows-1">
         <div ref={wrapRef} className="relative min-h-0 min-w-0">
           <canvas
             ref={canvasRef}

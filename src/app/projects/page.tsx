@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <CenteredPage compact>
+    <CenteredPage>
       <ProjectsView />
     </CenteredPage>
   );

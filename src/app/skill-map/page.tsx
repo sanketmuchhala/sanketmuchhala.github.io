@@ -46,7 +46,7 @@ export default async function SkillMapPage() {
     day: "numeric",
   });
   return (
-    <CenteredPage compact>
+    <CenteredPage>
       <SkillGraph data={data} generated={generated}>
         <SemanticIndex data={data} />
       </SkillGraph>

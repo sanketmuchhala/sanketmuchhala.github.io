@@ -121,6 +121,49 @@ body {
   min-height: 76dvh;
 }
 
+/* One page size for the whole site. On screens with room for it, every
+   page body is exactly --page-h tall, so the header, the section title,
+   and the footer sit in the same place on every page. It steps down for
+   shorter windows; below 640px wide or 660px tall, pages take their natural
+   height and scroll. --figure-h is what a page's main figure gets after
+   the section title row, and --signal-h sizes the home header graphic. */
+:root {
+  --figure-h: 24.5rem;
+  --signal-h: 10rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --signal-h: 13rem;
+  }
+}
+@media (min-width: 640px) and (min-height: 660px) {
+  :root {
+    --page-h: 25rem;
+    --signal-h: 5.5rem;
+  }
+}
+@media (min-width: 640px) and (min-height: 741px) {
+  :root {
+    --page-h: 28rem;
+    --signal-h: 8rem;
+  }
+}
+@media (min-width: 640px) and (min-height: 861px) {
+  :root {
+    --page-h: 32.5rem;
+    --signal-h: 13rem;
+  }
+}
+@media (min-width: 640px) and (min-height: 660px) {
+  :root {
+    /* Section title row (2.0625rem) plus its gap (1.25rem). */
+    --figure-h: calc(var(--page-h) - 3.3125rem);
+  }
+  .page-frame {
+    height: var(--page-h);
+  }
+}
+
 /* Language colors for the project wave view. Four fixed slots; everything
    else folds into Other. */
 :root,

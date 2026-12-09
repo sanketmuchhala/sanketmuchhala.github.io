@@ -47,7 +47,7 @@ export function Intro() {
   return (
     <section aria-label="Introduction" className="space-y-8">
       <div>
-        <div className="h-40 w-full sm:h-52">
+        <div className="h-[var(--signal-h)] w-full">
           <SignalField onReadout={onReadout} />
         </div>
         {/* Instrument strip: coordinates on the left, index tick on the right. */}

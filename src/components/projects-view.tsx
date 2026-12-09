@@ -10,7 +10,7 @@ type View = "wave" | "list";
 export function ProjectsView() {
   const [view, setView] = useState<View>("wave");
   return (
-    <section id="projects" aria-labelledby="projects-heading">
+    <section id="projects" aria-labelledby="projects-heading" className="flex h-full min-h-0 flex-col">
       <div className="flex items-baseline justify-between border-b border-border pb-3">
         <h1 id="projects-heading" className="text-sm font-medium text-primary">
           Projects
@@ -31,7 +31,13 @@ export function ProjectsView() {
           ))}
         </div>
       </div>
-      {view === "wave" ? <ProjectWave /> : <ProjectIndex />}
+      {view === "wave" ? (
+        <ProjectWave />
+      ) : (
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <ProjectIndex />
+        </div>
+      )}
     </section>
   );
 }

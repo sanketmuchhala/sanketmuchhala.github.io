@@ -16,7 +16,11 @@ export function Section({ id, index, level = 2, title, meta, children }: Section
   const headingId = `${id}-heading`;
   const Heading = level === 1 ? "h1" : "h2";
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-8">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="flex h-full min-h-0 scroll-mt-8 flex-col"
+    >
       <div className="flex items-baseline gap-3 border-b border-border pb-3">
         {index !== undefined ? (
           <span
@@ -35,7 +39,8 @@ export function Section({ id, index, level = 2, title, meta, children }: Section
           </span>
         ) : null}
       </div>
-      {children}
+      {/* Fills the page frame; a long list scrolls here, never the page. */}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
     </section>
   );
 }

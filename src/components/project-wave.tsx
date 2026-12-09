@@ -319,7 +319,9 @@ export function ProjectWave() {
       <div
         aria-hidden="true"
         className={
-          vertical ? "flex h-full flex-col" : `flex items-center ${focus ? "h-12" : "h-24 sm:h-28"}`
+          vertical
+            ? "flex h-full flex-col"
+            : `flex items-center ${focus ? "h-12" : "h-24 sm:h-[calc(var(--figure-h)-17.5rem)]"}`
         }
       >
         {timeline.map((p, i) => {
@@ -466,7 +468,7 @@ export function ProjectWave() {
 
       {vertical ? (
         // The spine: two-digit years on the left, bars on the right, full panel height.
-        <div className="grid h-[24.5rem] grid-cols-[1.5rem_minmax(0,1fr)] gap-1">
+        <div className="grid h-[var(--figure-h)] grid-cols-[1.5rem_minmax(0,1fr)] gap-1">
           <div className="relative font-mono text-[9px] text-muted tabular-nums" aria-hidden="true">
             {yearMarks.map((m) => (
               <span key={m.year} className="absolute left-0" style={{ top: `${(m.at / BAR_COUNT) * 100}%` }}>
@@ -595,7 +597,7 @@ function ProjectDetail({
     <section
       aria-label={`${project.name} details`}
       className={`flex flex-col rounded-lg border border-border bg-surface px-5 py-4 ${
-        vertical ? "h-[24.5rem]" : "mt-3"
+        vertical ? "h-[var(--figure-h)]" : "mt-3"
       }`}
     >
       <div className="flex items-center justify-between gap-3">

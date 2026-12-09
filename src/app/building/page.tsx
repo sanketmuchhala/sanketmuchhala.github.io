@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function BuildingPage() {
   return (
-    <CenteredPage compact>
+    <CenteredPage>
       <Section id="building" title="Building" level={1} meta={`${building.length} in progress`}>
         <BuildingList />
       </Section>

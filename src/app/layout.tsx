@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col justify-center">
+      <body className="flex min-h-dvh flex-col justify-start sm:justify-center">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

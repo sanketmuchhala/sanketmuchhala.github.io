@@ -10,7 +10,7 @@ const nav: NavItem[] = [
   { label: "Projects", href: "/projects/" },
   { label: "Certifications", href: "/certifications/" },
   { label: "Writing", href: "/writing/" },
-  { label: "Terminal", href: profile.links.terminal, external: true },
+  { label: "Terminal", href: "/terminal/" },
   { label: "Skill Map", href: "/skill-map/" },
 ];
 

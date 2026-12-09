@@ -22,6 +22,7 @@ function buildItems(): JumpItem[] {
     { label: "Building", hint: "page", href: "/building/" },
     { label: "Projects", hint: "page", href: "/projects/" },
     { label: "Certifications", hint: "page", href: "/certifications/" },
+    { label: "Terminal", hint: "page", href: "/terminal/" },
     { label: "Writing", hint: "page", href: "/writing/" },
     { label: "Interactive spaces", hint: "page", href: "/spaces/" },
     {

@@ -405,3 +405,17 @@ body {
     animation: none;
   }
 }
+/* Error and warning text in the terminal, GitHub's own danger / attention
+   inks: AA on both the light and the dark terminal screen. */
+.mac-error {
+  color: #cf222e;
+}
+.mac-warning {
+  color: #9a6700;
+}
+[data-theme="dark"] .mac-error {
+  color: #ff7b72;
+}
+[data-theme="dark"] .mac-warning {
+  color: #d29922;
+}

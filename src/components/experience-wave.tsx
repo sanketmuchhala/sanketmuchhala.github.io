@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { timelineEntries, type TimelineEntry } from "@/data/experience";
 import { certifications, type Certification } from "@/data/certifications";
 import { ArrowUpRight } from "./icons";
+import { ExperienceGraph } from "./experience-graph";
 
 /** Bars on either side that rise with the cursor. */
 const SPREAD = 2.2;
@@ -310,6 +311,8 @@ export function ExperienceWave() {
         </span>
         <span className="hidden sm:inline">{pinned ? "· esc to unpin" : "· click to pin a month"}</span>
       </p>
+
+      <ExperienceGraph />
 
       <Caption key={month} entries={current} certs={certsThatYear} />
     </figure>

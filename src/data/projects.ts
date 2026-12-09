@@ -267,6 +267,298 @@ export const projects: Project[] = [
     highlight:
       "120+ real airports, degrees of separation, top hubs, airline filters, and a simulator that knocks out a hub to show how failures cascade.",
   },
+  {
+    id: "claudos",
+    name: "ClaudOS",
+    summary:
+      "A fully functional macOS desktop simulator in the browser: windows, dock, Finder, and system apps in vanilla JavaScript.",
+    category: "web",
+    year: 2024,
+    domain: "Desktop sim",
+    live: "https://sanketmuchhala.com/claudos/",
+    repo: "https://github.com/sanketmuchhala/claudos",
+    stack: ["JavaScript", "CSS", "UI/UX"],
+    highlight:
+      "Complete window management, a working dock and Finder, and authentic macOS UI/UX built with no framework at all.",
+  },
+  {
+    id: "get-to-know-me-bot",
+    name: "Get to Know Me Bot",
+    summary:
+      "Resume-grounded RAG chatbot that answers natural-language questions about my background, skills, and experience.",
+    category: "ai",
+    year: 2026,
+    domain: "RAG",
+    repo: "https://github.com/sanketmuchhala/get-to-know-me-bot",
+    stack: ["Python", "LangChain", "ChromaDB", "Gemini"],
+    highlight:
+      "Recruiters and collaborators ask plain questions; retrieval grounds every answer in the resume with cited chunks.",
+  },
+  {
+    id: "agentic-system-patterns",
+    name: "Agentic System Patterns",
+    summary:
+      "Reference implementation for production-grade agents: reasoning separated from tool execution, persistent graph memory, ADRs.",
+    category: "ai",
+    year: 2026,
+    domain: "Agents",
+    repo: "https://github.com/sanketmuchhala/agentic-system-patterns",
+    stack: ["Python", "GraphRAG", "Mermaid"],
+    highlight:
+      "Documents the architecture decisions behind durable agent state instead of demo-grade prompt chains.",
+  },
+  {
+    id: "mirofish-api-server",
+    name: "Mirofish API Server",
+    summary:
+      "Monetized prediction API on the MiroFish swarm engine: diverse AI agents debate and collectively predict outcomes.",
+    category: "ai",
+    year: 2024,
+    domain: "API",
+    repo: "https://github.com/sanketmuchhala/mirofish-api-server",
+    stack: ["Python", "FastAPI", "Web3", "Docker"],
+    highlight:
+      "Multi-agent simulations with a paid API surface, built on the upstream swarm-prediction engine.",
+  },
+  {
+    id: "ai-slop-detector",
+    name: "AI Slop Detector",
+    summary:
+      "AI-vs-human text classifier with training, evaluation, and inference APIs for browser and server deployment.",
+    category: "ai",
+    year: 2024,
+    domain: "NLP",
+    repo: "https://github.com/sanketmuchhala/ai-slop-detector-model",
+    stack: ["Python", "FastAPI", "NLP"],
+    highlight:
+      "REST endpoints for real-time classification, with the full train/eval pipeline in the repo.",
+  },
+  {
+    id: "rag-search-engine",
+    name: "RAG Search Engine",
+    summary:
+      "Multi-source question answering with GPT-3, LangChain, FAISS vector search, and PDF chunking.",
+    category: "ai",
+    year: 2024,
+    domain: "Search",
+    live: "https://filechatai-production.up.railway.app/",
+    repo: "https://github.com/sanketmuchhala/FileChatAI",
+    stack: ["GPT-3", "LangChain", "FAISS", "Python"],
+    highlight:
+      "Chat with documents: chunking, embeddings, and retrieval tuned for contextually relevant answers.",
+  },
+  {
+    id: "deepseek-r1-rag",
+    name: "RAG with DeepSeek-R1",
+    summary:
+      "Hands-on retrieval-augmented generation pipeline built around the DeepSeek-R1 model.",
+    category: "ai",
+    year: 2024,
+    domain: "RAG",
+    repo: "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+    stack: ["DeepSeek-R1", "LangChain", "FAISS", "Transformers"],
+    highlight:
+      "Jupyter-native experiments in vector search optimization and context-length management with open models.",
+  },
+  {
+    id: "ai-study-buddy",
+    name: "AI Study Buddy",
+    summary:
+      "Learning assistant with spaced repetition, adaptive recommendations, and interview-prep coaching.",
+    category: "ai",
+    year: 2025,
+    domain: "Education",
+    repo: "https://github.com/sanketmuchhala/AIStudyBuddy",
+    stack: ["React", "TypeScript", "TailwindCSS"],
+    highlight:
+      "Cognitive-science-backed scheduling that adapts study plans to retention signals.",
+  },
+  {
+    id: "ai-system-design-generator",
+    name: "AI System Design Generator",
+    summary:
+      "Turns natural-language system descriptions into architecture diagrams and technical documentation.",
+    category: "ai",
+    year: 2025,
+    domain: "Dev tools",
+    live: "https://sanketmuchhala.com/AI-System-Design-Generator/",
+    repo: "https://github.com/sanketmuchhala/AI-System-Design-Generator",
+    stack: ["Python", "Diagram Generation", "LLMs"],
+    highlight:
+      "Pattern-recognition pipeline that renders diagrams plus docs from a plain prompt.",
+  },
+  {
+    id: "ai-resume-customizer",
+    name: "AI Resume Customizer",
+    summary:
+      "Tailors a resume to a job posting with the Gemini API, multi-format parsing, and client-side PDF generation.",
+    category: "web",
+    year: 2025,
+    domain: "Dev tools",
+    live: "https://sanketmuchhala.com/Customize-Resume/",
+    repo: "https://github.com/sanketmuchhala/Customize-Resume",
+    stack: ["JavaScript", "Gemini API", "PDF.js"],
+    highlight:
+      "Everything runs in the browser: parsing, AI rewriting, and PDF export with no server.",
+  },
+  {
+    id: "ai-job-application-agent",
+    name: "AI Job Application Agent",
+    summary:
+      "Job-application automation with DeepSeek integration for semantic field matching and contextual responses.",
+    category: "ai",
+    year: 2025,
+    domain: "Automation",
+    repo: "https://github.com/sanketmuchhala/ApplicationAgent",
+    stack: ["Python", "DeepSeek", "MCP Protocol"],
+    highlight:
+      "Ultra-low-cost semantic form filling from a resume context, exposed through MCP.",
+  },
+  {
+    id: "linkedin-assistant",
+    name: "LinkedIn Assistant",
+    summary:
+      "Content creation, networking automation, and profile optimization driven by NLP.",
+    category: "ai",
+    year: 2025,
+    domain: "Automation",
+    repo: "https://github.com/sanketmuchhala/Linkedin-Assistant",
+    stack: ["Python", "JavaScript", "LinkedIn API"],
+    highlight:
+      "Generates posts and outreach that adapt to a professional voice instead of sounding templated.",
+  },
+  {
+    id: "linkedin-connections",
+    name: "LinkedIn Connections",
+    summary:
+      "Network analysis that maps connections to job opportunities and suggests warm introduction paths.",
+    category: "ai",
+    year: 2024,
+    domain: "Network analysis",
+    repo: "https://github.com/sanketmuchhala/Linkedin-Connections",
+    stack: ["Python", "NetworkX", "NLP"],
+    highlight:
+      "Graph analytics over your own export: who to reach out to for which role, and through whom.",
+  },
+  {
+    id: "jd-keyword-extractor",
+    name: "Job Description Keyword Extractor",
+    summary:
+      "Extracts and categorizes skills and requirements from job descriptions using spaCy, NLTK, and BERT.",
+    category: "ai",
+    year: 2024,
+    domain: "NLP",
+    repo: "https://github.com/sanketmuchhala/jobfit",
+    stack: ["Python", "spaCy", "BERT", "FastAPI"],
+    highlight:
+      "Skill-relevance ranking that survives domain-specific terminology and contextual ambiguity.",
+  },
+  {
+    id: "house-price-ml-pipeline",
+    name: "House Price ML Pipeline",
+    summary:
+      "End-to-end real-estate price prediction: feature engineering, automated model selection, deployment automation.",
+    category: "ai",
+    year: 2025,
+    domain: "ML engineering",
+    repo: "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+    stack: ["Python", "Scikit-learn", "MLflow", "Docker"],
+    highlight:
+      "MLflow-tracked experiments and a containerized path from training to serving.",
+  },
+  {
+    id: "regional-impact-of-patents",
+    name: "Regional Impact of Patents",
+    summary:
+      "Patent-data analysis of regional innovation patterns and economic impact with BART-based classification.",
+    category: "ai",
+    year: 2024,
+    domain: "Data science",
+    repo: "https://github.com/sanketmuchhala/Project-Patent-Classification",
+    stack: ["Python", "BART", "GeoPandas"],
+    highlight:
+      "Geospatial correlation of innovation output against economic indicators by region.",
+  },
+  {
+    id: "game-analytics",
+    name: "Live Chat and Gameplay Correlation",
+    summary:
+      "Research on how live-chat activity correlates with player performance across Valorant livestreams.",
+    category: "ai",
+    year: 2024,
+    domain: "Data science",
+    repo: "https://github.com/sanketmuchhala/game-analytics",
+    stack: ["Python", "Pandas", "YouTube API"],
+    highlight:
+      "200+ hours of stream data: chat sentiment and volume against in-match outcomes.",
+  },
+  {
+    id: "care-coordination",
+    name: "Care Coordination Healthcare",
+    summary:
+      "Analysis of rural vs urban healthcare disparities: cost structures, availability, and Medicare payments.",
+    category: "ai",
+    year: 2024,
+    domain: "Data science",
+    repo: "https://github.com/sanketmuchhala/care-coordination",
+    stack: ["Python", "Statistical Analysis", "Pandas"],
+    highlight:
+      "Disparity frameworks with significance testing across small-population regions.",
+  },
+  {
+    id: "superstore-dashboard",
+    name: "Superstore Sales Dashboard",
+    summary:
+      "Interactive R Shiny dashboard for Superstore sales with forecasting and drill-down visualizations.",
+    category: "web",
+    year: 2024,
+    domain: "BI",
+    live: "https://sanketmuchhala.shinyapps.io/project/",
+    repo: "https://github.com/sanketmuchhala/Superstore-Sales-Management-Dashboard",
+    stack: ["R", "Shiny", "Time Series"],
+    highlight:
+      "Time-series forecasting and multi-dimensional sales views in a single Shiny app.",
+  },
+  {
+    id: "location-based-file-sharing",
+    name: "Location-Based File Sharing",
+    summary:
+      "Proximity-based file exchange on AWS: files unlock only inside a geographic boundary.",
+    category: "web",
+    year: 2024,
+    domain: "Cloud",
+    live: "https://d3vjtmq7zqrgp7.cloudfront.net/",
+    repo: "https://github.com/sanketmuchhala/ECC-LBFS",
+    stack: ["AWS Lambda", "S3", "Leaflet.js"],
+    highlight:
+      "Geofenced access control with Lambda-backed delivery and a Leaflet picker.",
+  },
+  {
+    id: "tallycart",
+    name: "TallyCart",
+    summary:
+      "Native iOS grocery assistant that tracks per-item spending and learns buying patterns.",
+    category: "web",
+    year: 2024,
+    domain: "iOS",
+    repo: "https://github.com/sanketmuchhala/TallyCart",
+    stack: ["Swift", "SwiftUI", "Core Data"],
+    highlight:
+      "Core Data-backed persistence with spending insights per item and per trip.",
+  },
+  {
+    id: "ruthie-realty",
+    name: "Ruthie Realty",
+    summary:
+      "Client real-estate site with listings, lead capture, and local-search SEO on a custom WordPress theme.",
+    category: "web",
+    year: 2024,
+    domain: "Client work",
+    live: "https://ruthierealty.com/",
+    stack: ["WordPress", "PHP", "SEO"],
+    highlight:
+      "Property search, structured data, and page-speed work aimed at local rankings.",
+  },
 ];
 
 /** Full archive of everything else lives on GitHub. */

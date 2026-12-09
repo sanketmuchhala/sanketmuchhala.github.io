@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-const nav = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Writing", href: "/#writing" },
-  { label: "Skill Map", href: "/skill-map/" },
+const nav: NavItem[] = [
+  { label: "Building", href: "/building/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Certifications", href: "/certifications/" },
+  { label: "Writing", href: "/writing/" },
   { label: "Terminal", href: profile.links.terminal, external: true },
+  { label: "Skill Map", href: "/skill-map/" },
 ];
 
 /** Opens the keyboard jump list; QuickJump listens for this event. */
@@ -22,7 +24,7 @@ export function SiteHeader() {
     <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-5 gap-y-3 px-6 pt-8 sm:pt-12">
       <Link
         href="/"
-        className="text-[15px] font-medium tracking-tight text-primary"
+        className="order-1 text-[15px] font-medium tracking-tight text-primary"
       >
         {profile.name}
       </Link>
@@ -30,21 +32,7 @@ export function SiteHeader() {
         aria-label="Primary"
         className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"
       >
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-secondary">
-          {nav.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                {...(item.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="transition-colors hover:text-primary"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks items={nav} />
       </nav>
       <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0">
         <button

@@ -17,7 +17,7 @@ export function CenteredPage({
     <main
       id="main"
       tabIndex={-1}
-      className={`mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 outline-none ${
+      className={`mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 outline-none ${
         compact ? "py-6 sm:py-8" : "py-16 sm:py-20"
       }`}
     >

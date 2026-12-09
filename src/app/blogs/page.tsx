@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LegacyBlogsPage() {
-  return <LegacyRedirect to="/#writing" />;
+  return <LegacyRedirect to="/writing/" />;
 }

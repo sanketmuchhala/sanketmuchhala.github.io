@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile, spaces } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { building, projects } from "@/data/projects";
 import { writing } from "@/data/writing";
 import { toggleTheme } from "@/lib/theme";
 
@@ -18,10 +18,12 @@ type JumpItem = {
 
 function buildItems(): JumpItem[] {
   return [
-    { label: "Projects", hint: "section", href: "/#projects" },
-    { label: "Interactive spaces", hint: "section", href: "/#spaces" },
-    { label: "Writing", hint: "section", href: "/#writing" },
-    { label: "Certifications", hint: "section", href: "/#certifications" },
+    { label: "Home", hint: "page", href: "/" },
+    { label: "Building", hint: "page", href: "/building/" },
+    { label: "Projects", hint: "page", href: "/projects/" },
+    { label: "Certifications", hint: "page", href: "/certifications/" },
+    { label: "Writing", hint: "page", href: "/writing/" },
+    { label: "Interactive spaces", hint: "page", href: "/spaces/" },
     {
       label: "Toggle theme",
       hint: "action",
@@ -41,10 +43,15 @@ function buildItems(): JumpItem[] {
       href: profile.easterEggs.rtxTracker,
       external: true,
     },
+    ...building.map((p) => ({
+      label: p.name,
+      hint: "building",
+      href: `/building/#${p.id}`,
+    })),
     ...projects.map((p) => ({
       label: p.name,
       hint: "project",
-      href: `/#project-${p.id}`,
+      href: `/projects/#project-${p.id}`,
     })),
     ...spaces.map((s) => ({
       label: s.address,

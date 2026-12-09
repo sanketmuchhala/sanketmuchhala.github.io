@@ -1,4 +1,5 @@
-import { getMarketData, MARKET_SYMBOLS } from "@/lib/market";
+import { MARKET_SYMBOLS } from "@/data/market-symbols";
+import { getMarketData } from "@/lib/market";
 
 /*
  * /api/market/<SYMBOL>.json, one file per prebuilt symbol.

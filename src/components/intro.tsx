@@ -1,9 +1,8 @@
 "use client";
 
 import { profile } from "@/data/profile";
-import { useRef } from "react";
-import { githubContributions } from "@/data/github-contributions";
-import { SignalField, type ContributionDay } from "./signal-field";
+import type { MarketPayload } from "@/lib/market";
+import { MarketPulse } from "./market-pulse";
 
 /**
  * Renders intro copy from data. Segments wrapped in *asterisks* become
@@ -32,48 +31,10 @@ function openDesktop() {
   window.dispatchEvent(new CustomEvent("sm:open-claudos"));
 }
 
-const yearSummary = `${githubContributions.total.toLocaleString("en-US")} contributions · last 12 months`;
-
-function describeDay({ date, count }: ContributionDay) {
-  const label = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  return `${count === 0 ? "No" : count} contribution${count === 1 ? "" : "s"} · ${label}`;
-}
-
-export function Intro() {
-  // Written straight to the DOM: the readout changes per hovered day,
-  // and re-rendering the intro for that would be wasteful.
-  const sigRef = useRef<HTMLSpanElement>(null);
-  const onReadout = (day: ContributionDay | null) => {
-    if (sigRef.current) sigRef.current.textContent = day ? describeDay(day) : yearSummary;
-  };
-
+export function Intro({ market }: { market: MarketPayload }) {
   return (
     <section aria-label="Introduction" className="space-y-8">
-      <div>
-        <SignalField onReadout={onReadout} />
-        {/* Key on the left, the hovered day (or the year's total) on the right. */}
-        <div className="mt-2 flex items-center justify-between gap-4 font-mono text-[10px] tracking-wide text-muted">
-          <span className="hidden items-center gap-1 sm:flex" aria-hidden="true">
-            Less
-            {[0, 1, 2, 3, 4].map((level) => (
-              <span
-                key={level}
-                className="size-2 rounded-[2px]"
-                style={{ backgroundColor: `var(--contrib-${level})` }}
-              />
-            ))}
-            More
-          </span>
-          <span ref={sigRef} className="ml-auto truncate tabular-nums">
-            {yearSummary}
-          </span>
-        </div>
-      </div>
+      <MarketPulse initial={market} />
 
       <div className="space-y-5">
         <p className="font-mono text-xs uppercase tracking-wider text-muted">

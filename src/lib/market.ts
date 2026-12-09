@@ -1,4 +1,5 @@
 import YahooFinance from "yahoo-finance2";
+import { DEFAULT_SYMBOL, MARKET_SYMBOLS, STRIP_SYMBOLS } from "@/data/market-symbols";
 
 /**
  * Intraday market data for the homepage hero, fetched from Yahoo Finance
@@ -38,12 +39,6 @@ export type MarketPayload = {
   generatedAt: string;
 };
 
-/** The ticker strip, in display order. */
-export const STRIP_SYMBOLS = ["NVDA", "SPY", "QQQ", "VIX"] as const;
-/** Extra symbols prebuilt so they can be charted from the command palette. */
-export const EXTRA_SYMBOLS = ["AAPL", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AMD"] as const;
-export const MARKET_SYMBOLS: readonly string[] = [...STRIP_SYMBOLS, ...EXTRA_SYMBOLS];
-export const DEFAULT_SYMBOL = "NVDA";
 
 const INDEXES = new Set(["VIX"]);
 const upstream = (symbol: string) => (INDEXES.has(symbol) ? `^${symbol}` : symbol);

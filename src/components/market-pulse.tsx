@@ -3,9 +3,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { MarketPayload, MarketSeries, MarketSummary } from "@/lib/market";
 
-/** Ask the hero chart to switch symbols, e.g. from the command palette. */
-export const MARKET_EVENT = "sm:market-symbol";
-
 const OPEN = 9 * 60 + 30;
 const SESSION = 16 * 60 - OPEN;
 const HEIGHT = 104;
@@ -85,12 +82,17 @@ export function MarketPulse({ initial }: { initial: MarketPayload }) {
   }, []);
 
   useEffect(() => {
-    const onSymbol = (e: Event) => {
-      const next = (e as CustomEvent<string>).detail;
-      if (typeof next === "string") void choose(next.toUpperCase());
+    // The command palette switches symbols through the hash: /#chart=SPY.
+    const fromHash = () => {
+      const match = window.location.hash.match(/^#chart=([A-Za-z]{1,5})$/);
+      if (match) void choose(match[1].toUpperCase());
     };
-    window.addEventListener(MARKET_EVENT, onSymbol);
-    return () => window.removeEventListener(MARKET_EVENT, onSymbol);
+    const frame = requestAnimationFrame(fromHash);
+    window.addEventListener("hashchange", fromHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", fromHash);
+    };
   }, [choose]);
 
   useLayoutEffect(() => {
@@ -158,7 +160,7 @@ export function MarketPulse({ initial }: { initial: MarketPayload }) {
   const pillTop = dotY + 8 + PILL_H <= HEIGHT ? dotY + 8 : dotY - 8 - PILL_H;
 
   return (
-    <figure aria-label="Intraday market pulse" className="m-0">
+    <figure aria-label="Intraday market pulse">
       {/* Ticker strip: four symbols, each switches the chart. */}
       <div role="group" aria-label="Market symbols" className="grid grid-cols-4 font-mono text-[11px] tabular-nums">
         {initial.summaries.map((s, i) => {

@@ -258,11 +258,9 @@ body {
    painted per frame; the wave scales it vertically, the spine across. */
 .wave-bar {
   transform: scaleY(var(--s, 0));
-  clip-path: polygon(50% 0, 100% 7%, 100% 93%, 50% 100%, 0 93%, 0 7%);
 }
 .wave-bar.wave-bar-across {
   transform: scaleX(var(--s, 0));
-  clip-path: polygon(0 50%, 7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%);
 }
 
 /* The wave folding into the spine, and back. */

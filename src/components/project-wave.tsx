@@ -337,7 +337,7 @@ export function ProjectWave() {
               }
             >
               <ViewTransition name={`wave-bar-${i}`} default="wave-bar">
-                {/* One bar per project: stacked by language share, pointed at both ends. */}
+                {/* One bar per project: a plain rectangle stacked by language share. */}
                 <span
                   ref={(el) => {
                     barRefs.current[i] = el;

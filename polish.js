@@ -140,6 +140,16 @@
     var ann = document.createElement('em');
     ann.className = 'hero-annotation';
     ann.textContent = 'three years shipping production AI · agentic systems & document intel';
+
+    /* Easter egg: a quiet p.s. pointing GPU hunters at the RTX tracker */
+    var ps = document.createElement('a');
+    ps.className = 'hero-annotation-ps';
+    ps.href = '/rtx-tracker/';
+    ps.target = '_blank';
+    ps.rel = 'noopener';
+    ps.innerHTML = 'p.s. still hunting for an RTX? need a hack <span class="ps-arrow" aria-hidden="true">&rarr;</span>';
+    ann.appendChild(ps);
+
     subtitle.insertAdjacentElement('afterend', ann);
   }
 

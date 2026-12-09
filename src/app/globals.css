@@ -191,3 +191,8 @@ body {
   --lang-other: #52525b;
   --wave-rest: #3f3f46;
 }
+
+/* Waveform bars taper to a point at both ends. */
+.wave-bar {
+  clip-path: polygon(50% 0, 100% 7%, 100% 93%, 50% 100%, 0 93%, 0 7%);
+}

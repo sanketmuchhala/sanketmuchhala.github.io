@@ -63,6 +63,8 @@ type SimState = {
 const WORLD_W = 1100;
 const WORLD_H = 700;
 const K_MIN = 0.35;
+/** Largest per-tick velocity, in world units, before integration. */
+const MAX_SPEED = 6;
 const K_MAX = 3.6;
 
 const edgeTypeLabel: Record<string, string> = {
@@ -350,7 +352,10 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const d = Math.max(1, Math.hypot(dx, dy));
-        const f = ((d - rest) / d) * 0.06 * alpha;
+        // Scale each link by its less-connected end, so hubs with dozens of
+        // links don't sum to a pull the integrator can't absorb.
+        const strength = 0.5 / Math.max(1, Math.min(a.degree, b.degree));
+        const f = ((d - rest) / d) * strength * alpha;
         const fx = dx * f;
         const fy = dy * f;
         a.vx += fx;
@@ -367,6 +372,12 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         }
         s.vx = (s.vx + (WORLD_W / 2 - s.x) * 0.001 * alpha) * 0.82;
         s.vy = (s.vy + (WORLD_H / 2 - s.y) * 0.001 * alpha) * 0.82;
+        // Cap the step so one bad tick can never fling a node off the world.
+        const speed = Math.hypot(s.vx, s.vy);
+        if (speed > MAX_SPEED) {
+          s.vx = (s.vx / speed) * MAX_SPEED;
+          s.vy = (s.vy / speed) * MAX_SPEED;
+        }
         s.x += s.vx * alpha * 8;
         s.y += s.vy * alpha * 8;
       }

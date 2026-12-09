@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { profile } from "@/data/profile";
 import { pageMetadata, siteDescription, siteUrl } from "@/lib/site-metadata";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { themeInitScript } from "@/lib/theme";
 import { SiteHeader } from "@/components/site-header";
@@ -11,24 +10,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { QuickJump } from "@/components/quick-jump";
 import { ClaudosOverlay } from "@/components/claudos-overlay";
 import { ConsoleSignature } from "@/components/console-signature";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-/** Italic only: a single editorial accent face for the intro. */
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  style: ["italic"],
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   ...pageMetadata("Sanket Muchhala — AI/ML Engineer", siteDescription, "/"),
@@ -82,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
+      className="antialiased"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

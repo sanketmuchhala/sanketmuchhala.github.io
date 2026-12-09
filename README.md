@@ -1,192 +1,94 @@
-# Sanket Muchhala - Personal Portfolio
+# sanketmuchhala.com
 
-A modern, responsive personal portfolio website built with Jekyll. Features a clean design, blog functionality, and project showcase.
+Personal site and project index for Sanket Muchhala. A single-column,
+image-free index of projects, interactive spaces, writing, and
+certifications, with first-class light and dark modes.
 
-## Features
+Built with Next.js (App Router), TypeScript, and Tailwind CSS, exported as a
+static site and served from GitHub Pages at `sanketmuchhala.com`.
 
-- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Dark/Light Theme**: Toggle between themes with smooth transitions
-- **Blog System**: Write and manage blog posts with Jekyll collections
-- **Project Showcase**: Display your projects with detailed descriptions
-- **Photography Gallery**: Showcase your photography work
-- **SEO Optimized**: Built-in SEO tags and meta descriptions
-- **Fast Loading**: Optimized for performance with critical CSS and lazy loading
+## Develop
 
-## Technology Stack
+Requires Node.js 20.9 or newer.
 
-- **Jekyll**: Static site generator
-- **HTML5/CSS3**: Modern web standards
-- **JavaScript**: Interactive features and theme switching
-- **Font Awesome**: Icons
-- **Google Fonts**: Typography (Inter font family)
-
-## Getting Started
-
-### Prerequisites
-
-- Ruby (version 2.6 or higher)
-- RubyGems
-- GCC and Make
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd portfolio-site
-   ```
-
-2. **Install Jekyll and dependencies**
-   ```bash
-   bundle install
-   ```
-
-3. **Run the development server**
-   ```bash
-   bundle exec jekyll serve
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:4000` to view your site.
-
-## Project Structure
-
-```
-portfolio-site/
-├── _layouts/              # Jekyll layouts
-│   ├── default.html      # Base layout
-│   ├── project.html      # Project page layout
-│   └── blog.html         # Blog post layout
-├── _projects/            # Project collection
-│   └── mcp-project.md    # Individual project files
-├── _blogs/               # Blog collection
-│   └── ai-vs-human-brain.md
-├── _config.yml           # Jekyll configuration
-├── Gemfile               # Ruby dependencies
-├── index.md              # Home page
-├── projects.html         # Projects index
-├── blogs.html            # Blog index
-├── style.css             # Main stylesheet
-├── script.js             # JavaScript functionality
-└── photography/          # Photography assets
+```bash
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-## Adding Content
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server (rebuilds `/skill-map/` first) |
+| `npm run build` | Static export to `out/` |
+| `npm run start` | Serve `out/` locally |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
+| `npm run skill-map` | Rebuild only the standalone `/skill-map/` page |
 
-### New Project
+## Editing content
 
-1. Create a new markdown file in `_projects/` directory
-2. Add front matter with project details:
+All content lives in typed modules under `src/data/`; layout components never
+need to change to add or update an entry.
 
-```yaml
----
-layout: project
-title: "Your Project Title"
-description: "Project description"
-date: 2025-01-01
-status: completed
-categories: ["Category1", "Category2"]
-technologies: ["Tech1", "Tech2"]
-github_url: "https://github.com/username/repo"
-deployment_url: "https://demo.example.com"
-featured_image: "/path/to/image.jpg"
----
+| File | Holds |
+|---|---|
+| `src/data/profile.ts` | Name, intro copy, contact and utility links, interactive spaces |
+| `src/data/projects.ts` | Project index rows, categories, and expanded details |
+| `src/data/writing.ts` | Writing list (newest first) |
+| `src/data/certifications.ts` | Certifications and credential links |
+| `src/data/legacy-routes.ts` | Redirect targets for URLs from the previous site |
+
+Writing hosted on this site lives in `content/writing/<slug>.html` (authored
+HTML) and is served at `/blogs/<slug>/`. Add the matching entry to
+`src/data/writing.ts`.
+
+## Structure
+
+```
+src/
+  app/              routes: home, /blogs/[slug], legacy redirects, robots, sitemap
+  components/       header, intro, project index, sections, quick jump, theme toggle
+  data/             typed content modules
+  lib/theme.ts      theme storage and the pre-paint init script
+content/writing/    long-form posts
+public/             static files served as-is (CNAME, favicon, resume)
+skill-map/          knowledge-graph template, renderer, and generated data
+scripts/            skill-map pipeline (Python) and page builder (Node)
+_projects/          project write-ups used as evidence by the skill-map pipeline
 ```
 
-3. Add your project content below the front matter
+## Design system
 
-### New Blog Post
+- **Theme tokens**: `--bg`, `--surface`, `--surface-hover`, `--text-primary`,
+  `--text-secondary`, `--text-muted`, `--border`, and `--accent` are defined
+  per mode in `src/app/globals.css` and mapped to Tailwind colors
+  (`bg-bg`, `text-primary`, `border-border`, ...). The `dark:` variant follows
+  the `data-theme` attribute.
+- **No flash**: a blocking script in `<head>` applies the saved theme, or the
+  OS preference, before first paint.
+- **Contrast**: all text tokens are at least 4.5:1 against every surface in
+  both modes.
+- **Type**: Geist Sans for text, Geist Mono for metadata (years, tags, hints),
+  with tabular numerals for dates and counts.
 
-1. Create a new markdown file in `_blogs/` directory
-2. Add front matter with post details:
+## Keyboard
 
-```yaml
----
-layout: blog
-title: "Your Blog Post Title"
-description: "Post description"
-date: 2025-01-01
-categories: ["Category"]
-tags: ["tag1", "tag2"]
-read_time: 5
-featured_image: "/path/to/image.jpg"
----
-```
+| Key | Action |
+|---|---|
+| `/` or `⌘K` / `Ctrl+K` | Jump to a section, project, space, or post |
+| `T` | Toggle light and dark mode |
 
-3. Write your blog post content below the front matter
+Links of the form `/#project-<id>` open and scroll to that project's row.
 
-## Customization
+## Skill map
 
-### Styling
+`/skill-map/` is a standalone page generated at build time by
+`scripts/build-skill-map-page.mjs` from `skill-map/index.html`,
+`skill-map/graph.js`, and `skill-map/data.generated.json`. The data itself is
+produced by `scripts/build_skill_map.py`; see `docs/skill-map-updating.md`.
 
-- Edit `style.css` to modify the appearance
-- The site uses CSS custom properties for easy theming
-- Dark/light theme colors are defined in the `:root` selector
+## Deploy
 
-### Configuration
-
-- Edit `_config.yml` to change site settings
-- Update personal information, social links, and site metadata
-- Modify collections and plugins as needed
-
-### Navigation
-
-- Update navigation links in `_layouts/default.html`
-- Add or remove menu items as needed
-
-## Deployment
-
-### GitHub Pages
-
-This site is configured for GitHub Pages deployment:
-
-1. Push your changes to the main branch
-2. GitHub Pages will automatically build and deploy your site
-3. Your site will be available at `https://sanketmuchhala.com`
-
-### Other Hosting
-
-For other hosting providers:
-
-1. Build the site locally:
-   ```bash
-   bundle exec jekyll build
-   ```
-
-2. Upload the contents of the `_site` directory to your web server
-
-## Performance Optimization
-
-The site includes several performance optimizations:
-
-- **Critical CSS**: Inline critical styles for above-the-fold content
-- **Lazy Loading**: Images load only when needed
-- **WebP Images**: Modern image format with fallbacks
-- **Minified Assets**: Compressed CSS and JavaScript
-- **Preloading**: Critical resources are preloaded
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Internet Explorer 11+
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test locally
-5. Submit a pull request
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## Contact
-
-- **Email**: sanketmuchhala@gmail.com
-- **LinkedIn**: [linkedin.com/in/sanketmuchhala](https://www.linkedin.com/in/sanketmuchhala/)
-- **GitHub**: [github.com/sanketmuchhala](https://github.com/sanketmuchhala)
+`.github/workflows/deploy.yml` lints, typechecks, builds, and publishes `out/`
+on every push to `main`. In the repository settings, Pages must use
+**Source: GitHub Actions**. The custom domain comes from `public/CNAME`.

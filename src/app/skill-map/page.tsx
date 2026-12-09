@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { SkillGraph } from "@/components/skill-graph";
 import {
   nodeTypeLabel,
   parseSkillMap,
@@ -54,6 +56,8 @@ export default async function SkillMapPage() {
       className="mx-auto w-full max-w-5xl flex-1 px-6 py-10 outline-none sm:py-14"
     >
       <div className="page-enter space-y-10">
+        <SkillGraph data={data} />
+
         <header className="space-y-2 border-b border-border pb-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h1 className="text-sm font-medium text-primary">Skill Map</h1>
@@ -94,7 +98,15 @@ export default async function SkillMapPage() {
           </ul>
         </section>
 
-        <SemanticIndex data={data} />
+        <details className="group">
+          <summary className="cursor-pointer list-none font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-secondary">
+            Text index
+            <span className="ml-2 text-muted/60 transition-transform group-open:rotate-90">→</span>
+          </summary>
+          <div className="pt-4">
+            <SemanticIndex data={data} />
+          </div>
+        </details>
       </div>
     </main>
   );

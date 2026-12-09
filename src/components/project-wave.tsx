@@ -7,17 +7,13 @@ import { ArrowUpRight } from "./icons";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** Bars per project; phones show only the middle one. */
-const BARS_PER = 3;
 /** Bars on either side that rise with the cursor. */
-const SPREAD = 3.2;
+const SPREAD = 1.3;
 /** How far the selected project's bars lift and how much accent they take. */
 const ACTIVE_LIFT = 0.16;
 const ACTIVE_TINT = 0.85;
 /** Cap on the cursor lift, so a hovered bar never hits the ceiling. */
 const CURSOR_LIFT = 0.55;
-/** Within a project, the three bars wobble slightly around its true size. */
-const SHAPE = [0.84, 1, 0.9];
 
 const LANG_SLOTS = ["TypeScript", "Python", "JavaScript", "CSS"] as const;
 const langVar = (name: string) =>
@@ -36,15 +32,11 @@ const timeline = projects
 
 const maxLoc = Math.max(...timeline.map((p) => projectLoc[p.id]?.loc ?? 0));
 
-// Resting waveform. Height follows the square root of lines of code, so a
-// 50-line notebook still shows beside a 30,000-line app.
-const baseline = timeline.flatMap((p, j) => {
+// Resting waveform, one bar per project. Height follows the square root of
+// lines of code, so a 50-line notebook still shows beside a 30,000-line app.
+const baseline = timeline.map((p) => {
   const loc = projectLoc[p.id]?.loc ?? 0;
-  const size = 0.1 + 0.8 * Math.sqrt(loc / maxLoc);
-  return SHAPE.map((s, k) => {
-    const wobble = 1 + 0.04 * Math.sin(j * 2.1 + k * 1.7);
-    return Math.round(Math.min(0.95, Math.max(0.06, size * s * wobble)) * 1000) / 1000;
-  });
+  return Math.round((0.1 + 0.8 * Math.sqrt(loc / maxLoc)) * 1000) / 1000;
 });
 const BAR_COUNT = baseline.length;
 
@@ -121,12 +113,12 @@ export function ProjectWave() {
         if (!bar) continue;
         const d = i - currentX;
         const cursor = Math.exp(-(d * d) / (2 * SPREAD * SPREAD)) * strength;
-        const isActive = Math.floor(i / BARS_PER) === activeRef.current;
+        const isActive = i === activeRef.current;
         const lift = Math.max(isActive ? ACTIVE_LIFT : 0, cursor * CURSOR_LIFT);
         const tint = Math.max(isActive ? ACTIVE_TINT : 0, cursor * 0.6);
         let h = baseline[i] + (1 - baseline[i]) * lift;
         if (!introDone) {
-          const t = Math.min(1, Math.max(0, (now - introStart - i * 7) / 520));
+          const t = Math.min(1, Math.max(0, (now - introStart - i * 18) / 520));
           if (t < 1) introPending = true;
           h *= 1 - Math.pow(1 - t, 3);
         }
@@ -159,7 +151,7 @@ export function ProjectWave() {
       if (targetStrength === 0) currentX = x; // enter at the cursor, don't sweep in from 0
       targetX = x;
       targetStrength = reduced.matches ? 0 : 1;
-      const next = Math.max(0, Math.min(timeline.length - 1, Math.floor(x / BARS_PER)));
+      const next = Math.max(0, Math.min(timeline.length - 1, Math.round(x)));
       if (next !== activeRef.current) {
         activeRef.current = next;
         setActive(next);
@@ -215,19 +207,18 @@ export function ProjectWave() {
       <div ref={wrapRef} className="relative cursor-crosshair touch-pan-y select-none">
         <div
           aria-hidden="true"
-          className="flex h-24 items-center justify-between gap-[2px] sm:h-28"
+          className="flex h-24 items-center sm:h-28"
         >
-          {baseline.map((h, i) => (
-            <span
-              key={i}
-              ref={(el) => {
-                barRefs.current[i] = el;
-              }}
-              className={`h-full flex-1 rounded-full will-change-transform ${
-                i % BARS_PER === 1 ? "" : "hidden sm:block"
-              }`}
-              style={{ transform: "scaleY(0)", backgroundColor: colorAt(0) }}
-            />
+          {baseline.map((_, i) => (
+            <span key={i} className="flex h-full flex-1 justify-center">
+              <span
+                ref={(el) => {
+                  barRefs.current[i] = el;
+                }}
+                className="block h-full w-[min(6px,45%)] rounded-full will-change-transform"
+                style={{ transform: "scaleY(0)", backgroundColor: colorAt(0) }}
+              />
+            </span>
           ))}
         </div>
 

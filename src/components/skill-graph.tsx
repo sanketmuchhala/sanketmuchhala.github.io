@@ -144,9 +144,17 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoverName, setHoverName] = useState<string | null>(null);
+  const [storyId, setStoryId] = useState<string | null>(null);
+  const [step, setStep] = useState(0);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const api = useRef<{
+    frameNode: (id: string) => void;
+    frameVisible: () => void;
+  } | null>(null);
 
   const byId = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data]);
   const adjacency = useMemo(() => buildAdjacency(data.edges), [data]);
+  const stories = data.story_modes;
 
   const degrees = useMemo(() => {
     const d = new Map<string, number>();
@@ -158,7 +166,28 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
   }, [data]);
 
   /* ── Everything the render loop needs, mirrored into one ref ── */
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  const story = storyId ? stories.find((s) => s.id === storyId) : undefined;
+  const storyData = useMemo(() => {
+    if (!story) return null;
+    const ids = new Set(story.node_ids.filter((id) => byId.has(id)));
+    const path = new Set<string>();
+    for (let i = 0; i + 1 < story.node_ids.length; i++) {
+      path.add(`${story.node_ids[i]}|${story.node_ids[i + 1]}`);
+    }
+    return { ids, path };
+  }, [story, byId]);
+  // Story stops are revealed regardless of tier while their story runs.
+  const expanded: ReadonlySet<string> = useMemo(
+    () => storyData?.ids ?? new Set<string>(),
+    [storyData],
+  );
+  // While a story runs, its current stop is the effective selection.
+  const storyStopId = story
+    ? story.node_ids[Math.min(step, Math.max(0, story.node_ids.length - 1))]
+    : null;
+  const effectiveId =
+    story && storyStopId && byId.has(storyStopId) ? storyStopId : selectedId;
+
   const ui = useRef({
     view: "core" as ViewId,
     filter: "all" as FilterId,
@@ -166,6 +195,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     selectedId: null as string | null,
     hoverId: null as string | null,
     expanded: new Set<string>() as ReadonlySet<string>,
+    story: null as { ids: ReadonlySet<string>; path: ReadonlySet<string> } | null,
   });
   useEffect(() => {
     ui.current.view = view;
@@ -173,6 +203,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     ui.current.query = query;
     ui.current.selectedId = selectedId;
     ui.current.expanded = expanded;
+    ui.current.story = storyData;
   });
 
   const sim = useRef<SimState | null>(null);
@@ -358,15 +389,37 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         }
       }
 
-      let focus = new Set<string>();
-      if (u.selectedId && visible.has(u.selectedId)) {
-        focus = new Set([u.selectedId]);
+      const focus = new Set<string>(u.story ? u.story.ids : []);
+      if (!u.story && u.selectedId && visible.has(u.selectedId)) {
+        focus.add(u.selectedId);
         for (const { other } of adjacency.get(u.selectedId) ?? []) {
           if (visible.has(other)) focus.add(other);
         }
       }
 
       ctx.clearRect(0, 0, w, h);
+
+      // Story path, under everything else.
+      if (u.story) {
+        ctx.strokeStyle = p.accent;
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.5;
+        for (const key of u.story.path) {
+          const [aId, bId] = key.split("|");
+          if (!visible.has(aId) || !visible.has(bId)) continue;
+          const a = byIdSim.get(aId);
+          const b = byIdSim.get(bId);
+          if (!a || !b) continue;
+          const sa = worldToScreen(a.x, a.y);
+          const sb = worldToScreen(b.x, b.y);
+          ctx.beginPath();
+          ctx.moveTo(sa.x, sa.y);
+          ctx.lineTo(sb.x, sb.y);
+          ctx.stroke();
+        }
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 1;
+      }
 
       // Edges.
       ctx.lineWidth = 1;
@@ -395,6 +448,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         const r = radiusFor(s) * Math.min(1.4, Math.max(0.7, k * 0.9));
         const isSel = u.selectedId === s.node.id;
         const isHover = u.hoverId === s.node.id;
+        const inStory = Boolean(u.story?.ids.has(s.node.id));
         const dimmed = (q && matches.size > 0 && !matches.has(s.node.id)) || (focus.size > 0 && !focus.has(s.node.id));
 
         ctx.globalAlpha = dimmed ? 0.1 : 1;
@@ -402,7 +456,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fillStyle = isSel ? p.accent : p.surface;
         ctx.fill();
-        ctx.strokeStyle = isSel || isHover ? p.accent : p.edgeStrong;
+        ctx.strokeStyle = isSel || isHover || inStory ? p.accent : p.edgeStrong;
         ctx.lineWidth = isSel ? 1.6 : 1;
         ctx.stroke();
 
@@ -485,6 +539,17 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     fitBounds(computeVisible(ui.current));
     if (!reduced.matches) state.cam = { cx: WORLD_W / 2, cy: WORLD_H / 2, k: 0.85 };
 
+    // Imperative handles for the React layer (stories, deep links, keys).
+    api.current = {
+      frameNode: (id: string) => {
+        const s = byIdSim.get(id);
+        if (!s) return;
+        state.target = { cx: s.x, cy: s.y, k: Math.max(state.target.k, 1.7) };
+        if (reduced.matches) state.cam = { ...state.target };
+      },
+      frameVisible: () => fitBounds(computeVisible(ui.current)),
+    };
+
     const visibleAt = () => computeVisible(ui.current);
 
     const nearest = (sx: number, sy: number) => {
@@ -565,6 +630,8 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       if (drag?.mode === "node") {
         const s = byIdSim.get(drag.id!);
         if (s && !drag.moved) {
+          // Clicking a node takes over from any running story.
+          setStoryId(null);
           setSelectedId((prev) => (prev === s.node.id ? prev : s.node.id));
         }
         wake(0.15);
@@ -644,6 +711,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
 
     return () => {
       running = false;
+      api.current = null;
       cancelAnimationFrame(raf);
       clearInterval(unfocusTimer);
       resizeObserver.disconnect();
@@ -659,15 +727,16 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
   }, [data]);
 
   /* ── Selection helpers ── */
-  const selected = selectedId ? byId.get(selectedId) : undefined;
+  const selected = effectiveId ? byId.get(effectiveId) : undefined;
+  const selectedName = selected?.name;
   const neighbors = useMemo(() => {
-    if (!selectedId) return [];
-    const list = adjacency.get(selectedId) ?? [];
+    if (!effectiveId) return [];
+    const list = adjacency.get(effectiveId) ?? [];
     return [...list]
       .filter(({ other }) => byId.has(other))
       .sort((a, b) => Number(isSubject(byId.get(b.other)!)) - Number(isSubject(byId.get(a.other)!)))
       .slice(0, 10);
-  }, [selectedId, adjacency, byId]);
+  }, [effectiveId, adjacency, byId]);
 
   const typeCounts = useMemo(() => {
     const tiers = views.find((v) => v.id === view)!.tiers;
@@ -681,10 +750,104 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
   }, [data, view, filter, expanded]);
 
   const [copied, setCopied] = useState(false);
+
+  /* ── Deep links: parse once on mount, write back on change ── */
+  useEffect(() => {
+    // Defer so the initial parse never runs during the render phase.
+    const t = setTimeout(() => {
+      const p = new URLSearchParams(window.location.search);
+      const v = p.get("view");
+      if (v && views.some((x) => x.id === v)) setView(v as ViewId);
+      const s = p.get("story");
+      if (s && stories.some((x) => x.id === s)) {
+        setStoryId(s);
+      } else {
+        const n = p.get("node");
+        if (n && byId.has(n)) setSelectedId(n);
+      }
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (view !== "core") p.set("view", view);
+    if (storyId) p.set("story", storyId);
+    else if (selectedId) p.set("node", selectedId);
+    const qs = p.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [view, selectedId, storyId]);
+
+  /* ── Story walkthrough: the current stop drives the camera ── */
+  useEffect(() => {
+    if (story && storyStopId) api.current?.frameNode(storyStopId);
+  }, [story, storyStopId]);
+
+  const exitStory = () => setStoryId(null);
+
+  /* ── Keyboard: arrows hop between visible nodes ── */
+  function moveSelection(dx: number, dy: number) {
+    const st = sim.current;
+    if (!st) return;
+    const visible = computeVisible(ui.current);
+    const toScreen = (wx: number, wy: number) => ({
+      x: (wx - st.cam.cx) * st.cam.k + st.size.w / 2,
+      y: (wy - st.cam.cy) * st.cam.k + st.size.h / 2,
+    });
+    const current =
+      st.nodes.find((s) => s.node.id === selectedId && visible.has(s.node.id)) ??
+      st.nodes.find((s) => visible.has(s.node.id));
+    if (!current) return;
+    const from = toScreen(current.x, current.y);
+    let best: { id: string; score: number } | null = null;
+    for (const s of st.nodes) {
+      if (!visible.has(s.node.id) || s.node.id === current.node.id) continue;
+      const at = toScreen(s.x, s.y);
+      const vx = at.x - from.x;
+      const vy = at.y - from.y;
+      const dist = Math.hypot(vx, vy) || 1;
+      const alignment = (vx * dx + vy * dy) / dist;
+      if (alignment < 0.35) continue;
+      const score = dist * (2 - alignment);
+      if (!best || score < best.score) best = { id: s.node.id, score };
+    }
+    if (best) {
+      setStoryId(null);
+      setSelectedId(best.id);
+      api.current?.frameNode(best.id);
+    }
+  }
+
+  function onCanvasKey(e: React.KeyboardEvent) {
+    if (e.key === "f" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      searchRef.current?.focus();
+      return;
+    }
+    if (e.key === "Escape") {
+      setSelectedId(null);
+      exitStory();
+      return;
+    }
+    const dir = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    }[e.key];
+    if (dir) {
+      e.preventDefault();
+      moveSelection(dir[0], dir[1]);
+    }
+  }
+
   const copyLink = async () => {
-    if (!selectedId) return;
+    if (!effectiveId) return;
     const url = new URL(window.location.href);
-    url.search = `?node=${encodeURIComponent(selectedId)}`;
+    url.search = storyId
+      ? `?story=${encodeURIComponent(storyId)}`
+      : `?node=${encodeURIComponent(effectiveId)}`;
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
@@ -713,9 +876,10 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
           ))}
         </div>
         <input
+          ref={searchRef}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter nodes…"
+          placeholder="Filter nodes… (f)"
           aria-label="Filter nodes by name or description"
           className="min-w-40 flex-1 rounded-md border border-border bg-transparent px-2.5 py-1.5 font-mono text-xs text-primary outline-none placeholder:text-muted sm:max-w-56"
         />
@@ -757,35 +921,112 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       </div>
 
       <div
+        role="group"
+        aria-label="Story walkthroughs"
+        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border pb-3 font-mono text-[11px]"
+      >
+        <span className="text-muted/70">Stories</span>
+        {stories.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={storyId === s.id}
+            onClick={() => {
+              setStep(0);
+              setStoryId(storyId === s.id ? null : s.id);
+            }}
+            className={`transition-colors ${
+              storyId === s.id ? "text-primary" : "text-muted hover:text-secondary"
+            }`}
+          >
+            {s.name.toLowerCase()}
+          </button>
+        ))}
+      </div>
+
+      <div
         ref={wrapRef}
         className="relative h-[54vh] min-h-88 overflow-hidden rounded-lg border border-border sm:h-[62vh]"
       >
         <canvas
           ref={canvasRef}
           role="application"
-          aria-label="Force-directed graph. Hover to identify nodes; click to open details."
+          tabIndex={0}
+          onKeyDown={onCanvasKey}
+          aria-label="Force-directed graph. Hover to identify nodes; click to open details; arrow keys move between nodes."
           className="block h-full w-full touch-none"
         />
+        {story ? (
+          <div
+            className={`absolute inset-x-3 bottom-3 items-center gap-3 rounded-lg border border-border bg-surface px-3.5 py-2.5 shadow-sm sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-w-md ${
+              selected ? "hidden sm:flex" : "flex"
+            }`}
+          >
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-primary">{story.name}</p>
+              <p className="truncate font-mono text-[10px] text-muted tabular-nums">
+                {Math.min(step + 1, story.node_ids.length)} / {story.node_ids.length}
+                {selectedName ? ` · ${selectedName}` : ""}
+              </p>
+            </div>
+            <div className="flex shrink-0 gap-1.5">
+              <button
+                type="button"
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                disabled={step === 0}
+                aria-label="Previous stop"
+                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => setStep((s) => Math.min(story.node_ids.length - 1, s + 1))}
+                disabled={step >= story.node_ids.length - 1}
+                aria-label="Next stop"
+                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
+              >
+                →
+              </button>
+              <button
+                type="button"
+                onClick={exitStory}
+                aria-label="Exit story"
+                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-muted transition-colors hover:text-primary"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        ) : null}
         {selected ? (
           <aside className="absolute inset-x-3 bottom-3 max-h-[70%] overflow-y-auto rounded-lg border border-border bg-surface p-4 shadow-sm sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-4 sm:w-80 sm:max-h-none">
             <NodePanel
               node={selected}
               neighbors={neighbors}
               byId={byId}
-              onJump={(id) => setSelectedId(id)}
-              onClose={() => setSelectedId(null)}
+              onJump={(id) => {
+                setStoryId(null);
+                setSelectedId(id);
+                api.current?.frameNode(id);
+              }}
+              onClose={() => {
+                setSelectedId(null);
+                exitStory();
+              }}
               onCopy={copyLink}
               copied={copied}
             />
           </aside>
         ) : null}
-        <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[10px] text-muted" aria-hidden="true">
+        <p className="pointer-events-none absolute left-3 top-2 font-mono text-[10px] text-muted" aria-hidden="true">
           {hoverName ??
             `${typeCounts.get("project") ?? 0} projects · ${typeCounts.get("technology") ?? 0} technologies · ${typeCounts.get("capability") ?? 0} capabilities`}
         </p>
       </div>
       <p className="font-mono text-[11px] text-muted">
-        Drag to pan · scroll to zoom · click a node for evidence · double-click to release a pin
+        Drag to pan · scroll to zoom · click for evidence · arrows hop nodes · f
+        filters · esc clears
       </p>
     </section>
   );

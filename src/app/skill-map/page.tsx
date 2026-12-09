@@ -114,7 +114,6 @@ export default async function SkillMapPage() {
 
 /** Text version of the graph: every node, grouped by type, with links. */
 function SemanticIndex({ data }: { data: SkillMapData }) {
-  const nodes = data.nodes;
   return (
     <section aria-labelledby="index-heading" className="space-y-6">
       <h2 id="index-heading" className="font-mono text-xs uppercase tracking-widest text-muted">

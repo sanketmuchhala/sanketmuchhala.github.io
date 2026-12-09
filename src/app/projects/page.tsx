@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/site-metadata";
+import { pageMetadata, siteUrl } from "@/lib/site-metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionJsonLd,
+  buildProjectJsonLd,
+} from "@/lib/structured-data";
 import { CenteredPage } from "@/components/centered-page";
+import { JsonLd } from "@/components/json-ld";
 import { ProjectsView } from "@/components/projects-view";
 import { projectCategories, projects } from "@/data/projects";
 
@@ -16,6 +22,24 @@ export default function ProjectsPage() {
     <CenteredPage>
       <ProjectsView />
       <ProjectDirectory />
+      <JsonLd
+        data={buildCollectionJsonLd({
+          name: "Projects",
+          description:
+            "Applied AI systems, agent workflows, developer tools, and web projects by Sanket Muchhala.",
+          path: "/projects/",
+          items: projects.map((p) => ({
+            ...buildProjectJsonLd(p),
+            url: `${siteUrl}/projects/${p.id}/`,
+          })),
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects/" },
+        ])}
+      />
     </CenteredPage>
   );
 }

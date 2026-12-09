@@ -59,7 +59,11 @@ function projectHrefs(data: SkillMapData) {
     if (e.type !== "HAS_REPOSITORY") continue;
     const repo = byNode.get(e.target);
     if (!repo?.url) continue;
-    hrefs.set(e.source, pages.get(repoName(repo.url)) ?? repo.homepage ?? repo.url);
+    const fallback = (repo.homepage ?? repo.url).replace(
+      /^http:\/\/sanketmuchhala\.com\b/i,
+      "https://sanketmuchhala.com",
+    );
+    hrefs.set(e.source, pages.get(repoName(repo.url)) ?? fallback);
   }
   return hrefs;
 }

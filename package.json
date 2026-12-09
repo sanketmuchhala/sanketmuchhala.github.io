@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-well-known.mjs",
     "build": "next build --webpack",
     "start": "npx serve out",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "verify:seo": "node scripts/verify-seo-geo.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

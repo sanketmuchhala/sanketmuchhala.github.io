@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { LegacyRedirect } from "@/components/legacy-redirect";
 import { legacyProjectSlugs, legacyProjectTargets } from "@/data/legacy-routes";
 import { projectCategories, projects, type Project } from "@/data/projects";
 import { projectLoc } from "@/data/project-loc";
 import { getProjectWriteUp } from "@/lib/project-content";
 import { pageMetadata, siteUrl } from "@/lib/site-metadata";
+import { buildBreadcrumbJsonLd, buildProjectJsonLd } from "@/lib/structured-data";
 
 /*
  * Two kinds of page share this route:
@@ -69,18 +71,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    name: project.name,
-    description: project.summary,
+    ...buildProjectJsonLd(project),
     abstract: project.highlight,
     url,
     mainEntityOfPage: url,
-    ...(project.repo ? { codeRepository: project.repo } : {}),
-    ...(project.year ? { dateCreated: String(project.year) } : {}),
     ...(languages.length ? { programmingLanguage: languages.map(([name]) => name) } : {}),
     keywords: [project.domain, ...project.stack].join(", "),
-    author: { "@id": `${siteUrl}/#person` },
   };
+  const breadcrumbData = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects/" },
+    { name: project.name, path: pathOf(project) },
+  ]);
 
   const facts: [string, string][] = [
     ...(project.year ? [["Year", String(project.year)] as [string, string]] : []),
@@ -92,10 +94,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl px-6 py-16 outline-none sm:py-20">
       <article>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={structuredData} />
+        <JsonLd data={breadcrumbData} />
         <header className="space-y-3 border-b border-border pb-6">
           <Link href="/projects/" className="font-mono text-xs text-muted transition-colors hover:text-primary">
             ← Projects

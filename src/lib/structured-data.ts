@@ -179,7 +179,7 @@ export function buildProjectJsonLd(project: Project): JsonLdNode {
     programmingLanguage: project.stack,
     applicationCategory: project.domain,
     ...(project.repo ? { codeRepository: project.repo } : {}),
-    url: project.live ?? project.repo ?? `${siteUrl}/projects/#project-${project.id}`,
+    url: project.live ?? project.repo ?? `${siteUrl}/projects/${project.id}/`,
     ...(project.year ? { dateCreated: `${project.year}` } : {}),
   };
 }
@@ -199,7 +199,7 @@ export function buildFaqJsonLd(): JsonLdNode {
         name: "Who is Sanket Muchhala?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: `${profile.name} is an ${profile.role} based in ${profile.location}. ${profile.intro.join(" ")}`,
+          text: `${profile.name} is an ${profile.role} based in ${profile.location}. ${profile.intro.map((line) => line.replace(/\*/g, "")).join(" ")}`,
         },
       },
       {

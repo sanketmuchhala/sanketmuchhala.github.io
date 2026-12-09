@@ -34,6 +34,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run verify:seo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

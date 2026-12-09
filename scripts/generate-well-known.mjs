@@ -29,13 +29,12 @@ await writeFile(path.join(wellKnown, "agent-card.json"), `${JSON.stringify({
   contact: email,
 }, null, 2)}\n`);
 
-const expires = new Date();
-expires.setUTCFullYear(expires.getUTCFullYear() + 2);
+const expires = `${new Date().getUTCFullYear() + 2}-12-31T23:59:59Z`;
 await writeFile(path.join(wellKnown, "security.txt"), [
   `Contact: mailto:${email}`,
   `Canonical: ${site}/.well-known/security.txt`,
   "Preferred-Languages: en",
-  `Expires: ${expires.toISOString().replace(/\.\d{3}Z$/, "Z")}`,
+  `Expires: ${expires}`,
   "",
 ].join("\n"));
 await writeFile(path.join(root, "public/humans.txt"), [

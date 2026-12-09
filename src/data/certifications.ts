@@ -8,11 +8,6 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
-    name: "CompTIA Security+",
-    issuer: "CompTIA",
-    year: 2026,
-  },
-  {
     name: "AWS Certified Machine Learning Engineer – Associate (MLA-C01)",
     issuer: "AWS",
     year: 2024,

@@ -250,6 +250,37 @@ export function SignalField({
         ctx.fill();
       }
 
+      // Mark the moving signal source with quiet instrument rings. The
+      // staggered radii keep a focal point visible even when the lattice
+      // itself is between brighter waves.
+      const pulse = reduced.matches ? 0 : (Math.sin(time * 1.25) + 1) * 0.5;
+      ctx.strokeStyle = colors.glow;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 13 + pulse * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.11;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 23 + pulse * 5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.32;
+      ctx.beginPath();
+      ctx.moveTo(pointer.x - 19, pointer.y);
+      ctx.lineTo(pointer.x - 10, pointer.y);
+      ctx.moveTo(pointer.x + 10, pointer.y);
+      ctx.lineTo(pointer.x + 19, pointer.y);
+      ctx.moveTo(pointer.x, pointer.y - 19);
+      ctx.lineTo(pointer.x, pointer.y - 10);
+      ctx.moveTo(pointer.x, pointer.y + 10);
+      ctx.lineTo(pointer.x, pointer.y + 19);
+      ctx.stroke();
+      ctx.globalAlpha = 0.82;
+      ctx.fillStyle = colors.glow;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
       // A few strong ridge lines where energy peaks.
       ctx.strokeStyle = colors.strong;
       for (let r = 0; r < rows; r++) {

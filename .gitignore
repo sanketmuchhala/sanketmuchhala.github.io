@@ -1,33 +1,27 @@
 # Dependencies
 node_modules/
-package-lock.json
 
-# Jekyll build artifacts
-_site/
-.jekyll-cache/
-.jekyll-metadata
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
-# Ruby/Bundler
-vendor/
-.bundle/
-Gemfile.lock
+# Generated at build time from skill-map/
+public/skill-map/
 
-# Development tools
+# Env
+.env*
+
+# Tooling
 .vscode/
 .claude/
 *.log
+npm-debug.log*
 
-# System files
+# System
 .DS_Store
 Thumbs.db
-
-# Build outputs
-*.min.css
-*.min.js
-
-# Temporary files
-*.tmp
-*.temp
 
 # Skill-map pipeline: raw GitHub API cache (regenerable, may contain private repo data)
 skill-map/source/cache/

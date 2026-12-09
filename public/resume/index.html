@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="../favicon.png" />
     <meta name="apple-mobile-web-app-title" content="Sanket" />
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="profile">
@@ -50,6 +50,50 @@
 
     <!-- Resume-specific styles -->
     <link rel="stylesheet" href="resume.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://sanketmuchhala.com/#person",
+          "name": "Sanket Muchhala",
+          "alternateName": "Sanket",
+          "jobTitle": "AI/ML Engineer",
+          "description": "AI/ML Engineer with 3+ years of experience building production-grade AI systems using generative AI, NLP, and machine learning.",
+          "url": "https://sanketmuchhala.com/",
+          "image": "https://sanketmuchhala.com/social-preview.png",
+          "email": "mailto:sanketmuchhala1@gmail.com",
+          "homeLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "New York",
+              "addressRegion": "NY",
+              "addressCountry": "US"
+            }
+          },
+          "worksFor": { "@type": "Organization", "name": "Progressive Insurance" },
+          "alumniOf": [
+            { "@type": "EducationalOrganization", "name": "Indiana University Bloomington" },
+            { "@type": "EducationalOrganization", "name": "Thakur College of Engineering and Technology" }
+          ],
+          "sameAs": [
+            "https://github.com/sanketmuchhala",
+            "https://linkedin.com/in/sanketmuchhala",
+            "https://twitter.com/sanketmuchhala"
+          ]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://sanketmuchhala.com/resume/#profilepage",
+          "url": "https://sanketmuchhala.com/resume/",
+          "mainEntity": { "@id": "https://sanketmuchhala.com/#person" },
+          "isPartOf": { "@id": "https://sanketmuchhala.com/#website" }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>

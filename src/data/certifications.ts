@@ -29,6 +29,6 @@ export const certifications: Certification[] = [
     name: "Google Data Analytics Professional Certificate",
     issuer: "Google",
     year: 2021,
-    href: "http://coursera.org/account/accomplishments/professional-cert/V6G9C6ZEJHZF",
+    href: "https://coursera.org/account/accomplishments/professional-cert/V6G9C6ZEJHZF",
   },
 ];

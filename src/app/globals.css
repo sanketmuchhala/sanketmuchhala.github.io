@@ -181,6 +181,7 @@ body {
   --lang-javascript: #00b894;
   --lang-css: #f2a600;
   --lang-other: #a1a1aa;
+  --wave-rest: #d4d4d8;
 }
 [data-theme="dark"] {
   --lang-typescript: #338ced;
@@ -188,18 +189,5 @@ body {
   --lang-javascript: #00a888;
   --lang-css: #d28e05;
   --lang-other: #52525b;
-}
-
-/* Bars rise one after another on first paint. */
-@keyframes wave-rise {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-.wave-bar {
-  transform-origin: bottom;
-  animation: wave-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --wave-rest: #3f3f46;
 }

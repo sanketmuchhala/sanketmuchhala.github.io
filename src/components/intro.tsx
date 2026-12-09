@@ -37,9 +37,10 @@ export function Intro({ frontier }: { frontier: FrontierPayload }) {
       <FrontierComputePulse data={frontier} />
 
       <div className="space-y-5">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted">
+        <h1 className="font-mono text-xs font-normal uppercase tracking-wider text-muted">
+          <span className="sr-only">{profile.name}, </span>
           {profile.role} — {profile.location}
-        </p>
+        </h1>
         <div className="space-y-4 text-[15px] leading-7 text-secondary">
           {profile.intro.map((line) => (
             <AccentLine key={line} text={line} />

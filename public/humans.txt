@@ -1,0 +1,4 @@
+/* Sanket Muchhala — AI/ML Engineer */
+/* Site: https://sanketmuchhala.com */
+/* Built with Next.js 16.5.1, TypeScript, and Tailwind CSS. */
+/* Contact: sanketmuchhala1@gmail.com */

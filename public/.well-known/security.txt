@@ -1,0 +1,4 @@
+Contact: mailto:sanketmuchhala1@gmail.com
+Canonical: https://sanketmuchhala.com/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2028-12-09T20:51:44Z

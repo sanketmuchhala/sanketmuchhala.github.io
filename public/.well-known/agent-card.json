@@ -1,0 +1,26 @@
+{
+  "name": "Sanket Muchhala",
+  "description": "AI/ML Engineer portfolio with machine-readable projects, experience, and skills.",
+  "url": "https://sanketmuchhala.com",
+  "provider": {
+    "organization": "Sanket Muchhala",
+    "url": "https://sanketmuchhala.com"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "documentationUrl": "https://sanketmuchhala.com/llms.txt",
+  "endpoints": [
+    "https://sanketmuchhala.com/llms.txt",
+    "https://sanketmuchhala.com/llms-full.txt",
+    "https://sanketmuchhala.com/profile.json",
+    "https://sanketmuchhala.com/projects.md",
+    "https://sanketmuchhala.com/resume.md",
+    "https://sanketmuchhala.com/feed.xml",
+    "https://sanketmuchhala.com/api/frontier-models.json"
+  ],
+  "contact": "sanketmuchhala1@gmail.com"
+}

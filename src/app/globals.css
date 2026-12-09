@@ -162,3 +162,17 @@ body {
 .page-enter {
   animation: page-enter 0.25s ease-out both;
 }
+
+/* The header, page, and footer live in a frame that fills the viewport on
+   landscape screens. On portrait screens the frame is capped at the desktop
+   aspect ratio (1.6:1) turned upright and centered, so the header and footer
+   sit inward from the screen edges instead of pinned to them. Content taller
+   than the frame grows it as usual. */
+.site-frame {
+  min-height: 100dvh;
+}
+@media (orientation: portrait) {
+  .site-frame {
+    min-height: min(100dvh, 160vw);
+  }
+}

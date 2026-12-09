@@ -210,3 +210,62 @@ body {
   font-style: italic;
   letter-spacing: 0.005em;
 }
+
+/* Waveform bars taper to a point at both ends. --s is the bar's length,
+   painted per frame; the wave scales it vertically, the spine across. */
+.wave-bar {
+  transform: scaleY(var(--s, 0));
+  clip-path: polygon(50% 0, 100% 7%, 100% 93%, 50% 100%, 0 93%, 0 7%);
+}
+.wave-bar.wave-bar-across {
+  transform: scaleX(var(--s, 0));
+  clip-path: polygon(0 50%, 7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%);
+}
+
+/* The wave folding into the spine, and back. */
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Labels outside the chart swap quickly so they never overlap for long. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+/* Bars fly above the panel. Both snapshots fill the moving box, so each bar
+   reshapes from upright to across while it travels, instead of shrinking to
+   its old aspect ratio. */
+::view-transition-group(*.wave-bar) {
+  z-index: 3;
+}
+::view-transition-old(*.wave-bar),
+::view-transition-new(*.wave-bar) {
+  width: 100%;
+  height: 100%;
+}
+/* The panel grows into place: old content leaves fast, new content follows
+   just behind it, so the card itself never blinks out. */
+::view-transition-old(*.panel) {
+  animation: vt-fade-out 0.14s ease-in both;
+}
+::view-transition-new(*.panel) {
+  animation: vt-fade-in 0.34s ease-out 0.08s both;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

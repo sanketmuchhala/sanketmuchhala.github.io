@@ -1,0 +1,66 @@
+import { profile } from "./profile";
+
+/**
+ * Project detail pages from the previous version of this site, mapped to
+ * where that content lives now. Unlisted slugs fall back to /#projects.
+ */
+export const legacyProjectTargets: Record<string, string> = {
+  "00-lantern": "/#project-nerdplexity",
+  "01-funny-news-aggregator": "/#project-funny-news",
+  "17-kemlang": "/#project-kemlang",
+  "19-programming-language-graph": "/#project-language-lineage",
+  "21-raichu": "/#project-raichu",
+  "25-gtm-simulator": "/#project-preflight",
+  "25-preflight": "/#project-preflight",
+  "26-lex-orchestrator": "/#project-lex-orchestrator",
+  "28-one-router": "/#project-one-router",
+  "29-lattice-mcp-flight-recorder": "/#project-lattice",
+  "30-jevgate-claimsignal": "/#project-claimsignal",
+  "31-deliberation-engine": "/#project-deliberation-engine",
+  "32-voice4-core": "/#project-voice4-core",
+  "33-rtx-tracker": "/#project-rtx-tracker",
+  "34-terminal-portfolio": profile.links.terminal,
+  "35-project-airnet": "/#project-airnet",
+};
+
+/** Every legacy project slug, including ones with no direct successor. */
+export const legacyProjectSlugs = [
+  "00-lantern",
+  "01-funny-news-aggregator",
+  "02-ai-study-buddy",
+  "03-ai-system-design-generator",
+  "04-customize-resume",
+  "05-linkedin-assistant",
+  "06-house-price-ml-pipeline",
+  "07-mcp-project",
+  "08-rag-search-engine",
+  "09-playing-around-with-rag",
+  "10-care-coordination",
+  "11-game-analytics",
+  "12-job-description-keyword-extractor",
+  "13-location-based-file-sharing",
+  "14-regional-impact-of-patents",
+  "15-superstore-sales-dashboard",
+  "16-ai-slop-detector",
+  "17-kemlang",
+  "19-programming-language-graph",
+  "20-claudos",
+  "21-raichu",
+  "22-linkedin-connections",
+  "23-tallycart",
+  "24-ruthie-realty",
+  "25-gtm-simulator",
+  "25-preflight",
+  "26-lex-orchestrator",
+  "27-mirofish-api-server",
+  "28-one-router",
+  "29-lattice-mcp-flight-recorder",
+  "30-jevgate-claimsignal",
+  "31-deliberation-engine",
+  "32-voice4-core",
+  "33-rtx-tracker",
+  "34-terminal-portfolio",
+  "35-project-airnet",
+  "36-agentic-system-patterns",
+  "37-get-to-know-me-bot",
+];

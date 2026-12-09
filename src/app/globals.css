@@ -96,7 +96,49 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
+}
+
+/* Page bodies fade in when you switch sections. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-enter {
+  animation: page-enter 0.25s ease-out both;
+}
+
+/* The header, page, and footer live in an invisible frame smaller than the
+   window and centered in it, keeping the window's proportions, so the header
+   sits below the top edge and the footer above the bottom edge on every
+   screen. Content taller than the frame grows it as usual. */
+.site-frame {
+  min-height: 76dvh;
+}
+
+/* Language colors for the project wave view. Four fixed slots; everything
+   else folds into Other. */
+:root,
+[data-theme="light"] {
+  --lang-typescript: #257de0;
+  --lang-python: #f47230;
+  --lang-javascript: #00b894;
+  --lang-css: #f2a600;
+  --lang-other: #a1a1aa;
+  --wave-rest: #d4d4d8;
+}
+[data-theme="dark"] {
+  --lang-typescript: #338ced;
+  --lang-python: #e76624;
+  --lang-javascript: #00a888;
+  --lang-css: #d28e05;
+  --lang-other: #52525b;
+  --wave-rest: #3f3f46;
 }
 
 /* Long-form writing. Kept small and token-based instead of a typography plugin. */

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CenteredPage } from "@/components/centered-page";
-import { ProjectIndex } from "@/components/project-index";
-import { Section } from "@/components/section";
+import { ProjectsView } from "@/components/projects-view";
 
 export const metadata: Metadata = {
   title: "Projects · Sanket Muchhala",
@@ -11,10 +10,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <CenteredPage>
-      <Section id="projects" title="Projects" level={1}>
-        <ProjectIndex />
-      </Section>
+    <CenteredPage compact>
+      <ProjectsView />
     </CenteredPage>
   );
 }

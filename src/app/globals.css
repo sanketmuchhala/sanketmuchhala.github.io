@@ -84,6 +84,7 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }
 
@@ -169,4 +170,36 @@ body {
    screen. Content taller than the frame grows it as usual. */
 .site-frame {
   min-height: 76dvh;
+}
+
+/* Language colors for the project wave view. Four fixed slots, validated for
+   colorblind separation on both surfaces; everything else folds into Other. */
+:root,
+[data-theme="light"] {
+  --lang-typescript: #257de0;
+  --lang-python: #f47230;
+  --lang-javascript: #00b894;
+  --lang-css: #f2a600;
+  --lang-other: #a1a1aa;
+}
+[data-theme="dark"] {
+  --lang-typescript: #338ced;
+  --lang-python: #e76624;
+  --lang-javascript: #00a888;
+  --lang-css: #d28e05;
+  --lang-other: #52525b;
+}
+
+/* Bars rise one after another on first paint. */
+@keyframes wave-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.wave-bar {
+  transform-origin: bottom;
+  animation: wave-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

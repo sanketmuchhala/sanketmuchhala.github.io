@@ -2,7 +2,8 @@
 
 import { introLinks, profile } from "@/data/profile";
 import { useRef } from "react";
-import { SignalField } from "./signal-field";
+import { githubContributions } from "@/data/github-contributions";
+import { SignalField, type ContributionDay } from "./signal-field";
 import { MonogramMark } from "./marks";
 import { TextLink } from "./text-link";
 
@@ -33,28 +34,35 @@ function openDesktop() {
   window.dispatchEvent(new CustomEvent("sm:open-claudos"));
 }
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
+const yearSummary = `${githubContributions.total.toLocaleString("en-US")} contributions · last 12 months`;
+
+function describeDay({ date, count }: ContributionDay) {
+  const label = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return `${count === 0 ? "No" : count} contribution${count === 1 ? "" : "s"} · ${label}`;
+}
 
 export function Intro() {
-  // Written straight to the DOM: the readout changes per lattice cell,
+  // Written straight to the DOM: the readout changes per hovered day,
   // and re-rendering the intro for that would be wasteful.
   const sigRef = useRef<HTMLSpanElement>(null);
-  const onReadout = (cell: { col: number; row: number } | null) => {
-    if (sigRef.current)
-      sigRef.current.textContent = cell ? `SIG/${pad2(cell.col)}·${pad2(cell.row)}` : "SIG/00";
+  const onReadout = (day: ContributionDay | null) => {
+    if (sigRef.current) sigRef.current.textContent = day ? describeDay(day) : yearSummary;
   };
 
   return (
     <section aria-label="Introduction" className="space-y-8">
       <div>
-        <div className="h-[var(--signal-h)] w-full">
-          <SignalField onReadout={onReadout} />
-        </div>
+        <SignalField onReadout={onReadout} />
         {/* Instrument strip: coordinates on the left, index tick on the right. */}
         <div className="mt-1 flex items-baseline justify-between border-t border-border pt-2 font-mono text-[10px] tracking-wide text-muted">
           <span className="tabular-nums">40.7128°N · 74.0060°W</span>
-          <span ref={sigRef} aria-hidden="true" className="tabular-nums">
-            SIG/00
+          <span ref={sigRef} className="tabular-nums">
+            {yearSummary}
           </span>
         </div>
       </div>

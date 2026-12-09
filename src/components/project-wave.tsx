@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition,
+  type KeyboardEvent,
+} from "react";
 import { projectCategories, projects, type Project } from "@/data/projects";
 import { projectLoc } from "@/data/project-loc";
 import { ArrowUpRight } from "./icons";
@@ -53,8 +61,18 @@ const timeline = projects
   .map(({ p }) => p);
 
 const maxLoc = Math.max(...timeline.map((p) => projectLoc[p.id]?.loc ?? 0));
+const totalLoc = timeline.reduce((s, p) => s + (projectLoc[p.id]?.loc ?? 0), 0);
+const countedCodebases = timeline.filter((p) => projectLoc[p.id]).length;
 
-// Resting waveform, one bar per project. Height follows the square root of
+/** Size rank among counted projects, 1 = largest. */
+const sizeRank = new Map(
+  timeline
+    .filter((p) => projectLoc[p.id])
+    .sort((a, b) => projectLoc[b.id].loc - projectLoc[a.id].loc)
+    .map((p, i) => [p.id, i + 1]),
+);
+
+// Resting waveform, one bar per project. Length follows the square root of
 // lines of code, so a 50-line notebook still shows beside a 30,000-line app.
 const baseline = timeline.map((p) => {
   const loc = projectLoc[p.id]?.loc ?? 0;
@@ -68,27 +86,50 @@ const yearMarks = timeline.reduce<{ year: number; at: number }[]>((marks, p, j) 
   return marks;
 }, []);
 
+/** Bars leave for the spine one after another, oldest first. */
+const staggerCss = timeline
+  .map(
+    (_, i) =>
+      `::view-transition-group(wave-bar-${i}),::view-transition-old(wave-bar-${i}),::view-transition-new(wave-bar-${i}){animation-delay:${i * 9}ms}`,
+  )
+  .join("");
+
 export function ProjectWave() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const colRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeRef = useRef(timeline.length - 1);
   const pinnedRef = useRef(false);
+  const focusRef = useRef(false);
+  const verticalRef = useRef(false);
   const repaintRef = useRef<() => void>(() => undefined);
   const [active, setActive] = useState(timeline.length - 1);
-  // A clicked project is pinned: its details stay open and hover stops switching.
+  // A clicked bar is pinned: hover stops switching the caption.
   const [pinned, setPinned] = useState(false);
+  // Focus view: the waveform becomes a spine beside the full project details.
+  const [focus, setFocus] = useState(false);
+  const [wide, setWide] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
 
-  const totals = useMemo(() => {
-    const counted = timeline.filter((p) => projectLoc[p.id]);
-    return {
-      lines: counted.reduce((s, p) => s + projectLoc[p.id].loc, 0),
-      codebases: counted.length,
-    };
+  const vertical = focus && wide;
+
+  useEffect(() => {
+    focusRef.current = focus;
+    verticalRef.current = vertical;
+    // The bars changed shape or orientation: repaint them in place.
+    repaintRef.current();
+  }, [focus, vertical]);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 640px)");
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   const select = (index: number, pin: boolean) => {
-    const next = Math.max(0, Math.min(timeline.length - 1, index));
+    const next = Math.max(0, Math.min(BAR_COUNT - 1, index));
     activeRef.current = next;
     pinnedRef.current = pin;
     setActive(next);
@@ -96,7 +137,18 @@ export function ProjectWave() {
     repaintRef.current();
   };
 
-  // Deep links (#project-<id>), e.g. from the quick-jump list, open that project.
+  // Entering or leaving the focus view runs as a transition, so every named
+  // bar and the panel animate from their old place to their new one.
+  const setFocusAnimated = useCallback((on: boolean) => {
+    pinnedRef.current = on;
+    startTransition(() => {
+      setPinned(on);
+      setFocus(on);
+      setHovered(null);
+    });
+  }, []);
+
+  // Deep links (#project-<id>), e.g. from the quick-jump list, open the focus view.
   useEffect(() => {
     function fromHash() {
       const match = window.location.hash.match(/^#project-(.+)$/);
@@ -106,7 +158,7 @@ export function ProjectWave() {
       pinnedRef.current = true;
       setActive(index);
       setPinned(true);
-      repaintRef.current();
+      setFocus(true);
     }
     const frame = requestAnimationFrame(fromHash);
     window.addEventListener("hashchange", fromHash);
@@ -116,18 +168,34 @@ export function ProjectWave() {
     };
   }, []);
 
-  // Esc closes the details wherever focus is.
+  // Esc steps back (focus view, then pin); arrows switch projects in the focus view.
   useEffect(() => {
-    function onEscape(event: globalThis.KeyboardEvent) {
-      if (event.key !== "Escape" || !pinnedRef.current) return;
-      if (document.querySelector("dialog[open]")) return; // the jump list owns Esc
-      pinnedRef.current = false;
-      setPinned(false);
+    function onKey(event: globalThis.KeyboardEvent) {
+      if (document.querySelector("dialog[open]")) return; // the jump list owns the keys
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, [contenteditable=true]")) return;
+      if (event.key === "Escape") {
+        if (focusRef.current) {
+          setFocusAnimated(false);
+        } else if (pinnedRef.current) {
+          pinnedRef.current = false;
+          setPinned(false);
+          repaintRef.current();
+        }
+        return;
+      }
+      if (!focusRef.current || target?.closest("[role=radiogroup]")) return;
+      const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = (activeRef.current + step + BAR_COUNT) % BAR_COUNT;
+      activeRef.current = next;
+      setActive(next);
       repaintRef.current();
     }
-    window.addEventListener("keydown", onEscape);
-    return () => window.removeEventListener("keydown", onEscape);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setFocusAnimated]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -140,7 +208,7 @@ export function ProjectWave() {
     let strength = 0;
     let frame = 0;
     let running = false;
-    // The waveform rises left to right on first paint.
+    // The waveform grows out of its center line on first paint.
     const introStart = performance.now();
     let introDone = reduced.matches;
 
@@ -157,13 +225,14 @@ export function ProjectWave() {
         const isActive = i === activeRef.current;
         const lift = Math.max(isActive ? ACTIVE_LIFT : 0, cursor * CURSOR_LIFT);
         const glow = Math.max(isActive ? 1 : 0, cursor);
-        let h = baseline[i] + (1 - baseline[i]) * lift;
+        let s = baseline[i] + (1 - baseline[i]) * lift;
         if (!introDone) {
           const t = Math.min(1, Math.max(0, (now - introStart - i * 18) / 520));
           if (t < 1) introPending = true;
-          h *= 1 - Math.pow(1 - t, 3);
+          s *= 1 - Math.pow(1 - t, 3);
         }
-        bar.style.transform = `scaleY(${h})`;
+        // CSS picks the axis: scaleY in the wave, scaleX in the spine.
+        bar.style.setProperty("--s", String(s));
         bar.style.opacity = String(REST_OPACITY + (1 - REST_OPACITY) * glow);
       }
       if (!introPending) introDone = true;
@@ -188,12 +257,17 @@ export function ProjectWave() {
 
     const onMove = (e: PointerEvent) => {
       const rect = wrap.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * BAR_COUNT - 0.5;
+      const along = verticalRef.current
+        ? (e.clientY - rect.top) / rect.height
+        : (e.clientX - rect.left) / rect.width;
+      const x = along * BAR_COUNT - 0.5;
       if (targetStrength === 0) currentX = x; // enter at the cursor, don't sweep in from 0
       targetX = x;
       targetStrength = reduced.matches ? 0 : 1;
       const next = Math.max(0, Math.min(BAR_COUNT - 1, Math.round(x)));
-      if (!pinnedRef.current && next !== activeRef.current) {
+      if (focusRef.current) {
+        setHovered(next);
+      } else if (!pinnedRef.current && next !== activeRef.current) {
         activeRef.current = next;
         setActive(next);
       }
@@ -201,6 +275,7 @@ export function ProjectWave() {
     };
     const onLeave = () => {
       targetStrength = 0;
+      setHovered(null);
       kick();
     };
 
@@ -217,12 +292,12 @@ export function ProjectWave() {
     };
   }, []);
 
-  function onKeyDown(event: KeyboardEvent) {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  function onRadioKeys(event: KeyboardEvent) {
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
     let next: number | null = null;
-    if (step) next = (active + step + timeline.length) % timeline.length;
+    if (step) next = (active + step + BAR_COUNT) % BAR_COUNT;
     if (event.key === "Home") next = 0;
-    if (event.key === "End") next = timeline.length - 1;
+    if (event.key === "End") next = BAR_COUNT - 1;
     if (next === null) return;
     event.preventDefault();
     select(next, pinned);
@@ -234,128 +309,215 @@ export function ProjectWave() {
   const parts = loc ? languageParts(loc.languages) : [];
   const anchor = ((active + 0.5) / BAR_COUNT) * 100;
 
-  return (
-    <figure className="pt-5" onKeyDown={onKeyDown}>
-      <div className="mb-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
-        <span>{timeline[0].year}</span>
-        <span className="relative h-px flex-1 bg-border" aria-hidden="true">
-          <span className="absolute -right-px -top-[3px] size-2 rotate-45 border-r border-t border-muted" />
-        </span>
-        <span>{timeline.at(-1)?.year}</span>
-      </div>
-
-      {/* The active bar's size and language split, riding above it. Shifting
-          the label by its own anchor share keeps it inside the frame. */}
-      <div className="relative h-5" aria-hidden="true">
-        <p
-          className="absolute top-0 flex items-center gap-2 whitespace-nowrap font-mono text-[11px] text-secondary transition-[left,transform] duration-200 ease-out"
-          style={{ left: `${anchor}%`, transform: `translateX(-${anchor}%)` }}
-        >
-          <span className="font-semibold text-primary">
-            {loc ? `${full(loc.loc)} lines` : "Not counted"}
-          </span>
-          {[...parts]
-            .sort((a, b) => b.lines - a.lines)
-            .slice(0, 2)
-            .map((p) => (
-              <span key={p.name} className="flex items-center gap-1">
-                <span className="size-1.5" style={{ backgroundColor: langVar(p.name) }} />
-                {p.label}
-                <span className="text-muted tabular-nums">{pctOf(p.lines, loc!.loc)}</span>
-              </span>
-            ))}
-        </p>
-      </div>
-
-      <div ref={wrapRef} className="relative cursor-crosshair touch-pan-y select-none">
-        <div aria-hidden="true" className="flex h-24 items-center sm:h-28">
-          {timeline.map((p, i) => {
-            const pl = projectLoc[p.id];
-            const segs = pl ? languageParts(pl.languages) : [];
-            return (
-              <span key={p.id} className="flex h-full flex-1 justify-center">
+  const wave = (
+    <div
+      ref={wrapRef}
+      className={`relative select-none ${
+        vertical ? "h-full cursor-pointer touch-none" : "cursor-crosshair touch-pan-y"
+      }`}
+    >
+      <div
+        aria-hidden="true"
+        className={
+          vertical ? "flex h-full flex-col" : `flex items-center ${focus ? "h-12" : "h-24 sm:h-28"}`
+        }
+      >
+        {timeline.map((p, i) => {
+          const pl = projectLoc[p.id];
+          const segs = pl ? languageParts(pl.languages) : [];
+          return (
+            <span
+              key={p.id}
+              className={
+                vertical
+                  ? "flex w-full flex-1 items-center justify-center"
+                  : "flex h-full flex-1 justify-center"
+              }
+            >
+              <ViewTransition name={`wave-bar-${i}`} default="wave-bar">
                 {/* One bar per project: stacked by language share, pointed at both ends. */}
                 <span
                   ref={(el) => {
                     barRefs.current[i] = el;
                   }}
-                  className="wave-bar flex h-full w-[min(7px,55%)] flex-col will-change-transform"
-                  style={{ transform: "scaleY(0)", opacity: REST_OPACITY }}
+                  className={`wave-bar flex will-change-transform ${
+                    vertical
+                      ? "wave-bar-across h-[min(7px,62%)] w-full flex-row"
+                      : "h-full w-[min(7px,55%)] flex-col"
+                  }`}
+                  style={{ opacity: REST_OPACITY }}
                 >
                   {segs.length ? (
                     segs.map((s) => (
                       <span
                         key={s.name}
-                        className="block w-full"
+                        className={vertical ? "block h-full" : "block w-full"}
                         style={{ flexGrow: s.lines, backgroundColor: langVar(s.name) }}
                       />
                     ))
                   ) : (
-                    <span className="block w-full flex-1 bg-[var(--wave-rest)]" />
+                    <span className="block flex-1 bg-[var(--wave-rest)]" />
                   )}
                 </span>
-              </span>
-            );
-          })}
-        </div>
+              </ViewTransition>
+            </span>
+          );
+        })}
+      </div>
 
-        {/* One invisible column per project: the click, focus, and keyboard targets. */}
-        <div
-          role="radiogroup"
-          aria-label="Projects over time, sized by lines of code"
-          className="absolute inset-0 grid"
-          style={{ gridTemplateColumns: `repeat(${BAR_COUNT}, minmax(0, 1fr))` }}
+      {/* One invisible slot per project: the click, focus, and keyboard targets. */}
+      <div
+        role="radiogroup"
+        aria-label="Projects over time, sized by lines of code"
+        onKeyDown={onRadioKeys}
+        className="absolute inset-0 grid"
+        style={
+          vertical
+            ? { gridTemplateRows: `repeat(${BAR_COUNT}, minmax(0, 1fr))` }
+            : { gridTemplateColumns: `repeat(${BAR_COUNT}, minmax(0, 1fr))` }
+        }
+      >
+        {timeline.map((p, j) => {
+          const pl = projectLoc[p.id];
+          const startsYear = j > 0 && yearMarks.some((m) => m.at === j);
+          return (
+            <button
+              key={p.id}
+              ref={(el) => {
+                colRefs.current[j] = el;
+              }}
+              type="button"
+              role="radio"
+              aria-checked={j === active}
+              aria-label={`${p.name}, ${p.year ?? ""}, ${
+                pl ? `${full(pl.loc)} lines of code` : "not counted"
+              }`}
+              tabIndex={j === active ? 0 : -1}
+              onClick={() => (focus ? select(j, true) : select(j, !(pinned && j === active)))}
+              className={`outline-none focus-visible:rounded-sm focus-visible:ring-1 focus-visible:ring-accent ${
+                startsYear ? (vertical ? "border-t border-border" : "border-l border-border") : ""
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* In the spine, the hovered project's name floats beside its bar. */}
+      {vertical && hovered !== null ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-full z-10 mr-8 -translate-y-1/2 whitespace-nowrap rounded border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-primary"
+          style={{ top: `${((hovered + 0.5) / BAR_COUNT) * 100}%` }}
         >
-          {timeline.map((p, j) => {
-            const pl = projectLoc[p.id];
-            const startsYear = j > 0 && yearMarks.some((m) => m.at === j);
-            return (
-              <button
-                key={p.id}
-                ref={(el) => {
-                  colRefs.current[j] = el;
-                }}
-                type="button"
-                role="radio"
-                aria-checked={j === active}
-                aria-label={`${p.name}, ${p.year ?? ""}, ${
-                  pl ? `${full(pl.loc)} lines of code` : "not counted"
-                }`}
-                tabIndex={j === active ? 0 : -1}
-                onClick={() => select(j, !(pinned && j === active))}
-                className={`cursor-pointer outline-none focus-visible:rounded-sm focus-visible:ring-1 focus-visible:ring-accent ${
-                  startsYear ? "border-l border-border" : ""
-                }`}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="relative mt-2 h-4 font-mono text-[10px] text-muted tabular-nums" aria-hidden="true">
-        {/* The first year is already named at the start of the timeline. */}
-        {yearMarks.slice(1).map((m) => (
-          <span key={m.year} className="absolute" style={{ left: `${(m.at / BAR_COUNT) * 100}%` }}>
-            {m.year}
+          {timeline[hovered].name}
+          <span className="text-muted">
+            {" · "}
+            {projectLoc[timeline[hovered].id] ? full(projectLoc[timeline[hovered].id].loc) : "—"}
           </span>
-        ))}
-        <span className="absolute right-0 hidden sm:inline">height ∝ √ lines · color = language</span>
-      </div>
-
-      <p className="mt-1 font-mono text-[11px] text-muted">
-        {full(totals.lines)} lines across {totals.codebases} codebases
-        <span className="hidden sm:inline">
-          {pinned ? " · esc to go back" : " · click a bar for details"}
         </span>
-      </p>
+      ) : null}
+    </div>
+  );
 
-      <ProjectCaption
-        key={`${project.id}-${pinned}`}
-        project={project}
-        index={active}
-        pinned={pinned}
-        onToggle={() => select(active, !pinned)}
-      />
+  return (
+    <figure
+      className={
+        vertical ? "grid grid-cols-[4rem_minmax(0,1fr)] gap-5 pt-5" : focus ? "pt-4" : "pt-5"
+      }
+    >
+      <style>{staggerCss}</style>
+
+      {focus ? null : (
+        <>
+          <div className="mb-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+            <span>{timeline[0].year}</span>
+            <span className="relative h-px flex-1 bg-border" aria-hidden="true">
+              <span className="absolute -right-px -top-[3px] size-2 rotate-45 border-r border-t border-muted" />
+            </span>
+            <span>{timeline.at(-1)?.year}</span>
+          </div>
+
+          {/* The active bar's size and language split, riding above it. Shifting
+              the label by its own anchor share keeps it inside the frame. */}
+          <div className="relative h-5" aria-hidden="true">
+            <p
+              className="absolute top-0 flex items-center gap-2 whitespace-nowrap font-mono text-[11px] text-secondary transition-[left,transform] duration-200 ease-out"
+              style={{ left: `${anchor}%`, transform: `translateX(-${anchor}%)` }}
+            >
+              <span className="font-semibold text-primary">
+                {loc ? `${full(loc.loc)} lines` : "Not counted"}
+              </span>
+              {loc
+                ? [...parts]
+                    .sort((a, b) => b.lines - a.lines)
+                    .slice(0, 2)
+                    .map((p) => (
+                      <span key={p.name} className="flex items-center gap-1">
+                        <span className="size-1.5" style={{ backgroundColor: langVar(p.name) }} />
+                        {p.label}
+                        <span className="text-muted tabular-nums">{pctOf(p.lines, loc.loc)}</span>
+                      </span>
+                    ))
+                : null}
+            </p>
+          </div>
+        </>
+      )}
+
+      {vertical ? (
+        // The spine: two-digit years on the left, bars on the right, full panel height.
+        <div className="grid h-[24.5rem] grid-cols-[1.5rem_minmax(0,1fr)] gap-1">
+          <div className="relative font-mono text-[9px] text-muted tabular-nums" aria-hidden="true">
+            {yearMarks.map((m) => (
+              <span key={m.year} className="absolute left-0" style={{ top: `${(m.at / BAR_COUNT) * 100}%` }}>
+                ’{String(m.year).slice(2)}
+              </span>
+            ))}
+          </div>
+          {wave}
+        </div>
+      ) : (
+        wave
+      )}
+
+      {focus ? null : (
+        <>
+          <div className="relative mt-2 h-4 font-mono text-[10px] text-muted tabular-nums" aria-hidden="true">
+            {/* The first year is already named at the start of the timeline. */}
+            {yearMarks.slice(1).map((m) => (
+              <span key={m.year} className="absolute" style={{ left: `${(m.at / BAR_COUNT) * 100}%` }}>
+                {m.year}
+              </span>
+            ))}
+            <span className="absolute right-0 hidden sm:inline">height ∝ √ lines · color = language</span>
+          </div>
+          <p className="mt-1 font-mono text-[11px] text-muted">
+            {full(totalLoc)} lines across {countedCodebases} codebases
+            <span className="hidden sm:inline">
+              {pinned ? " · esc to unpin" : " · click a name to open it"}
+            </span>
+          </p>
+        </>
+      )}
+
+      <ViewTransition name="project-panel" default="panel">
+        {focus ? (
+          <ProjectDetail
+            project={project}
+            index={active}
+            vertical={vertical}
+            onStep={(step) => select(active + step < 0 ? BAR_COUNT - 1 : (active + step) % BAR_COUNT, true)}
+            onClose={() => setFocusAnimated(false)}
+          />
+        ) : (
+          <ProjectCaption
+            key={project.id}
+            project={project}
+            index={active}
+            onOpen={() => setFocusAnimated(true)}
+          />
+        )}
+      </ViewTransition>
     </figure>
   );
 }
@@ -363,129 +525,193 @@ export function ProjectWave() {
 const eyebrow = "font-mono text-[10px] uppercase tracking-widest text-muted";
 const column = "min-w-0 border-t border-border pt-2 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0";
 
-/** Preview on hover, details once pinned; both fill the same fixed box. */
+/** Compact caption under the wave: a preview of the active project. */
 function ProjectCaption({
   project,
   index,
-  pinned,
-  onToggle,
+  onOpen,
 }: {
   project: Project;
   index: number;
-  pinned: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
 }) {
-  const loc = projectLoc[project.id];
-  const parts = loc ? languageParts(loc.languages).sort((a, b) => b.lines - a.lines) : [];
-  const category = projectCategories.find((c) => c.id === project.category)?.label;
-  const primary = project.live ?? project.repo;
-
-  const title = (
-    <p className="mt-1 font-medium text-primary">
-      {primary ? (
-        <a
-          href={primary}
-          {...external}
-          className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-secondary"
-        >
-          {project.name}
-        </a>
-      ) : (
-        project.name
-      )}
-    </p>
-  );
-
   return (
     <figcaption
       aria-live="polite"
       className="page-enter mt-4 grid gap-3 rounded-lg border border-border bg-surface px-4 py-3 sm:h-44 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
     >
       <div className="min-w-0 overflow-hidden">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className={eyebrow}>
-            {String(index + 1).padStart(2, "0")} / {project.year} · {project.domain}
-          </p>
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={pinned}
-            className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-secondary transition-colors hover:text-primary"
+        <p className={eyebrow}>
+          {String(index + 1).padStart(2, "0")} / {project.year} · {project.domain}
+        </p>
+        {/* The name opens the focus view; it is a button, not a link. */}
+        <button
+          type="button"
+          onClick={onOpen}
+          className="group mt-1 inline-flex items-baseline gap-1.5 text-left font-medium text-primary transition-colors hover:text-accent"
+        >
+          {project.name}
+          <span
+            aria-hidden="true"
+            className="font-mono text-[10px] text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
           >
-            {pinned ? "Close ×" : "Details +"}
-          </button>
-        </div>
-        {title}
-        {pinned ? (
-          <>
-            <p className="mt-1 text-sm leading-5 text-secondary">{project.highlight}</p>
-            <p className="mt-2 font-mono text-[11px] leading-5 text-muted">
-              {project.stack.join(" · ")}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="mt-1 text-sm leading-5 text-secondary">{project.summary}</p>
-            <p className="mt-1.5 line-clamp-2 text-sm leading-5 text-muted">{project.highlight}</p>
-          </>
-        )}
+            open →
+          </span>
+        </button>
+        <p className="mt-1 text-sm leading-5 text-secondary">{project.summary}</p>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-5 text-muted">{project.highlight}</p>
       </div>
-
-      {pinned ? (
-        <div className={column}>
-          <p className={eyebrow}>Languages</p>
-          {loc ? (
-            <ul className="mt-1 space-y-0.5 font-mono text-[11px] text-secondary">
-              {parts.slice(0, 4).map((p) => (
-                <li key={p.name} className="flex items-center gap-1.5">
-                  <span className="size-1.5 shrink-0" style={{ backgroundColor: langVar(p.name) }} />
-                  <span className="truncate">{p.label}</span>
-                  <span className="ml-auto tabular-nums text-muted">
-                    {full(p.lines)} · {pctOf(p.lines, loc.loc)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1 text-sm text-secondary">Not counted</p>
-          )}
-          <p className="mt-2 text-xs leading-5 text-muted">
-            {[category, project.team ? "Team project" : null].filter(Boolean).join(" · ")}
-          </p>
-          <ul className="mt-1 flex gap-x-3 text-sm">
-            {project.live ? (
-              <li>
-                <CaptionLink href={project.live}>Live</CaptionLink>
-              </li>
-            ) : null}
-            {project.repo ? (
-              <li>
-                <CaptionLink href={project.repo}>Code</CaptionLink>
-              </li>
-            ) : (
-              <li className="text-xs leading-5 text-muted">Private repo</li>
-            )}
-          </ul>
-        </div>
-      ) : (
-        <div className={column}>
-          <p className={eyebrow}>Built with</p>
-          <p className="mt-1 text-sm leading-5 text-primary">{project.stack.join(", ")}</p>
-          {project.team ? <p className={`mt-1.5 ${eyebrow}`}>Team project</p> : null}
-        </div>
-      )}
+      <div className={column}>
+        <p className={eyebrow}>Built with</p>
+        <p className="mt-1 text-sm leading-5 text-primary">{project.stack.join(", ")}</p>
+        {project.team ? <p className={`mt-1.5 ${eyebrow}`}>Team project</p> : null}
+      </div>
     </figcaption>
   );
 }
 
-/** Thin segmented bar of the language split, labelled with names and shares. */
-export function LanguageMix({
-  loc,
-  languages,
+/** Everything known about one project, beside the spine. */
+function ProjectDetail({
+  project,
+  index,
+  vertical,
+  onStep,
+  onClose,
 }: {
-  loc: number;
-  languages: Record<string, number>;
+  project: Project;
+  index: number;
+  vertical: boolean;
+  onStep: (step: 1 | -1) => void;
+  onClose: () => void;
 }) {
+  const loc = projectLoc[project.id];
+  const languages = loc ? Object.entries(loc.languages).sort((a, b) => b[1] - a[1]) : [];
+  const category = projectCategories.find((c) => c.id === project.category)?.label;
+  const rank = sizeRank.get(project.id);
+  const navButton =
+    "rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-secondary transition-colors hover:border-secondary hover:text-primary";
+
+  return (
+    <section
+      aria-label={`${project.name} details`}
+      className={`flex flex-col rounded-lg border border-border bg-surface px-5 py-4 ${
+        vertical ? "h-[24.5rem]" : "mt-3"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className={eyebrow}>
+          {[`${String(index + 1).padStart(2, "0")} / ${BAR_COUNT}`, project.year, project.domain, category]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button type="button" onClick={() => onStep(-1)} aria-label="Previous project" className={navButton}>
+            ←
+          </button>
+          <button type="button" onClick={() => onStep(1)} aria-label="Next project" className={navButton}>
+            →
+          </button>
+          <button type="button" onClick={onClose} className={`${navButton} uppercase tracking-widest`}>
+            Esc ×
+          </button>
+        </div>
+      </div>
+
+      {/* Keyed so each project fades in when you switch. */}
+      <div key={project.id} aria-live="polite" className="page-enter mt-2 flex min-h-0 flex-1 flex-col">
+        <h2 className="text-xl font-medium tracking-tight text-primary">{project.name}</h2>
+        <p className="mt-1 line-clamp-2 text-sm leading-5 text-secondary">{project.summary}</p>
+
+        <div className="mt-4 grid min-h-0 gap-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="min-w-0 space-y-3">
+            <div>
+              <p className={eyebrow}>About</p>
+              <p className="mt-1 text-sm leading-5 text-secondary">{project.highlight}</p>
+            </div>
+            <div>
+              <p className={eyebrow}>Built with</p>
+              <ul className="mt-1.5 flex flex-wrap gap-1">
+                {project.stack.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-secondary"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+              {project.live ? (
+                <li>
+                  <DetailLink href={project.live}>
+                    {project.live.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  </DetailLink>
+                </li>
+              ) : null}
+              {project.repo ? (
+                <li>
+                  <DetailLink href={project.repo}>{project.repo.replace("https://github.com/", "")}</DetailLink>
+                </li>
+              ) : (
+                <li className="text-xs text-muted">Private repository</li>
+              )}
+            </ul>
+          </div>
+
+          <div className="min-w-0 sm:border-l sm:border-border sm:pl-5">
+            <p className={eyebrow}>Lines of code</p>
+            {loc ? (
+              <>
+                <p className="mt-0.5 text-2xl font-semibold tracking-tight text-primary">{full(loc.loc)}</p>
+                <p className="font-mono text-[10px] text-muted">
+                  #{rank} of {countedCodebases} by size · {((loc.loc / totalLoc) * 100).toFixed(1)}% of
+                  all code
+                </p>
+                <div
+                  role="img"
+                  aria-label={`Language split: ${languages.map(([n, l]) => `${n} ${pctOf(l, loc.loc)}`).join(", ")}`}
+                  className="mt-3 flex h-2 gap-[2px] overflow-hidden rounded-sm"
+                >
+                  {languageParts(loc.languages).map((p) => (
+                    <span
+                      key={p.name}
+                      className="block h-full"
+                      style={{ flexGrow: p.lines, backgroundColor: langVar(p.name) }}
+                    />
+                  ))}
+                </div>
+                <ul aria-hidden="true" className="mt-2 space-y-0.5 font-mono text-[11px] text-secondary">
+                  {languages.slice(0, 6).map(([name, lines]) => (
+                    <li key={name} className="flex items-center gap-1.5">
+                      <span className="size-1.5 shrink-0" style={{ backgroundColor: langVar(name) }} />
+                      <span className="truncate">{name}</span>
+                      <span className="ml-auto tabular-nums text-muted">
+                        {full(lines)} · {pctOf(lines, loc.loc)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="mt-1 text-sm text-secondary">Not counted</p>
+            )}
+            {project.team ? (
+              <p className="mt-3 text-xs leading-5 text-muted">Team project · whole repository counted</p>
+            ) : null}
+          </div>
+        </div>
+
+        <p className="mt-auto hidden pt-3 font-mono text-[10px] text-muted sm:block">
+          {vertical ? "↑ ↓ or the spine to switch" : "← → to switch"} · esc returns to the wave
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Thin segmented bar of the language split, labelled with names and shares. */
+export function LanguageMix({ loc, languages }: { loc: number; languages: Record<string, number> }) {
   const parts = languageParts(languages);
   // The two biggest parts get a label; the rest stay in the accessible name.
   const labelled = [...parts].sort((a, b) => b.lines - a.lines).slice(0, 2);
@@ -517,7 +743,7 @@ export function LanguageMix({
   );
 }
 
-function CaptionLink({ href, children }: { href: string; children: React.ReactNode }) {
+function DetailLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a
       href={href}

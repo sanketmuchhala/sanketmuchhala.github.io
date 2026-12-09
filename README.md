@@ -32,7 +32,7 @@ need to change to add or update an entry.
 
 | File | Holds |
 |---|---|
-| `src/data/profile.ts` | Name, intro copy, contact and utility links, interactive spaces |
+| `src/data/profile.ts` | Name, intro copy, contact and utility links, interactive spaces, hidden-mechanic URLs |
 | `src/data/projects.ts` | Project index rows, categories, and expanded details |
 | `src/data/writing.ts` | Writing list (newest first) |
 | `src/data/certifications.ts` | Certifications and credential links |
@@ -47,7 +47,8 @@ HTML) and is served at `/blogs/<slug>/`. Add the matching entry to
 ```
 src/
   app/              routes: home, /blogs/[slug], legacy redirects, robots, sitemap
-  components/       header, intro, project index, sections, quick jump, theme toggle
+  components/       header, intro + signal field, project index, spaces, sections,
+                    quick jump, theme toggle, claudos overlay
   data/             typed content modules
   lib/theme.ts      theme storage and the pre-paint init script
 content/writing/    long-form posts
@@ -59,26 +60,49 @@ _projects/          project write-ups used as evidence by the skill-map pipeline
 
 ## Design system
 
-- **Theme tokens**: `--bg`, `--surface`, `--surface-hover`, `--text-primary`,
-  `--text-secondary`, `--text-muted`, `--border`, and `--accent` are defined
-  per mode in `src/app/globals.css` and mapped to Tailwind colors
-  (`bg-bg`, `text-primary`, `border-border`, ...). The `dark:` variant follows
-  the `data-theme` attribute.
+- **Theme tokens**: `--bg`, `--surface`, `--surface-hover`,
+  `--surface-elevated`, `--text-primary`, `--text-secondary`, `--text-muted`,
+  `--border`, and `--accent` are defined per mode in `src/app/globals.css` and
+  mapped to Tailwind colors (`bg-bg`, `text-primary`, `border-border`, ...).
+  The `dark:` variant follows the `data-theme` attribute.
+- **Canvas tokens**: `--canvas-stroke`, `--canvas-stroke-strong`,
+  `--canvas-dot`, and `--canvas-glow` drive the generative header graphic, so
+  it re-skins instantly on theme change.
 - **No flash**: a blocking script in `<head>` applies the saved theme, or the
   OS preference, before first paint.
 - **Contrast**: all text tokens are at least 4.5:1 against every surface in
   both modes.
 - **Type**: Geist Sans for text, Geist Mono for metadata (years, tags, hints),
-  with tabular numerals for dates and counts.
+  with tabular numerals for dates and counts. Instrument Serif italic is the
+  single editorial accent face (intro phrases wrapped in `*asterisks*` in
+  `src/data/profile.ts`).
+
+## Signature graphic
+
+The header renders a dot-matrix "signal field" on a lightweight canvas:
+layered sine fields drift each dot's energy and the pointer injects energy
+locally, linking energized dots with hairlines. It reads its colors from the
+canvas tokens, pauses off-screen, honors `prefers-reduced-motion`, and caps
+device pixel ratio at 2 to stay at 60fps.
 
 ## Keyboard
 
 | Key | Action |
 |---|---|
-| `/` or `⌘K` / `Ctrl+K` | Jump to a section, project, space, or post |
+| `/` or `⌘K` / `Ctrl+K` | Command palette: sections, projects, spaces, posts, actions |
 | `T` | Toggle light and dark mode |
 
 Links of the form `/#project-<id>` open and scroll to that project's row.
+
+## Hidden mechanics
+
+Carried over from the previous site, kept understated:
+
+- The **SM monogram** by the intro boots a small laptop overlay running the
+  browser desktop simulator (also reachable from the palette as
+  "Boot the laptop"). The iframe mounts on first open and stays mounted.
+- The intro **postscript** links the RTX 5090 tracker.
+- The console prints a two-line signature — no tracking anywhere.
 
 ## Skill map
 

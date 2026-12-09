@@ -78,10 +78,11 @@ export function ProjectIndex() {
       </div>
 
       <ul>
-        {visible.map((project) => (
+        {visible.map((project, i) => (
           <ProjectRow
             key={project.id}
             project={project}
+            index={i + 1}
             open={openId === project.id}
             onToggle={() =>
               setOpenId((id) => (id === project.id ? null : project.id))
@@ -107,10 +108,12 @@ export function ProjectIndex() {
 
 function ProjectRow({
   project,
+  index,
   open,
   onToggle,
 }: {
   project: Project;
+  index: number;
   open: boolean;
   onToggle: () => void;
 }) {
@@ -123,8 +126,11 @@ function ProjectRow({
       className="scroll-mt-8 border-b border-border"
     >
       <div className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-4">
-        <span className="font-mono text-xs text-muted tabular-nums">
-          {project.year ?? ""}
+        <span className="flex flex-col gap-0.5 font-mono tabular-nums">
+          <span aria-hidden="true" className="text-[10px] text-muted/70">
+            {String(index).padStart(2, "0")}
+          </span>
+          <span className="text-xs text-muted">{project.year ?? ""}</span>
         </span>
 
         <div className="min-w-0">

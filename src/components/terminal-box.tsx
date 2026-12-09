@@ -66,6 +66,16 @@ function Line({ text }: { text: string }) {
   );
 }
 
+/** zsh-style prompt: user@host in green, cwd, then %. */
+function Prompt() {
+  return (
+    <span aria-hidden="true" className="mr-2 whitespace-pre">
+      <span className="text-accent">sanket@portfolio</span>
+      <span className="text-secondary"> ~ %</span>
+    </span>
+  );
+}
+
 export function TerminalBox() {
   const [entries, setEntries] = useState<Entry[]>([
     {
@@ -79,8 +89,28 @@ export function TerminalBox() {
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [caret, setCaret] = useState(0);
+  const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const loginRef = useRef<HTMLParagraphElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
+
+  // The login stamp is the visitor's own clock, so it is written after
+  // hydration instead of baked into the static page.
+  useEffect(() => {
+    if (!loginRef.current) return;
+    const now = new Date();
+    const stamp = now.toLocaleString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    loginRef.current.textContent = `Last login: ${stamp.replaceAll(",", "")} on ttys000`;
+  }, []);
 
   useEffect(() => {
     outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight });
@@ -101,44 +131,62 @@ export function TerminalBox() {
     setHistory((current) => [...current, command]);
     setHistoryIndex(-1);
     setValue("");
+    setCaret(0);
   }
 
   function navigateHistory(direction: -1 | 1) {
     if (history.length === 0) return;
     const next = Math.max(-1, Math.min(history.length - 1, historyIndex + direction));
     setHistoryIndex(next);
-    setValue(next === -1 ? "" : history[history.length - 1 - next]);
+    const recalled = next === -1 ? "" : history[history.length - 1 - next];
+    setValue(recalled);
+    setCaret(recalled.length);
   }
+
+  const syncCaret = () => setCaret(inputRef.current?.selectionStart ?? value.length);
 
   return (
     <section
       aria-label="Portfolio terminal"
-      className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm sm:flex-1"
+      className="mac-window flex min-h-0 flex-col overflow-hidden rounded-[10px] sm:flex-1"
     >
-      <div className="flex items-center justify-between border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex size-2" aria-hidden="true">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex size-2 rounded-full bg-accent" />
+      {/* Title bar: traffic lights on the left, centred window title. The
+          lights are decoration, so they are hidden from assistive tech. */}
+      <div className="mac-titlebar relative flex h-[30px] shrink-0 items-center px-3">
+        <div className="mac-lights flex items-center gap-2" aria-hidden="true">
+          <span className="mac-light mac-light-close">
+            <svg viewBox="0 0 8 8"><path d="M1.5 1.5l5 5m0-5l-5 5" /></svg>
           </span>
-          <span className="font-mono text-xs text-secondary">portfolio://shell</span>
+          <span className="mac-light mac-light-min">
+            <svg viewBox="0 0 8 8"><path d="M1 4h6" /></svg>
+          </span>
+          <span className="mac-light mac-light-zoom">
+            <svg viewBox="0 0 8 8"><path d="M1.5 1.5h3.5l-3.5 3.5zm5 5h-3.5l3.5-3.5z" className="fill-current" /></svg>
+          </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-          read only
-        </span>
+        <p className="pointer-events-none absolute inset-x-0 flex items-center justify-center gap-1.5 text-[12px] font-medium text-secondary">
+          <svg viewBox="0 0 18 16" className="h-3 w-3.5" aria-hidden="true">
+            <path d="M1 3h6l2 2h8v9H1Z" fill="#9aadb3" />
+            <path d="M1 6h16v8H1Z" fill="#bfd1d6" />
+          </svg>
+          sanket — -zsh — 80×24
+        </p>
       </div>
 
       <div
         ref={outputRef}
         aria-live="polite"
-        className="h-80 min-h-0 space-y-4 overflow-y-auto sm:h-auto sm:flex-1 px-4 py-4 font-mono text-xs leading-6 sm:px-5"
+        className="mac-screen h-80 min-h-0 space-y-3 overflow-y-auto px-3.5 py-3 font-mono text-[12px] leading-[1.6] sm:h-auto sm:flex-1"
         onClick={() => inputRef.current?.focus()}
       >
+        <p ref={loginRef} className="text-secondary">
+          Last login on ttys000
+        </p>
         {entries.map((entry, index) => (
           <div key={`${entry.command}-${index}`}>
             {entry.command ? (
               <p className="text-primary">
-                <span className="mr-2 text-accent" aria-hidden="true">$</span>
+                <Prompt />
                 {entry.command}
               </p>
             ) : null}
@@ -149,34 +197,51 @@ export function TerminalBox() {
             </div>
           </div>
         ))}
-        <form onSubmit={submit} className="flex items-center gap-2">
-          <label htmlFor="terminal-command" className="text-accent">$</label>
-          <input
-            ref={inputRef}
-            id="terminal-command"
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowUp") {
-                event.preventDefault();
-                navigateHistory(1);
-              } else if (event.key === "ArrowDown") {
-                event.preventDefault();
-                navigateHistory(-1);
-              }
-            }}
-            aria-label="Enter a terminal command"
-            className="min-w-0 flex-1 bg-transparent text-primary caret-accent outline-none placeholder:text-muted"
-            placeholder="Type a command…"
-          />
+        <form onSubmit={submit} className="flex items-center">
+          <label htmlFor="terminal-command">
+            <Prompt />
+          </label>
+          {/* The input is invisible and sits over a mirror that draws the
+              text with a block cursor, the way Terminal does. */}
+          <div className="relative min-w-0 flex-1">
+            <p aria-hidden="true" className="whitespace-pre text-primary">
+              {value.slice(0, caret)}
+              <span className={`mac-cursor ${focused ? "" : "is-idle"}`}>{value[caret] ?? " "}</span>
+              {value.slice(caret + 1)}
+            </p>
+            <input
+              ref={inputRef}
+              id="terminal-command"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              value={value}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setCaret(event.target.selectionStart ?? event.target.value.length);
+              }}
+              onSelect={syncCaret}
+              onKeyUp={syncCaret}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  navigateHistory(1);
+                } else if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  navigateHistory(-1);
+                }
+              }}
+              aria-label="Enter a terminal command"
+              className="absolute inset-0 w-full bg-transparent text-transparent caret-transparent outline-none selection:bg-accent/30"
+            />
+          </div>
           <button type="submit" className="sr-only">Run command</button>
         </form>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-4 py-2.5 font-mono text-[10px] text-muted sm:px-5">
+      <div className="mac-statusbar flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 font-mono text-[10px] text-secondary">
         <span>try</span>
         {commands.slice(0, 5).map((command) => (
           <button
@@ -184,6 +249,7 @@ export function TerminalBox() {
             type="button"
             onClick={() => {
               setValue(command);
+              setCaret(command.length);
               inputRef.current?.focus();
             }}
             className="rounded-md border border-border px-2 py-0.5 transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"

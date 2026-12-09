@@ -312,3 +312,96 @@ body {
     animation: none !important;
   }
 }
+
+/* macOS Terminal window for /terminal. Chrome colors follow the system
+   window greys for each theme; the traffic lights are Apple's own. */
+.mac-window {
+  --mac-bar: linear-gradient(180deg, #ececec, #e2e2e2);
+  --mac-bar-line: #d1d1d1;
+  --mac-screen: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  background: var(--mac-screen);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 10px 30px -6px rgba(0, 0, 0, 0.18),
+    0 24px 60px -12px rgba(0, 0, 0, 0.16);
+}
+[data-theme="dark"] .mac-window {
+  --mac-bar: linear-gradient(180deg, #303032, #29292b);
+  --mac-bar-line: #0d0d0e;
+  --mac-screen: #1e1e1f;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 18px 50px -10px rgba(0, 0, 0, 0.75);
+}
+.mac-titlebar {
+  background: var(--mac-bar);
+  border-bottom: 1px solid var(--mac-bar-line);
+}
+.mac-statusbar {
+  background: var(--mac-bar);
+  border-top: 1px solid var(--mac-bar-line);
+}
+.mac-screen {
+  background: var(--mac-screen);
+}
+.mac-light {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2);
+}
+.mac-light svg {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.mac-light-zoom svg path {
+  stroke: none;
+}
+.mac-lights:hover .mac-light svg {
+  opacity: 1;
+}
+.mac-light-close {
+  background: #ff5f57;
+  color: #4d0000;
+}
+.mac-light-min {
+  background: #febc2e;
+  color: #985700;
+}
+.mac-light-zoom {
+  background: #28c840;
+  color: #006500;
+}
+/* Terminal's block cursor: solid while typing, blinking when idle, and a
+   hollow box when the window is not focused. */
+.mac-cursor {
+  background: var(--accent);
+  color: var(--mac-screen);
+  animation: mac-blink 1.06s steps(1) infinite;
+}
+.mac-cursor.is-idle {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  animation: none;
+}
+@keyframes mac-blink {
+  50% {
+    background: transparent;
+    color: inherit;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mac-cursor {
+    animation: none;
+  }
+}

@@ -131,7 +131,7 @@ function readPalette(): Palette {
     secondary: v("--text-secondary", "#52525b"),
     muted: v("--text-muted", "#6b6b74"),
     surface: v("--surface", "#ffffff"),
-    accent: v("--accent", "#2563eb"),
+    accent: v("--accent", "#1a7f37"),
     edge: v("--canvas-stroke", "rgba(17,17,19,0.14)"),
     edgeStrong: v("--canvas-stroke-strong", "rgba(17,17,19,0.42)"),
     // --font-mono is an unresolved var() at the root; canvas needs the

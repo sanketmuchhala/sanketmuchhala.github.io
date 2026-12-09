@@ -17,12 +17,17 @@
   /* Slightly darker than #71717a so it stays >= 4.5:1 on hover surfaces. */
   --text-muted: #6b6b74;
   --border: #e4e4e7;
-  --accent: #2563eb;
-  /* Generative canvas: hairline stroke and dot-matrix fill. */
+  /* GitHub green, darkened to 4.9:1 on --bg so links and labels pass AA. */
+  --accent: #1a7f37;
+  /* Canvas hairlines (skill map edges). */
   --canvas-stroke: rgba(17, 17, 19, 0.14);
   --canvas-stroke-strong: rgba(17, 17, 19, 0.42);
-  --canvas-dot: rgba(17, 17, 19, 0.22);
-  --canvas-glow: rgba(37, 99, 235, 0.55);
+  /* Contribution grid: GitHub's sequential green ramp, empty day first. */
+  --contrib-0: #ebedf0;
+  --contrib-1: #9be9a8;
+  --contrib-2: #40c463;
+  --contrib-3: #30a14e;
+  --contrib-4: #216e39;
 }
 
 [data-theme="dark"] {
@@ -36,11 +41,15 @@
   /* Lighter than #71717a, which is ~4.1:1 here; this keeps AA on all surfaces. */
   --text-muted: #82828b;
   --border: #242428;
-  --accent: #60a5fa;
+  /* GitHub's dark-mode green; 7.4:1 on --surface. */
+  --accent: #3fb950;
   --canvas-stroke: rgba(244, 244, 245, 0.12);
   --canvas-stroke-strong: rgba(244, 244, 245, 0.4);
-  --canvas-dot: rgba(244, 244, 245, 0.2);
-  --canvas-glow: rgba(96, 165, 250, 0.6);
+  --contrib-0: #1c1c1f;
+  --contrib-1: #0e4429;
+  --contrib-2: #006d32;
+  --contrib-3: #26a641;
+  --contrib-4: #39d353;
 }
 
 @theme inline {
@@ -126,32 +135,23 @@ body {
    and the footer sit in the same place on every page. It steps down for
    shorter windows; below 640px wide or 660px tall, pages take their natural
    height and scroll. --figure-h is what a page's main figure gets after
-   the section title row, and --signal-h sizes the home header graphic. */
+   the section title row. */
 :root {
   --figure-h: 24.5rem;
-  --signal-h: 10rem;
-}
-@media (min-width: 640px) {
-  :root {
-    --signal-h: 13rem;
-  }
 }
 @media (min-width: 640px) and (min-height: 660px) {
   :root {
     --page-h: 25rem;
-    --signal-h: 5.5rem;
   }
 }
 @media (min-width: 640px) and (min-height: 741px) {
   :root {
     --page-h: 28rem;
-    --signal-h: 8rem;
   }
 }
 @media (min-width: 640px) and (min-height: 861px) {
   :root {
     --page-h: 32.5rem;
-    --signal-h: 13rem;
   }
 }
 @media (min-width: 640px) and (min-height: 660px) {

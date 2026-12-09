@@ -4,8 +4,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEve
 import {
   LAB_LABEL,
   LAB_TABS,
+  type Country,
   type FrontierModel,
   type FrontierPayload,
+  type InferenceModel,
+  type Lab,
   type LabTab,
 } from "@/data/frontier-labs";
 
@@ -14,7 +17,27 @@ const PAD_Y = 10;
 const PILL_H = 22;
 /** Estimation band drawn around each run, in powers of ten. */
 const BAND_DEX = 0.25;
-const START = Date.parse("2020-01-01");
+const TRAINING_START = Date.parse("2020-01-01");
+const LIVE_DAYS = 90;
+
+type Mode = "training" | "inference";
+
+/** One plotted model, whichever view it belongs to. */
+type Point = {
+  id: string;
+  name: string;
+  lab: Lab;
+  country: Country;
+  releaseDate: string;
+  /** Training cost in USD, or blended inference price per 1M tokens. */
+  value: number;
+  /** Fresh launch: gets the pulsing ring. */
+  live: boolean;
+  pill: string;
+};
+
+/** Each lab keeps one color in both views (tokens in globals.css). */
+const labColor = (lab: Lab) => `var(--lab-${lab})`;
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -32,38 +55,84 @@ function flops(n: number) {
 
 const monthYear = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
 
-function pillText(m: FrontierModel) {
+const price = (n: number) => `$${n.toFixed(2)}`;
+
+function trainingPill(m: FrontierModel) {
   const name = m.name.toUpperCase();
   if (m.source === "live_launch") {
     const p = m.pricePer1M;
-    return p ? `${name} · LIVE · $${p.prompt.toFixed(2)} + $${p.completion.toFixed(2)}/1M TOK` : `${name} · LIVE`;
+    return p ? `${name} · LIVE · ${price(p.prompt)} + ${price(p.completion)}/1M TOK` : `${name} · LIVE`;
   }
   const cost = m.plotBasis === "reported" ? money(m.plotCostUsd) : `~${money(m.plotCostUsd)}`;
   return [name, monthYear(m.releaseDate), cost, m.flop ? flops(m.flop) : null].filter(Boolean).join(" · ");
 }
 
-/** Runs that set a new cost record, oldest first: the frontier envelope. */
-function envelope(models: FrontierModel[]) {
+const inferencePill = (m: InferenceModel) =>
+  `${m.name.toUpperCase()} · ${monthYear(m.releaseDate)} · ${price(m.pricePer1M.prompt)} + ${price(m.pricePer1M.completion)}/1M TOK`;
+
+const trainingPoints = (models: FrontierModel[]): Point[] =>
+  models.map((m) => ({
+    id: m.id,
+    name: m.name,
+    lab: m.lab,
+    country: m.country,
+    releaseDate: m.releaseDate,
+    value: m.plotCostUsd,
+    live: m.source === "live_launch",
+    pill: trainingPill(m),
+  }));
+
+const inferencePoints = (models: InferenceModel[], end: number): Point[] =>
+  models.map((m) => ({
+    id: m.id,
+    name: m.name,
+    lab: m.lab,
+    country: m.country,
+    releaseDate: m.releaseDate,
+    value: m.blendedPer1M,
+    live: (end - Date.parse(m.releaseDate)) / 86_400_000 <= LIVE_DAYS,
+    pill: inferencePill(m),
+  }));
+
+/** Points that set a new high, oldest first: the frontier envelope. */
+function envelope(points: Point[]) {
   let best = 0;
-  return models.filter((m) => m.plotCostUsd > best && (best = m.plotCostUsd));
+  return points.filter((m) => m.value > best && (best = m.value));
 }
 
 /**
- * The log scale's floor is the 5th percentile of plotted costs: a handful of
- * tiny research runs would otherwise flatten the frontier into the top edge.
+ * The log scale's floor is the 5th percentile: a handful of tiny research
+ * runs would otherwise flatten the frontier into the top edge.
  */
-function scaleOf(all: FrontierModel[]) {
-  const logs = all.map((m) => Math.log10(m.plotCostUsd)).sort((a, b) => a - b);
+function scaleOf(all: Point[]) {
+  const logs = all.map((m) => Math.log10(m.value)).sort((a, b) => a - b);
   const floor = logs[Math.floor(logs.length * 0.05)] ?? 0;
   return {
     lo: floor - BAND_DEX,
     hi: (logs.at(-1) ?? 1) + BAND_DEX,
-    models: all.filter((m) => Math.log10(m.plotCostUsd) >= floor),
+    points: all.filter((m) => Math.log10(m.value) >= floor),
   };
 }
 
+/** Each view: where its timeline starts, its reference line, and how that line is labelled. */
+const VIEW = {
+  training: { refLog: 7, refLabel: (v: number) => money(v) },
+  inference: { refLog: 0, refLabel: (v: number) => `${price(v).replace(/\.00$/, "")}/1M` },
+} as const;
+
 export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
-  const { lo, hi, models } = useMemo(() => scaleOf(data.models), [data.models]);
+  const end = Date.parse(data.summary.lastSynced);
+  const [mode, setMode] = useState<Mode>("training");
+  const { lo, hi, points: models } = useMemo(
+    () =>
+      scaleOf(mode === "training" ? trainingPoints(data.models) : inferencePoints(data.inference, end)),
+    [mode, data.models, data.inference, end],
+  );
+  // Inference prices start when OpenRouter's catalog does, not in 2020.
+  const start =
+    mode === "training" || !models.length
+      ? TRAINING_START
+      : Date.UTC(Number(models[0].releaseDate.slice(0, 4)), 0, 1);
   const [tab, setTab] = useState<LabTab>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
@@ -94,6 +163,11 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
         setTab(lab);
         setSelectedId(null);
       }
+      const view = hash.match(/^#frontier-view=(training|inference)$/)?.[1] as Mode | undefined;
+      if (view) {
+        setMode(view);
+        setSelectedId(null);
+      }
       const country = hash.match(/^#frontier-latest=(us|cn)$/)?.[1];
       if (country) {
         const latest = models.filter((m) => m.country === country.toUpperCase()).at(-1);
@@ -119,24 +193,23 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
     return () => ro.disconnect();
   }, []);
 
-  const pill = active ? pillText(active) : "";
+  const pill = active ? active.pill : "";
   useLayoutEffect(() => {
     if (pillRef.current) setPillW(pillRef.current.offsetWidth);
   }, [pill, width]);
 
   // Scales are fixed over every lab, so switching tabs never rescales the chart.
-  const end = Date.parse(data.summary.lastSynced);
-  const x = (date: string) => ((Date.parse(date) - START) / (end - START)) * width;
+  const x = (date: string) => ((Date.parse(date) - start) / (end - start)) * width;
   const yLog = (v: number) => PAD_Y + (1 - (v - lo) / (hi - lo)) * (HEIGHT - PAD_Y * 2);
   const y = (usd: number) => yLog(Math.log10(usd));
   const crisp = (v: number) => Math.round(v) + 0.5;
-  // Reference hairline at $10M, a familiar order of magnitude for a frontier run.
-  const refLog = Math.min(hi, Math.max(lo, 7));
+  // Reference hairline: $10M for a training run, $1 per 1M tokens for inference.
+  const refLog = Math.min(hi, Math.max(lo, VIEW[mode].refLog));
 
   const activeTime = active ? Date.parse(active.releaseDate) : end;
-  const past = (m: FrontierModel) => Date.parse(m.releaseDate) <= activeTime;
-  const pathOf = (pts: FrontierModel[]) =>
-    pts.map((m, i) => `${i ? "L" : "M"}${x(m.releaseDate).toFixed(1)},${y(m.plotCostUsd).toFixed(1)}`).join("");
+  const past = (m: Point) => Date.parse(m.releaseDate) <= activeTime;
+  const pathOf = (pts: Point[]) =>
+    pts.map((m, i) => `${i ? "L" : "M"}${x(m.releaseDate).toFixed(1)},${y(m.value).toFixed(1)}`).join("");
   // The record holds until today, so the envelope runs flat to the right edge.
   const today = new Date(end).toISOString().slice(0, 10);
   const last = frontier.at(-1);
@@ -161,7 +234,7 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
     if (!active) return;
     const i = visible.indexOf(active);
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    let next: FrontierModel | undefined;
+    let next: Point | undefined;
     if (step) next = visible[Math.max(0, Math.min(visible.length - 1, i + step))];
     if (e.key === "Home") next = visible[0];
     if (e.key === "End") next = visible.at(-1);
@@ -171,15 +244,19 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
   };
 
   const dotX = active && width ? x(active.releaseDate) : 0;
-  const dotY = active ? y(active.plotCostUsd) : 0;
+  const dotY = active ? y(active.value) : 0;
   const pillLeft = Math.max(0, Math.min(width - pillW, dotX - pillW / 2));
   const pillTop = dotY + 9 + PILL_H <= HEIGHT ? dotY + 9 : dotY - 9 - PILL_H;
-  const startYear = new Date(START).getUTCFullYear();
+  const startYear = new Date(start).getUTCFullYear();
   const endYear = new Date(end).getUTCFullYear();
 
   return (
     <figure
-      aria-label={`Frontier AI training cost since ${startYear}: ${data.summary.totalModels} US and Chinese models, frontier compute growing ${data.summary.scalingPerYear.toLowerCase()}.`}
+      aria-label={
+        mode === "training"
+          ? `Frontier AI training cost since ${startYear}: ${data.summary.totalModels} US and Chinese models, frontier compute growing ${data.summary.scalingPerYear.toLowerCase()}. Dot colors mark the lab.`
+          : `Frontier AI inference prices since ${startYear}: ${models.length} US and Chinese models, blended price per 1M tokens. Dot colors mark the lab.`
+      }
     >
       {/* Lab filter strip */}
       <div
@@ -207,6 +284,10 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
                 className={`size-1.5 rounded-full bg-[var(--mkt-up)] transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
               />
               {LAB_LABEL[t]}
+              {/* Swatch: the tabs double as the color legend. */}
+              {t !== "all" ? (
+                <span aria-hidden="true" className="size-1.5 rounded-[1px]" style={{ backgroundColor: labColor(t) }} />
+              ) : null}
             </button>
           );
         })}
@@ -216,7 +297,11 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
         ref={boxRef}
         tabIndex={0}
         role="slider"
-        aria-label="Frontier releases over time, training cost on a log scale"
+        aria-label={
+          mode === "training"
+            ? "Frontier releases over time, training cost on a log scale"
+            : "Frontier releases over time, inference price on a log scale"
+        }
         aria-valuemin={0}
         aria-valuemax={Math.max(0, visible.length - 1)}
         aria-valuenow={active ? visible.indexOf(active) : 0}
@@ -249,14 +334,14 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
               textAnchor="start"
               className="fill-[var(--text-muted)] font-mono text-[9px]"
             >
-              {money(10 ** refLog)}
+              {VIEW[mode].refLabel(10 ** refLog)}
             </text>
 
-            {/* Every run, with its estimation band; other labs fade out. */}
+            {/* Every model, with its estimation band; other labs fade out. */}
             {models.map((m) => {
               const shown = tab === "all" || m.lab === tab;
               const cx = x(m.releaseDate);
-              const log = Math.log10(m.plotCostUsd);
+              const log = Math.log10(m.value);
               const tone = past(m) ? "var(--mkt-ink)" : "var(--mkt-up)";
               return (
                 <g key={m.id} style={{ opacity: shown ? 1 : 0, transition: "opacity 300ms ease" }}>
@@ -270,16 +355,16 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
                     strokeWidth={1}
                     shapeRendering="crispEdges"
                   />
-                  {m.source === "live_launch" && shown ? (
+                  {m.live && shown ? (
                     <circle cx={cx} cy={yLog(log)} r={1.25} fill="none" stroke="var(--mkt-up)" strokeWidth={1} className="fc-pulse" />
                   ) : null}
-                  <circle cx={cx} cy={yLog(log)} r={1.25} fill={m.source === "live_launch" ? "var(--mkt-up)" : tone} />
+                  <circle cx={cx} cy={yLog(log)} r={1.25} fill={labColor(m.lab)} />
                 </g>
               );
             })}
 
             {/* Frontier envelope: charcoal up to the active release, sage beyond. */}
-            <g key={tab} className="mkt-reveal">
+            <g key={`${mode}-${tab}`} className="mkt-reveal">
               <path d={pathOf(behind)} fill="none" stroke="var(--mkt-ink)" strokeWidth={1.35} strokeLinejoin="round" strokeLinecap="round" />
               {ahead.length > 1 ? (
                 <path d={pathOf(ahead)} fill="none" stroke="var(--mkt-up)" strokeWidth={1.35} strokeLinejoin="round" strokeLinecap="round" />
@@ -317,10 +402,34 @@ export function FrontierComputePulse({ data }: { data: FrontierPayload }) {
         ) : null}
       </div>
 
-      <div className="mt-1 flex items-center justify-between gap-3 font-mono text-[11px] text-muted tabular-nums" aria-hidden="true">
-        <span>{startYear}</span>
-        <span className="truncate text-[10px]">data: epoch.ai + openrouter · auto-sync</span>
-        <span>{endYear}</span>
+      <div className="mt-1 flex items-center justify-between gap-3 font-mono text-[11px] text-muted tabular-nums">
+        <span aria-hidden="true">{startYear}</span>
+        <span className="flex min-w-0 items-center gap-2 text-[10px]">
+          {/* View switch: training cost or inference price, same labs, same colors. */}
+          <span role="group" aria-label="Chart view" className="flex shrink-0 gap-2 uppercase tracking-wide">
+            {(["training", "inference"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => {
+                  setMode(m);
+                  setSelectedId(null);
+                  setHoverId(null);
+                }}
+                className={`transition-colors ${
+                  mode === m ? "text-primary underline decoration-border underline-offset-4" : "hover:text-secondary"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </span>
+          <span aria-hidden="true" className="hidden truncate sm:inline">
+            · data: epoch.ai + openrouter · auto-sync
+          </span>
+        </span>
+        <span aria-hidden="true">{endYear}</span>
       </div>
     </figure>
   );

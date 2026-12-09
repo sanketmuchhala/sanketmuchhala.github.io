@@ -221,6 +221,28 @@ body {
   }
 }
 
+/* Frontier chart lab colors: the same entity keeps the same color in the
+   training and inference views. Light and dark are separate steps. */
+:root,
+[data-theme="light"] {
+  --lab-openai: #257de0;
+  --lab-anthropic: #f47230;
+  --lab-google: #00b894;
+  --lab-deepseek: #f2a600;
+  --lab-qwen: #ee7fac;
+  --lab-kimi: #6a4ce2;
+  --lab-other: #a1a1aa;
+}
+[data-theme="dark"] {
+  --lab-openai: #338ced;
+  --lab-anthropic: #e76624;
+  --lab-google: #00a888;
+  --lab-deepseek: #d28e05;
+  --lab-qwen: #e24d8b;
+  --lab-kimi: #9887ef;
+  --lab-other: #63636b;
+}
+
 /* Frontier chart: a launch with no training data yet breathes softly. */
 @keyframes fc-pulse {
   0% {

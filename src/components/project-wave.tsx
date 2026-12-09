@@ -97,6 +97,10 @@ const staggerCss = timeline
 export function ProjectWave() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  // The last painted scale and opacity of each bar. Opening the spine moves
+  // the bars to a new parent, so React mounts fresh elements; they start
+  // from these values so the view transition has a real shape to fly to.
+  const painted = useRef<{ s: string; o: string }[]>([]);
   const colRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeRef = useRef(timeline.length - 1);
   const pinnedRef = useRef(false);
@@ -232,8 +236,10 @@ export function ProjectWave() {
           s *= 1 - Math.pow(1 - t, 3);
         }
         // CSS picks the axis: scaleY in the wave, scaleX in the spine.
+        const o = String(REST_OPACITY + (1 - REST_OPACITY) * glow);
         bar.style.setProperty("--s", String(s));
-        bar.style.opacity = String(REST_OPACITY + (1 - REST_OPACITY) * glow);
+        bar.style.opacity = o;
+        painted.current[i] = { s: String(s), o };
       }
       if (!introPending) introDone = true;
 
@@ -341,6 +347,11 @@ export function ProjectWave() {
                 <span
                   ref={(el) => {
                     barRefs.current[i] = el;
+                    const last = painted.current[i];
+                    if (el && last) {
+                      el.style.setProperty("--s", last.s);
+                      el.style.opacity = last.o;
+                    }
                   }}
                   className={`wave-bar flex will-change-transform ${
                     vertical

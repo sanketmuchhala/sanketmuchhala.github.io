@@ -8,14 +8,16 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
 /** Products in active development, each with its size and language split. */
 export function BuildingList() {
   return (
-    <ul>
+    // Rows share the frame's height, so the last rule lands on the frame's
+    // bottom edge like every other page; phones use natural height.
+    <ul className="flex flex-col sm:h-full">
       {building.map((p) => {
         const loc = projectLoc[p.id];
         return (
           <li
             key={p.id}
             id={p.id}
-            className="grid scroll-mt-8 gap-x-5 gap-y-2 border-b border-border py-3 sm:grid-cols-[minmax(0,1fr)_10.5rem]"
+            className="grid scroll-mt-8 gap-x-5 gap-y-2 border-b border-border py-3 sm:flex-1 sm:grid-cols-[minmax(0,1fr)_10.5rem] sm:content-center"
           >
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-3">

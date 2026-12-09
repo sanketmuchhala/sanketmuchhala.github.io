@@ -1,0 +1,32 @@
+import { profile } from "@/data/profile";
+
+const footerLinks = [
+  { label: "GitHub", href: profile.links.github },
+  { label: "LinkedIn", href: profile.links.linkedin },
+  { label: "Email", href: `mailto:${profile.email}` },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="mx-auto w-full max-w-2xl px-6 pb-12">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-6 text-xs text-muted">
+        <p className="tabular-nums">© 2026 {profile.name}</p>
+        <ul className="flex gap-x-4">
+          {footerLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                {...(link.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="transition-colors hover:text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+  );
+}

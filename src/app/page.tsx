@@ -1,10 +1,9 @@
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Intro } from "@/components/intro";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex max-w-2xl items-center justify-between px-6 py-24">
-      <h1 className="text-xl font-medium">Sanket Muchhala</h1>
-      <ThemeToggle />
+    <main className="mx-auto w-full max-w-2xl space-y-20 px-6 py-16 sm:py-20">
+      <Intro />
     </main>
   );
 }

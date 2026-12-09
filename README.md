@@ -18,11 +18,12 @@ npm run dev        # http://localhost:3000
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server (rebuilds `/skill-map/` first) |
-| `npm run build` | Static export to `out/` |
+| `npm run dev` | Dev server |
+| `npm run build` | Runs `prebuild` (`generate-well-known.mjs`), then static export to `out/` |
 | `npm run start` | Serve `out/` locally |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |
+| `npm run verify:seo` | Strict SEO, GEO, JSON-LD, link, and agent-endpoint audit against `out/` |
 
 ## Editing content
 
@@ -46,17 +47,23 @@ HTML) and is served at `/blogs/<slug>/`. Add the matching entry to
 
 ```
 src/
-  app/              routes: home, /projects/, /building/, /writing/, /certifications/,
-                    /spaces/, /blogs/[slug], legacy redirects, robots, sitemap
-  components/       header, intro + signal field, project wave + index, building list,
-                    spaces, sections, quick jump, theme toggle, claudos overlay
+  app/              routes: home, /projects/, /projects/[slug]/, /building/, /experience/,
+                    /writing/, /certifications/, /spaces/, /skill-map/, /terminal/,
+                    /blogs/[slug]/, legacy redirects, robots, sitemap, manifest,
+                    and static agent exports (/llms.txt, /llms-full.txt, /profile.json,
+                    /projects.md, /resume.md, /feed.xml)
+  components/       header, intro + frontier compute pulse, project wave + index,
+                    experience timeline, building list, spaces, skill graph, json-ld,
+                    sections, quick jump, theme toggle, claudos overlay
   data/             typed content modules
-  lib/theme.ts      theme storage and the pre-paint init script
+  lib/              theme, site metadata, Schema.org structured data, project write-up
+                    parser, agent export builders, frontier/market data loaders
 content/writing/    long-form posts
-public/             static files served as-is (CNAME, favicon, resume)
+public/             static files served as-is (CNAME, .nojekyll, favicon, resume,
+                    .well-known/agent-card.json, .well-known/security.txt, humans.txt)
 skill-map/          generated graph data and the pipeline source that curates it
-scripts/            skill-map pipeline (Python) and page builder (Node)
-_projects/          project write-ups used as evidence by the skill-map pipeline
+scripts/            skill-map pipeline (Python), well-known generator & SEO/GEO verifier (Node)
+_projects/          long-form project write-ups rendered into /projects/<id>/ at build time
 ```
 
 ## Design system
@@ -127,8 +134,17 @@ The data is `skill-map/data.generated.json`, produced by
 `scripts/build_skill_map.py`; see `docs/skill-map-updating.md`. Regenerate
 with `python3 scripts/build_skill_map.py` after curating `skill-map/source/`.
 
+## SEO, GEO & AI-agent endpoints
+
+All machine-readable endpoints are generated at build time from `src/data/*`,
+`skill-map/data.generated.json`, and `content/writing/*.html`:
+
+- **Search & structured data**: `/robots.txt` (explicitly allows major AI search/retrieval crawlers), `/sitemap.xml` (47 canonical HTML pages including all 36 `/projects/<id>/` write-ups), and Schema.org JSON-LD (`Person`, `WebSite`, `ProfilePage`, `CollectionPage`, `ItemList`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`).
+- **Agent discovery & mirrors**: `/llms.txt`, `/llms-full.txt`, `/profile.json`, `/projects.md`, `/resume.md`, `/feed.xml`, `/.well-known/agent-card.json`, `/.well-known/security.txt`, and `/humans.txt`.
+- **Verification**: `npm run verify:seo` (`scripts/verify-seo-geo.mjs`) validates every HTML page, JSON-LD block, internal link, sitemap URL, and static discovery file in `out/`.
+
 ## Deploy
 
-`.github/workflows/deploy.yml` lints, typechecks, builds, and publishes `out/`
-on every push to `main`. In the repository settings, Pages must use
+`.github/workflows/deploy.yml` lints, typechecks, builds, runs `npm run verify:seo`,
+and publishes `out/` on every push to `main`. In the repository settings, Pages must use
 **Source: GitHub Actions**. The custom domain comes from `public/CNAME`.

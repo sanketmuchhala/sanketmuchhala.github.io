@@ -31,5 +31,20 @@ the `/spaces` page, the skill map, nav, and quick-jump.
 
 - `redesign/minimal`: Claude's parallel branch, where the waveform,
   building page, and line counts were first built.
+- `feat/seo-geo-agents`: 4-agent parallel SEO, GEO & AI-agent visibility
+  sprint merged into `main` (`ba448b4`):
+  - **Claude**: restored 36 indexable `/projects/<id>/` write-up pages from
+    `_projects/*.md`, `noindex` legacy redirects, homepage `<h1>`, and full
+    crawlable SSR DOM across `/`, `/projects/`, `/experience/`, and `/skill-map/`.
+  - **Codex**: added build-time `/llms.txt`, `/llms-full.txt`, `/profile.json`,
+    `/projects.md`, `/resume.md`, `/feed.xml`, `/.well-known/agent-card.json`,
+    `/.well-known/security.txt`, and `/humans.txt`.
+  - **Kimi**: added Schema.org JSON-LD (`Person`, `WebSite`, `ProfilePage`,
+    `CollectionPage`, `ItemList`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`),
+    explicit AI-crawler rules in `robots.ts`, `<head>` discovery links, and
+    `public/resume/index.html` SEO parity.
+  - **AGY**: built `scripts/verify-seo-geo.mjs` (`npm run verify:seo`), wired
+    cross-branch project JSON-LD + sitemap project URLs + CI gate in
+    `.github/workflows/deploy.yml`, and merged everything into `main`.
 - Before merging anything to `main`, switch GitHub Pages to deploy from
   GitHub Actions.

@@ -220,6 +220,30 @@ body {
   }
 }
 
+/* Frontier chart: a launch with no training data yet breathes softly. */
+@keyframes fc-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.fc-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fc-pulse 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-pulse {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
 /* Long-form writing. Kept small and token-based instead of a typography plugin. */
 .prose-post {
   color: var(--text-secondary);

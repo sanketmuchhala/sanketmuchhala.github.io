@@ -39,7 +39,10 @@ export const projects: Project[] = [
     year: 2026,
     domain: "Legal tech",
     live: "https://getmattergraph.com",
-    liveExtra: [{ label: "pilot app", href: "https://pilot.mattergraph.app" }],
+    liveExtra: [
+      // TODO: confirm pilot URL before deploy — not listed in SITE_INVENTORY.md.
+      { label: "pilot app", href: "https://pilot.mattergraph.app" },
+    ],
     stack: ["Next.js", "TypeScript", "Multi-agent", "LLM"],
     highlight:
       "Turns a client's account into a sourced chronology. Every extracted event keeps a pointer to the sentence it came from, conflicts are surfaced as review items, and attorneys keep final judgment.",
@@ -117,7 +120,7 @@ export const projects: Project[] = [
     summary:
       "Open-source multi-agent legal workflow with citation validation and adversarial review.",
     category: "ai",
-    year: 2026,
+    year: 2024,
     domain: "Legal tech",
     live: "https://lex-orchestrator.vercel.app",
     repo: "https://github.com/sanketmuchhala/LexOrchestrator",
@@ -157,7 +160,7 @@ export const projects: Project[] = [
     summary:
       "Interactive Cytoscape.js graph of what programming languages, compilers, and runtimes are built in.",
     category: "web",
-    year: 2026,
+    year: 2024,
     domain: "Data viz",
     live: "https://www.languagelineage.org",
     repo: "https://github.com/sanketmuchhala/LanguageLineage",
@@ -187,6 +190,7 @@ export const projects: Project[] = [
     category: "web",
     year: 2026,
     domain: "E-commerce",
+    // TODO: confirm live URL before deploy — not listed in SITE_INVENTORY.md.
     live: "https://personapunditai-v2.vercel.app",
     stack: ["TypeScript", "Supabase", "PostgreSQL"],
     highlight:
@@ -212,10 +216,11 @@ export const projects: Project[] = [
     summary:
       "Programming language in Python with Gujarati keywords, a lexer, parser, AST, interpreter, CLI, and web playground.",
     category: "tools",
-    year: 2025,
+    year: 2024,
     domain: "Languages",
     live: "https://www.kemlang.cloud",
-    repo: "https://github.com/sanketmuchhala/Gujju.py",
+    liveExtra: [{ label: "kemlang.dev", href: "https://kemlang.dev" }],
+    repo: "https://github.com/sanketmuchhala/kemlang-py",
     stack: ["Python", "Interpreter", "CLI"],
     highlight:
       "A modular interpreter pipeline from tokenizer to runtime, with Gujarati keywords over familiar syntax and a browser playground.",

@@ -82,14 +82,15 @@ const edgeTypeLabel: Record<string, string> = {
 
 const radiusFor = (s: SimNode) => {
   const base: Record<SkillNode["type"], number> = {
-    experience: 9,
-    project: 7.5,
-    capability: 6.5,
-    domain: 6,
-    technology: 4,
-    repository: 3.5,
+    experience: 6.5,
+    project: 5.5,
+    capability: 5,
+    domain: 4.5,
+    technology: 3,
+    repository: 2.5,
   };
-  const boost = Math.min(2, s.degree * 0.18) + (s.node.rank ? s.node.rank * 0.2 : 0);
+  // Busier nodes grow a little, capped so hubs never swamp the canvas.
+  const boost = Math.min(1.6, s.degree * 0.08 + (s.node.rank ?? 0) * 0.1);
   return base[s.node.type] + boost;
 };
 
@@ -133,11 +134,62 @@ function readPalette(): Palette {
     accent: v("--accent", "#2563eb"),
     edge: v("--canvas-stroke", "rgba(17,17,19,0.14)"),
     edgeStrong: v("--canvas-stroke-strong", "rgba(17,17,19,0.42)"),
-    mono: v("--font-mono", "ui-monospace, monospace"),
+    // --font-mono is an unresolved var() at the root; canvas needs the
+    // concrete family that next/font sets on the body.
+    mono:
+      getComputedStyle(document.body).getPropertyValue("--font-geist-mono").trim() ||
+      "ui-monospace, monospace",
   };
 }
 
-export function SkillGraph({ data }: { data: SkillMapData }) {
+/**
+ * Node type is encoded by shape (with a legend), so identity never rests
+ * on color: the page stays monochrome and the accent means "selected".
+ * Subjects (projects, experience) are solid; supports are hollow or small.
+ */
+export const nodeShape: Record<SkillNode["type"], { shape: "circle" | "square" | "diamond"; solid: boolean }> = {
+  experience: { shape: "square", solid: true },
+  project: { shape: "circle", solid: true },
+  capability: { shape: "diamond", solid: false },
+  domain: { shape: "circle", solid: false },
+  technology: { shape: "circle", solid: true },
+  repository: { shape: "square", solid: false },
+};
+
+function tracePath(
+  ctx: CanvasRenderingContext2D,
+  shape: "circle" | "square" | "diamond",
+  x: number,
+  y: number,
+  r: number,
+) {
+  ctx.beginPath();
+  if (shape === "square") {
+    const h = r * 0.86;
+    ctx.rect(x - h, y - h, h * 2, h * 2);
+  } else if (shape === "diamond") {
+    const d = r * 1.18;
+    ctx.moveTo(x, y - d);
+    ctx.lineTo(x + d, y);
+    ctx.lineTo(x, y + d);
+    ctx.lineTo(x - d, y);
+    ctx.closePath();
+  } else {
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+  }
+}
+
+export function SkillGraph({
+  data,
+  generated,
+  children,
+}: {
+  data: SkillMapData;
+  /** Human date the graph data was generated. */
+  generated: string;
+  /** Server-rendered text index: the List view, and the graph's text equivalent. */
+  children: React.ReactNode;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -152,6 +204,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
   const api = useRef<{
     frameNode: (id: string) => void;
     frameVisible: () => void;
+    frameSet: (ids: ReadonlySet<string>) => void;
   } | null>(null);
 
   const byId = useMemo(() => new Map(data.nodes.map((n) => [n.id, n])), [data]);
@@ -203,7 +256,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     ui.current.view = view;
     ui.current.filter = filter;
     ui.current.query = query;
-    ui.current.selectedId = selectedId;
+    ui.current.selectedId = effectiveId;
     ui.current.expanded = expanded;
     ui.current.story = storyData;
   });
@@ -284,7 +337,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       y: (sy - state.size.h / 2) / state.cam.k + state.cam.cy,
     });
 
-    function fitBounds(set: Set<string>, pad = 60) {
+    function fitBounds(set: ReadonlySet<string>, pad = 28) {
       let minX = Infinity,
         minY = Infinity,
         maxX = -Infinity,
@@ -326,7 +379,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
             d2 = 1;
           }
           const d = Math.sqrt(d2);
-          const force = (2600 * alpha) / d2;
+          const force = (4200 * alpha) / d2;
           const fx = (dx / d) * force;
           const fy = (dy / d) * force;
           a.vx += fx;
@@ -348,7 +401,7 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         const b = byIdSim.get(e.target);
         if (!a || !b) continue;
         if (!visible.has(a.node.id) || !visible.has(b.node.id)) continue;
-        const rest = 64;
+        const rest = 82;
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const d = Math.max(1, Math.hypot(dx, dy));
@@ -370,8 +423,11 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
           s.vy = 0;
           continue;
         }
-        s.vx = (s.vx + (WORLD_W / 2 - s.x) * 0.001 * alpha) * 0.82;
-        s.vy = (s.vy + (WORLD_H / 2 - s.y) * 0.001 * alpha) * 0.82;
+        // Centering scales up for sparsely linked nodes, so a one-edge
+        // technology can't drift off and force the camera to zoom out.
+        const gravity = 0.001 + 0.004 / Math.max(1, s.degree);
+        s.vx = (s.vx + (WORLD_W / 2 - s.x) * gravity * alpha) * 0.82;
+        s.vy = (s.vy + (WORLD_H / 2 - s.y) * gravity * alpha) * 0.82;
         // Cap the step so one bad tick can never fling a node off the world.
         const speed = Math.hypot(s.vx, s.vy);
         if (speed > MAX_SPEED) {
@@ -443,7 +499,11 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
         const inFocus =
           focus.size > 0 && focus.has(e.source) && focus.has(e.target);
         ctx.strokeStyle = inFocus ? p.accent : p.edge;
-        ctx.globalAlpha = inFocus ? 0.4 : q && matches.size > 0 ? 0.25 : 1;
+        ctx.globalAlpha = inFocus
+          ? 0.55
+          : focus.size > 0 || (q && matches.size > 0)
+            ? 0.3
+            : 1;
         ctx.beginPath();
         ctx.moveTo(sa.x, sa.y);
         ctx.lineTo(sb.x, sb.y);
@@ -452,29 +512,51 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       ctx.globalAlpha = 1;
 
       // Nodes.
-      const labelQueue: { s: SimNode; x: number; y: number; r: number; hot: boolean }[] = [];
+      const labelQueue: { s: SimNode; x: number; y: number; r: number; prio: number }[] = [];
       for (const s of simNodes) {
         if (!visible.has(s.node.id)) continue;
         const { x, y } = worldToScreen(s.x, s.y);
-        const r = radiusFor(s) * Math.min(1.4, Math.max(0.7, k * 0.9));
+        const r = radiusFor(s) * Math.min(1.15, Math.max(0.75, k));
         const isSel = u.selectedId === s.node.id;
         const isHover = u.hoverId === s.node.id;
         const inStory = Boolean(u.story?.ids.has(s.node.id));
-        const dimmed = (q && matches.size > 0 && !matches.has(s.node.id)) || (focus.size > 0 && !focus.has(s.node.id));
+        const isMatch = matches.has(s.node.id);
+        const inFocus = focus.has(s.node.id);
+        const dimmed =
+          (q && matches.size > 0 && !isMatch) || (focus.size > 0 && !inFocus);
+        const { shape, solid } = nodeShape[s.node.type];
+        const isTech = s.node.type === "technology" || s.node.type === "repository";
 
-        ctx.globalAlpha = dimmed ? 0.1 : 1;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? p.accent : p.surface;
-        ctx.fill();
-        ctx.strokeStyle = isSel || isHover || inStory ? p.accent : p.edgeStrong;
-        ctx.lineWidth = isSel ? 1.6 : 1;
-        ctx.stroke();
+        ctx.globalAlpha = dimmed ? 0.12 : 1;
+        tracePath(ctx, shape, x, y, r);
+        if (isSel) {
+          ctx.fillStyle = p.accent;
+          ctx.fill();
+        } else if (solid) {
+          // A surface ring keeps overlapping solid marks separable.
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = p.surface;
+          ctx.stroke();
+          ctx.fillStyle = isTech ? p.muted : p.ink;
+          ctx.fill();
+        } else {
+          ctx.fillStyle = p.surface;
+          ctx.fill();
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = isTech ? p.muted : p.secondary;
+          ctx.stroke();
+        }
+        if (!isSel && (isHover || inStory || isMatch)) {
+          tracePath(ctx, shape, x, y, r + 2.5);
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = p.accent;
+          ctx.stroke();
+        }
 
         if (isSel) {
           const pulse = reduced.matches ? 0 : Math.sin(now / 320) * 1.6;
           ctx.beginPath();
-          ctx.arc(x, y, r + 4.5 + pulse, 0, Math.PI * 2);
+          ctx.arc(x, y, r + 5 + pulse, 0, Math.PI * 2);
           ctx.strokeStyle = p.accent;
           ctx.globalAlpha = 0.45;
           ctx.lineWidth = 1;
@@ -482,29 +564,41 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
           ctx.globalAlpha = 1;
         }
 
-        const wantsLabel =
-          isSel ||
-          isHover ||
-          matches.has(s.node.id) ||
-          (k > 1.05 && (s.node.tier === "core" || s.node.type === "project" || s.node.type === "experience"));
-        if (wantsLabel) labelQueue.push({ s, x, y, r, hot: isSel || isHover || matches.has(s.node.id) });
+        if (dimmed) continue;
+        // Label priority: what the visitor is pointing at, then the
+        // selection's neighborhood, then subjects, then zoomed-in detail.
+        let prio = 0;
+        if (isSel || isHover) prio = 5;
+        else if (isMatch) prio = 4;
+        else if (focus.size > 0 && inFocus) prio = 3;
+        else if (s.node.type === "experience" || s.node.type === "project") prio = 2;
+        else if (k > 1.3 && s.node.tier === "core") prio = 1;
+        if (prio > 0) labelQueue.push({ s, x, y, r, prio });
       }
       ctx.globalAlpha = 1;
 
-      // Labels: hottest first, capped so dense zoom stays legible.
-      labelQueue.sort((a, b) => Number(b.hot) - Number(a.hot));
+      // Labels: highest priority first; lower ones yield to any overlap.
+      labelQueue.sort((a, b) => b.prio - a.prio || b.s.degree - a.s.degree);
       ctx.font = `10px ${p.mono}`;
       ctx.textBaseline = "middle";
-      const shown: { x: number; y: number }[] = [];
-      const maxLabels = 70;
-      for (let i = 0; i < Math.min(maxLabels, labelQueue.length); i++) {
-        const { s, x, y, r, hot } = labelQueue[i];
-        const lx = x + r + 4;
-        const ly = y;
-        if (!hot && shown.some((t) => Math.abs(t.x - lx) < 56 && Math.abs(t.y - ly) < 12)) continue;
-        shown.push({ x: lx, y: ly });
-        ctx.fillStyle = hot ? p.ink : p.secondary;
-        ctx.fillText(s.node.name, lx, ly);
+      const boxes: { x: number; y: number; w: number }[] = [];
+      for (const { s, x, y, r, prio } of labelQueue) {
+        const text = s.node.name;
+        const tw = ctx.measureText(text).width;
+        let lx = x + r + 4;
+        if (lx + tw > w - 4) lx = x - r - 4 - tw;
+        const hit = boxes.some(
+          (b) => lx < b.x + b.w + 6 && lx + tw + 6 > b.x && Math.abs(b.y - y) < 12,
+        );
+        if (hit && prio < 4) continue;
+        boxes.push({ x: lx, y, w: tw });
+        // A surface halo keeps labels legible over edges.
+        ctx.lineWidth = 3;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = p.surface;
+        ctx.strokeText(text, lx, y);
+        ctx.fillStyle = prio >= 3 ? p.ink : p.secondary;
+        ctx.fillText(text, lx, y);
       }
     }
 
@@ -555,10 +649,12 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       frameNode: (id: string) => {
         const s = byIdSim.get(id);
         if (!s) return;
-        state.target = { cx: s.x, cy: s.y, k: Math.max(state.target.k, 1.7) };
+        // Pan to the node; zoom only enough to read it, keeping its context.
+        state.target = { cx: s.x, cy: s.y, k: Math.max(state.target.k, 1.15) };
         if (reduced.matches) state.cam = { ...state.target };
       },
       frameVisible: () => fitBounds(computeVisible(ui.current)),
+      frameSet: (ids: ReadonlySet<string>) => fitBounds(ids, 48),
     };
 
     const visibleAt = () => computeVisible(ui.current);
@@ -711,12 +807,20 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     raf = requestAnimationFrame(loop);
 
     // Re-fit when the view or filter materially changes the node count.
-    let lastSignature = "";
+    // The warm-up above settled exactly this view and filter.
+    let lastSignature = `${ui.current.view}|${ui.current.filter}`;
     const unfocusTimer = setInterval(() => {
       const sig = `${ui.current.view}|${ui.current.filter}`;
       if (sig !== lastSignature) {
         lastSignature = sig;
-        fitBounds(computeVisible(ui.current));
+        // Newly revealed nodes start at their cluster wells; settle them
+        // now so the view never opens on an unrelaxed layout.
+        state.alpha = 1;
+        for (let i = 0; i < 160; i++) physicsTick();
+        state.alpha = 0.08;
+        // A running tour owns the camera.
+        if (ui.current.story) fitBounds(ui.current.story.ids, 48);
+        else fitBounds(computeVisible(ui.current));
       }
     }, 400);
 
@@ -739,7 +843,6 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
 
   /* ── Selection helpers ── */
   const selected = effectiveId ? byId.get(effectiveId) : undefined;
-  const selectedName = selected?.name;
   const neighbors = useMemo(() => {
     if (!effectiveId) return [];
     const list = adjacency.get(effectiveId) ?? [];
@@ -749,24 +852,26 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
       .slice(0, 10);
   }, [effectiveId, adjacency, byId]);
 
-  const typeCounts = useMemo(() => {
-    const tiers = views.find((v) => v.id === view)!.tiers;
-    const pred = filters.find((f) => f.id === filter)!.pred;
-    const visible = data.nodes.filter(
-      (n) => (tiers.has(n.tier) || expanded.has(n.id)) && pred(n),
-    );
-    const counts = new Map<string, number>();
-    for (const n of visible) counts.set(n.type, (counts.get(n.type) ?? 0) + 1);
-    return counts;
-  }, [data, view, filter, expanded]);
 
   const [copied, setCopied] = useState(false);
+  const [mode, setMode] = useState<"graph" | "list">("graph");
+
+  /** Per-filter counts within the current tier view, for the legend. */
+  const filterCounts = useMemo(() => {
+    const tiers = views.find((v) => v.id === view)!.tiers;
+    const inTier = data.nodes.filter((n) => tiers.has(n.tier));
+    return new Map(filters.map((f) => [f.id, inTier.filter(f.pred).length]));
+  }, [data, view]);
 
   /* ── Deep links: parse once on mount, write back on change ── */
+  const initialQuery = useRef<string | null>(null);
   useEffect(() => {
-    // Defer so the initial parse never runs during the render phase.
+    // Capture the query once, before the write-back effect below replaces
+    // it (Strict Mode re-runs this effect after that write); apply it a
+    // tick later so state never updates during render.
+    initialQuery.current ??= window.location.search;
+    const p = new URLSearchParams(initialQuery.current);
     const t = setTimeout(() => {
-      const p = new URLSearchParams(window.location.search);
       const v = p.get("view");
       if (v && views.some((x) => x.id === v)) setView(v as ViewId);
       const s = p.get("story");
@@ -790,10 +895,19 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }, [view, selectedId, storyId]);
 
-  /* ── Story walkthrough: the current stop drives the camera ── */
+  /* ── Story walkthrough: frame the whole tour once and hold the camera
+     still while stepping, so stops are seen in relation to each other.
+     Leaving a tour returns to the full view. ── */
+  const hadStory = useRef(false);
   useEffect(() => {
-    if (story && storyStopId) api.current?.frameNode(storyStopId);
-  }, [story, storyStopId]);
+    if (storyData) {
+      hadStory.current = true;
+      api.current?.frameSet(storyData.ids);
+    } else if (hadStory.current) {
+      hadStory.current = false;
+      api.current?.frameVisible();
+    }
+  }, [storyData]);
 
   const exitStory = () => setStoryId(null);
 
@@ -868,150 +982,141 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
     }
   };
 
+  const typeRows: { id: FilterId; type: SkillNode["type"]; label: string }[] = [
+    { id: "experience", type: "experience", label: "Experience" },
+    { id: "project", type: "project", label: "Projects" },
+    { id: "capability", type: "capability", label: "Capabilities" },
+    { id: "domain", type: "domain", label: "Domains" },
+  ];
+  const techChips: FilterId[] = ["language", "ai", "data", "cloud", "tool"];
+  const techCount = data.nodes.filter(
+    (n) => n.type === "technology" && views.find((v) => v.id === view)!.tiers.has(n.tier),
+  ).length;
+  const repoCount = data.nodes.filter(
+    (n) => n.type === "repository" && views.find((v) => v.id === view)!.tiers.has(n.tier),
+  ).length;
+  const toggleFilter = (id: FilterId) => setFilter((f) => (f === id ? "all" : id));
+  const filterLabel = (id: FilterId) => filters.find((f) => f.id === id)!.label.toLowerCase();
+
   return (
-    <section aria-label="Interactive knowledge graph" className="space-y-3">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-3">
-        <div role="group" aria-label="Graph view" className="flex gap-3 font-mono text-xs">
-          {views.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              aria-pressed={view === v.id}
-              onClick={() => setView(v.id)}
-              className={`transition-colors ${
-                view === v.id ? "text-primary" : "text-muted hover:text-secondary"
-              }`}
-            >
-              {v.label.toLowerCase()}
-            </button>
-          ))}
-        </div>
-        <input
-          ref={searchRef}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter nodes… (f)"
-          aria-label="Filter nodes by name or description"
-          className="min-w-40 flex-1 rounded-md border border-border bg-transparent px-2.5 py-1.5 font-mono text-xs text-primary outline-none placeholder:text-muted sm:max-w-56"
-        />
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedId(null);
-            setQuery("");
-          }}
-          className="font-mono text-xs text-muted transition-colors hover:text-primary"
-        >
-          Reset
-        </button>
-      </div>
-
-      <div
-        role="group"
-        aria-label="Filter by node type"
-        className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]"
-      >
-        {filters.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            aria-pressed={filter === f.id}
-            onClick={() => setFilter(f.id)}
-            className={`transition-colors ${
-              filter === f.id ? "text-primary" : "text-muted hover:text-secondary"
-            }`}
-          >
-            {f.label.toLowerCase()}
-            <span className="ml-1 tabular-nums text-muted/70">
-              {f.id === "all"
-                ? data.nodes.length
-                : data.nodes.filter(f.pred).length}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div
-        role="group"
-        aria-label="Story walkthroughs"
-        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border pb-3 font-mono text-[11px]"
-      >
-        <span className="text-muted/70">Stories</span>
-        {stories.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-pressed={storyId === s.id}
-            onClick={() => {
-              setStep(0);
-              setStoryId(storyId === s.id ? null : s.id);
-            }}
-            className={`transition-colors ${
-              storyId === s.id ? "text-primary" : "text-muted hover:text-secondary"
-            }`}
-          >
-            {s.name.toLowerCase()}
-          </button>
-        ))}
-      </div>
-
-      <div
-        ref={wrapRef}
-        className="relative h-[54vh] min-h-88 overflow-hidden rounded-lg border border-border sm:h-[62vh]"
-      >
-        <canvas
-          ref={canvasRef}
-          role="application"
-          tabIndex={0}
-          onKeyDown={onCanvasKey}
-          aria-label="Force-directed graph. Hover to identify nodes; click to open details; arrow keys move between nodes."
-          className="block h-full w-full touch-none"
-        />
-        {story ? (
-          <div
-            className={`absolute inset-x-3 bottom-3 items-center gap-3 rounded-lg border border-border bg-surface px-3.5 py-2.5 shadow-sm sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-w-md ${
-              selected ? "hidden sm:flex" : "flex"
-            }`}
-          >
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-primary">{story.name}</p>
-              <p className="truncate font-mono text-[10px] text-muted tabular-nums">
-                {Math.min(step + 1, story.node_ids.length)} / {story.node_ids.length}
-                {selectedName ? ` · ${selectedName}` : ""}
-              </p>
+    <section aria-labelledby="skill-map-heading">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-3">
+        <h1 id="skill-map-heading" className="text-sm font-medium text-primary">
+          Skill Map
+        </h1>
+        <div className="flex items-baseline gap-4 font-mono text-xs">
+          {mode === "graph" ? (
+            <div role="group" aria-label="Depth" className="flex gap-3">
+              {views.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={view === v.id}
+                  onClick={() => setView(v.id)}
+                  className={`transition-colors ${
+                    view === v.id ? "text-primary" : "text-muted hover:text-secondary"
+                  }`}
+                >
+                  {v.label.toLowerCase()}
+                </button>
+              ))}
             </div>
-            <div className="flex shrink-0 gap-1.5">
+          ) : null}
+          {mode === "graph" ? <span aria-hidden="true" className="h-3 w-px self-center bg-border" /> : null}
+          <div role="group" aria-label="Skill map view" className="flex gap-3">
+            {(["graph", "list"] as const).map((m) => (
               <button
+                key={m}
                 type="button"
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
-                disabled={step === 0}
-                aria-label="Previous stop"
-                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+                className={`capitalize transition-colors ${
+                  mode === m ? "text-primary" : "text-muted hover:text-secondary"
+                }`}
               >
-                ←
+                {m}
               </button>
-              <button
-                type="button"
-                onClick={() => setStep((s) => Math.min(story.node_ids.length - 1, s + 1))}
-                disabled={step >= story.node_ids.length - 1}
-                aria-label="Next stop"
-                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
-              >
-                →
-              </button>
-              <button
-                type="button"
-                onClick={exitStory}
-                aria-label="Exit story"
-                className="rounded-md border border-border px-2 py-1 font-mono text-xs text-muted transition-colors hover:text-primary"
-              >
-                ×
-              </button>
-            </div>
+            ))}
           </div>
-        ) : null}
-        {selected ? (
-          <aside className="absolute inset-x-3 bottom-3 max-h-[70%] overflow-y-auto rounded-lg border border-border bg-surface p-4 shadow-sm sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-4 sm:w-80 sm:max-h-none">
+        </div>
+      </div>
+
+      <div className="relative mt-4 grid h-[34rem] grid-rows-[minmax(0,1fr)_13rem] overflow-hidden rounded-lg border border-border sm:h-[24.5rem] sm:grid-cols-[minmax(0,1fr)_15.5rem] sm:grid-rows-1">
+        <div ref={wrapRef} className="relative min-h-0 min-w-0">
+          <canvas
+            ref={canvasRef}
+            role="application"
+            tabIndex={0}
+            onKeyDown={onCanvasKey}
+            aria-label="Force-directed graph of skills and projects. Click a node for its evidence; arrow keys move between nodes; the List view has the same content as text."
+            className="block h-full w-full touch-none outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent"
+          />
+          <input
+            ref={searchRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setQuery("");
+                canvasRef.current?.focus();
+              }
+            }}
+            placeholder="Search  f"
+            aria-label="Search nodes by name or description"
+            className="absolute left-2.5 top-2.5 w-36 rounded-md border border-border bg-surface/90 px-2 py-1 font-mono text-[11px] text-primary outline-none backdrop-blur placeholder:text-muted focus:border-secondary"
+          />
+          <p
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2 left-2.5 max-w-[calc(100%-1.25rem)] truncate rounded bg-surface/85 px-1 font-mono text-[10px] text-muted"
+          >
+            {hoverName ?? "drag · scroll to zoom · click a node · ← → ↑ ↓"}
+          </p>
+        </div>
+
+        <aside
+          aria-label="Details"
+          aria-live="polite"
+          className="min-h-0 overflow-y-auto overscroll-contain border-t border-border p-4 sm:border-l sm:border-t-0"
+        >
+          {story ? (
+            <div className="mb-4 space-y-2 border-b border-border pb-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  Tour · {Math.min(step + 1, story.node_ids.length)} / {story.node_ids.length}
+                </p>
+                <button
+                  type="button"
+                  onClick={exitStory}
+                  className="font-mono text-[10px] text-muted transition-colors hover:text-primary"
+                >
+                  esc ×
+                </button>
+              </div>
+              <p className="text-sm font-medium text-primary">{story.name}</p>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setStep((v) => Math.max(0, v - 1))}
+                  disabled={step === 0}
+                  aria-label="Previous stop"
+                  className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep((v) => Math.min(story.node_ids.length - 1, v + 1))}
+                  disabled={step >= story.node_ids.length - 1}
+                  aria-label="Next stop"
+                  className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-secondary transition-colors hover:text-primary disabled:opacity-40"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {selected ? (
             <NodePanel
               node={selected}
               neighbors={neighbors}
@@ -1028,18 +1133,174 @@ export function SkillGraph({ data }: { data: SkillMapData }) {
               onCopy={copyLink}
               copied={copied}
             />
-          </aside>
-        ) : null}
-        <p className="pointer-events-none absolute left-3 top-2 font-mono text-[10px] text-muted" aria-hidden="true">
-          {hoverName ??
-            `${typeCounts.get("project") ?? 0} projects · ${typeCounts.get("technology") ?? 0} technologies · ${typeCounts.get("capability") ?? 0} capabilities`}
-        </p>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs leading-5 text-secondary">
+                Projects, roles, and skills, each backed by evidence. Pick a node.
+              </p>
+
+              <div>
+                <div className="flex items-baseline justify-between">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-muted">Show</p>
+                  {filter !== "all" || query ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFilter("all");
+                        setQuery("");
+                      }}
+                      className="font-mono text-[10px] text-muted transition-colors hover:text-primary"
+                    >
+                      reset
+                    </button>
+                  ) : null}
+                </div>
+                <ul className="mt-1.5 space-y-0.5">
+                  {typeRows.map((row) => (
+                    <li key={row.id}>
+                      <LegendRow
+                        type={row.type}
+                        label={row.label}
+                        count={filterCounts.get(row.id) ?? 0}
+                        active={filter === row.id}
+                        dim={filter !== "all" && filter !== row.id}
+                        onClick={() => toggleFilter(row.id)}
+                      />
+                    </li>
+                  ))}
+                  <li>
+                    <LegendRow
+                      type="technology"
+                      label="Technologies"
+                      count={techCount}
+                      active={techChips.includes(filter)}
+                      dim={filter !== "all" && !techChips.includes(filter)}
+                      onClick={() => toggleFilter("language")}
+                    />
+                    <div className="mt-0.5 flex flex-wrap gap-x-2 pl-5 font-mono text-[10px]">
+                      {techChips.map((id) => (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={filter === id}
+                          onClick={() => toggleFilter(id)}
+                          className={`transition-colors ${
+                            filter === id ? "text-primary underline underline-offset-2" : "text-muted hover:text-secondary"
+                          }`}
+                        >
+                          {filterLabel(id)}
+                        </button>
+                      ))}
+                    </div>
+                  </li>
+                  {repoCount > 0 ? (
+                    <li>
+                      <LegendRow type="repository" label="Repositories" count={repoCount} active={false} dim={filter !== "all"} />
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted">Tours</p>
+                <ul className="mt-1">
+                  {stories.map((st) => (
+                    <li key={st.id}>
+                      <button
+                        type="button"
+                        title={st.description.trim()}
+                        onClick={() => {
+                          setStep(0);
+                          setStoryId(st.id);
+                        }}
+                        className="group flex w-full items-baseline justify-between gap-2 text-left"
+                      >
+                        <span className="truncate text-xs text-primary underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-secondary">
+                          {st.name}
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-muted tabular-nums">
+                          {st.node_ids.length} stops
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="font-mono text-[10px] text-muted tabular-nums">
+                {data.nodes.length} nodes · {data.edges.length} edges · {generated}
+              </p>
+            </div>
+          )}
+        </aside>
+
+        {/* The text index: the List view, and always present for assistive tech and crawlers. */}
+        <div
+          className={
+            mode === "list"
+              ? "absolute inset-0 overflow-y-auto overscroll-contain bg-surface p-4 sm:p-5"
+              : "sr-only"
+          }
+        >
+          {children}
+        </div>
       </div>
-      <p className="font-mono text-[11px] text-muted">
-        Drag to pan · scroll to zoom · click for evidence · arrows hop nodes · f
-        filters · esc clears
-      </p>
     </section>
+  );
+}
+
+function ShapeGlyph({ type }: { type: SkillNode["type"] }) {
+  const { shape, solid } = nodeShape[type];
+  const tech = type === "technology" || type === "repository";
+  const small = tech;
+  const tone = tech ? "text-muted" : solid ? "text-primary" : "text-secondary";
+  const common = solid
+    ? { fill: "currentColor" }
+    : { fill: "none", stroke: "currentColor", strokeWidth: 1.25 };
+  return (
+    <svg viewBox="0 0 12 12" className={`size-3 shrink-0 ${tone}`} aria-hidden="true">
+      {shape === "square" ? (
+        <rect x={small ? 3.5 : 2} y={small ? 3.5 : 2} width={small ? 5 : 8} height={small ? 5 : 8} {...common} />
+      ) : shape === "diamond" ? (
+        <path d="M6 1.2 10.8 6 6 10.8 1.2 6Z" {...common} />
+      ) : (
+        <circle cx="6" cy="6" r={small ? 2.5 : 4} {...common} />
+      )}
+    </svg>
+  );
+}
+
+function LegendRow({
+  type,
+  label,
+  count,
+  active,
+  dim,
+  onClick,
+}: {
+  type: SkillNode["type"];
+  label: string;
+  count: number;
+  active: boolean;
+  dim: boolean;
+  onClick?: () => void;
+}) {
+  const body = (
+    <>
+      <ShapeGlyph type={type} />
+      <span className={`flex-1 truncate text-xs ${active ? "text-primary underline underline-offset-4" : "text-primary"}`}>
+        {label}
+      </span>
+      <span className="font-mono text-[10px] text-muted tabular-nums">{count}</span>
+    </>
+  );
+  const cls = `flex w-full items-center gap-2 py-0.5 text-left transition-opacity ${dim ? "opacity-45 hover:opacity-80" : ""}`;
+  return onClick ? (
+    <button type="button" aria-pressed={active} onClick={onClick} className={cls}>
+      {body}
+    </button>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 

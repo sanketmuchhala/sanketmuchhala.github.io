@@ -1,6 +1,6 @@
 ---
 layout: project
-rank: 1
+rank: 6
 title: "LexOrchestrator"
 description: "Litigation workflow agent demo with a multi-agent orchestration pipeline. Features hybrid RAG retrieval, citation verification, adversarial review, and eval scoring in a structured workspace."
 date: 2024-06-01

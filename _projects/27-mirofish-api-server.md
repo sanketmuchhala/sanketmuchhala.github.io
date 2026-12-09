@@ -1,6 +1,6 @@
 ---
 layout: project
-rank: 3
+rank: 13
 title: "Mirofish API Server"
 description: "A monetized prediction API powered by the MiroFish swarm intelligence engine. Spawns multi-agent simulations where diverse AI agents debate and collectively predict outcomes."
 date: 2024-04-01

@@ -1,6 +1,6 @@
 ---
 layout: project
-rank: 16
+rank: 26
 title: "Live Chat and Gameplay Correlation"
 description: "Research studying how live chat activity correlates with player performance in Valorant streams. Analyzed YouTube gaming livestreams to find patterns between viewer chat behavior and in-game outcomes."
 date: 2024-09-01

@@ -209,6 +209,46 @@ image: "/photos/export.png"
     </div>
 </section>
 
+<!-- Actively Building -->
+<section id="building">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Actively Building</h2>
+        </div>
+        <div class="featured-projects-list stagger-children">
+            {% for project in site.data.actively_building %}
+            <div class="featured-project-card animate-on-scroll">
+                <div class="fp-carousel-wrap">
+                    {% include project_carousel.html project=project %}
+                </div>
+                <div class="fp-content">
+                    <div class="fp-header">
+                        <div class="fp-title-wrap">
+                            <h3 class="fp-title">{{ project.title }}</h3>
+                            <span class="fp-status-badge"><span class="status-dot"></span>{{ project.status }}</span>
+                        </div>
+                        <a href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer" class="fp-domain" aria-label="Visit {{ project.domain }}">{{ project.domain }} <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p class="fp-description">
+                        {{ project.description }}
+                    </p>
+                    <div class="fp-tech">
+                        {% for tag in project.tags %}
+                        <span class="tech-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="fp-actions">
+                        <a href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer" class="btn">
+                            Visit site >
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 <!-- Featured Projects -->
 <section id="featured-projects">
     <div class="container">
@@ -287,15 +327,15 @@ image: "/photos/export.png"
 
             <div class="project-card">
                 <div class="project-header">
-                    <h3>GTM Simulator</h3>
+                    <h3>PreFlight</h3>
                     <div class="project-links">
-                        <a href="https://github.com/sanketmuchhala/GTM-SImulator" class="project-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/sanketmuchhala/PreFlight" class="project-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-github"></i>
                         </a>
                     </div>
                 </div>
                 <p class="project-description">
-                    An open-source AI simulation engine for B2B founders. Simulates Go-To-Market strategies using Mirofish swarm intelligence to test messaging against buyer personas.
+                    Test your go-to-market before takeoff. Simulates AI buyer personas, scores their reactions to cold-email angles, and returns objections to prepare for and a 7-day outbound plan.
                 </p>
                 <div class="project-tech">
                     <span class="tech-tag">Vue 3</span>
@@ -304,7 +344,7 @@ image: "/photos/export.png"
                     <span class="tech-tag">Docker</span>
                 </div>
                 <div class="project-actions">
-                    <a href="{{ '/projects/25-gtm-simulator/' | relative_url }}">Read more ></a>
+                    <a href="{{ '/projects/25-preflight/' | relative_url }}">Read more ></a>
                 </div>
             </div>
 

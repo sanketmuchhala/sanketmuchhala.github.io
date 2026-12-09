@@ -162,6 +162,7 @@
     'about':          'Profile',
     'education':      'Background',
     'experience':     'Trajectory',
+    'building':       'Now',
     'projects':       'Selected work',
     'blogs':          'Writing',
     'certifications': 'Credentials',

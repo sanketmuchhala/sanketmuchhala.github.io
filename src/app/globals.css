@@ -454,3 +454,105 @@ body {
 .skill-map-section::backdrop {
   background: var(--bg);
 }
+
+/* A 16:10 desktop scaled as a whole inside the laptop's physical screen. */
+.laptop-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 3rem 1rem 1rem;
+  border: 0;
+  overflow: auto;
+  background: transparent;
+  color: #fff;
+}
+.laptop-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+.laptop-dialog::backdrop {
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(8px);
+}
+.laptop-shell {
+  width: min(1120px, 94vw, calc((100dvh - 110px) * 1.45));
+}
+.laptop-lid {
+  margin: 0 3%;
+  padding: 0 1.2%;
+  border: 1px solid #424246;
+  border-radius: 16px 16px 3px 3px;
+  background: #171719;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%), inset 0 1px 0 #555558;
+}
+.laptop-bezel {
+  display: flex;
+  height: clamp(14px, 2.3vw, 25px);
+  align-items: center;
+  justify-content: center;
+}
+.laptop-camera {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #324c5d, #080a0d 70%);
+  box-shadow: 0 0 0 1px #25262a;
+}
+.laptop-display {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #000;
+}
+.laptop-desktop {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 1280px;
+  height: 800px;
+  max-width: none;
+  border: 0;
+  transform-origin: top left;
+  background: #000;
+}
+.laptop-chin {
+  height: clamp(10px, 1.8vw, 20px);
+}
+.laptop-base {
+  display: flex;
+  height: clamp(8px, 1.3vw, 15px);
+  justify-content: center;
+  border-radius: 2px 2px 40% 40% / 2px 2px 100% 100%;
+  background: linear-gradient(#a9a9ae, #737379 45%, #38383d 90%);
+  box-shadow: 0 14px 24px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+.laptop-notch {
+  width: 15%;
+  height: 35%;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#45454b, #96969b);
+}
+.laptop-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+  color: #d4d4d8;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.laptop-close:hover {
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+}

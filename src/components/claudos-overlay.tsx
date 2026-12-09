@@ -3,103 +3,104 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 
-/**
- * Hidden laptop: the intro monogram (and the command palette) boots a
- * small "computer" whose screen is the browser-based desktop simulator.
- * The iframe receives its src on first open and stays mounted after, so
- * reopening is instant and scroll position survives — the same contract
- * as the original homepage Easter egg.
- */
+const SCREEN_WIDTH = 1280;
+const SCREEN_HEIGHT = 800;
+
+/** A scaled desktop inside the original portfolio's MacBook-style enclosure. */
 export function ClaudosOverlay() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [scale, setScale] = useState(1);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const displayRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const openOverlay = useCallback(() => {
     setMounted(true);
     setOpen(true);
   }, []);
-
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const onEvent = () => openOverlay();
-    window.addEventListener("sm:open-claudos", onEvent);
-    return () => window.removeEventListener("sm:open-claudos", onEvent);
+    window.addEventListener("sm:open-claudos", openOverlay);
+    return () => window.removeEventListener("sm:open-claudos", openOverlay);
   }, [openOverlay]);
 
   useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!open) {
+      dialog.close();
+      return;
     }
-    window.addEventListener("keydown", onKey);
+    dialog.showModal();
+    closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      dialog.close();
     };
-  }, [open]);
+  }, [open, mounted]);
+
+  useEffect(() => {
+    const display = displayRef.current;
+    if (!display) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setScale(entry.contentRect.width / SCREEN_WIDTH);
+    });
+    observer.observe(display);
+    return () => observer.disconnect();
+  }, [mounted]);
 
   if (!mounted) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Desktop simulator"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-200 sm:p-8 ${
-        open ? "opacity-100" : "pointer-events-none opacity-0"
-      }`}
+    <dialog
+      ref={dialogRef}
+      aria-label="ClaudOS desktop in a MacBook"
+      className="laptop-dialog"
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) close();
+      }}
     >
       <button
+        ref={closeRef}
         type="button"
-        aria-label="Close desktop simulator"
         onClick={close}
-        tabIndex={open ? 0 : -1}
-        className="absolute inset-0 bg-black/40 backdrop-blur-[2px] dark:bg-black/60"
-      />
-      <div className="relative flex h-full max-h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-          </span>
-          <span className="truncate font-mono text-[11px] text-muted">
-            claudos — desktop
-          </span>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="ml-auto -m-1 rounded p-1.5 text-muted transition-colors hover:bg-surface-hover hover:text-primary"
-          >
-            <svg
-              className="size-3.5"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="m4 4 8 8M12 4l-8 8" />
-            </svg>
-          </button>
+        aria-label="Close desktop"
+        className="laptop-close"
+      >
+        <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" />
+        </svg>
+      </button>
+      <div className="laptop-shell">
+        <div className="laptop-lid">
+          <div className="laptop-bezel" aria-hidden="true">
+            <span className="laptop-camera" />
+          </div>
+          <div ref={displayRef} className="laptop-display">
+            <iframe
+              src={profile.easterEggs.claudos}
+              title="ClaudOS desktop simulator"
+              width={SCREEN_WIDTH}
+              height={SCREEN_HEIGHT}
+              className="laptop-desktop"
+              style={{ transform: `scale(${scale})` }}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            />
+          </div>
+          <div className="laptop-chin" aria-hidden="true" />
         </div>
-        {open ? (
-          <iframe
-            src={profile.easterEggs.claudos}
-            title="ClaudOS desktop simulator"
-            className="h-full w-full flex-1 bg-bg"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          />
-        ) : null}
+        <div className="laptop-base" aria-hidden="true">
+          <div className="laptop-notch" />
+        </div>
       </div>
-    </div>
+    </dialog>
   );
 }

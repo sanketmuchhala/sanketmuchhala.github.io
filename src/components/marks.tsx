@@ -62,31 +62,3 @@ export function DocumentMark({ className = "size-4" }: MarkProps) {
     </svg>
   );
 }
-
-/** SM monogram in a hairline square; doubles as the hidden desktop trigger. */
-export function MonogramMark({ className = "size-8" }: MarkProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      aria-hidden="true"
-    >
-      <rect x="1" y="1" width="30" height="30" rx="7" />
-      <text
-        x="16"
-        y="20"
-        textAnchor="middle"
-        fontSize="12"
-        fontFamily="var(--font-geist-mono), monospace"
-        fontWeight="500"
-        fill="currentColor"
-        stroke="none"
-      >
-        SM
-      </text>
-    </svg>
-  );
-}

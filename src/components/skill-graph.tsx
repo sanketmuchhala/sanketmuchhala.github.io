@@ -17,9 +17,9 @@ import {
 import { ArrowUpRight } from "./icons";
 
 /**
- * Canvas force graph over the generated knowledge graph. Restrained,
- * hardware-grade styling: hairline edges, ink-stroke nodes, the accent
- * reserved for selection and focus. Physics runs in a fixed virtual world;
+ * Canvas force graph over the generated knowledge graph. Shape and
+ * category color identify nodes; selection highlights their connections.
+ * Physics runs in a fixed virtual world;
  * a camera pans and zooms over it. All state lives in refs so the render
  * loop never re-mounts; React state only mirrors what the chrome
  * (toolbar, panel) needs.
@@ -45,6 +45,7 @@ type Palette = {
   edge: string;
   edgeStrong: string;
   mono: string;
+  nodes: Record<SkillNode["type"], string>;
 };
 type DragState =
   | { mode: "node"; id: string; sx: number; sy: number; moved: boolean }
@@ -122,11 +123,21 @@ const WELL_POS = new Map(
   }),
 );
 
+const nodeColor = (type: SkillNode["type"]) => `var(--map-${type})`;
+
 function readPalette(): Palette {
   const cs = getComputedStyle(document.documentElement);
   const v = (name: string, fallback: string) =>
     cs.getPropertyValue(name).trim() || fallback;
   return {
+    nodes: {
+      experience: v("--map-experience", "#c3456f"),
+      project: v("--map-project", "#7950c7"),
+      capability: v("--map-capability", "#316bc0"),
+      domain: v("--map-domain", "#aa7017"),
+      technology: v("--map-technology", "#17836e"),
+      repository: v("--map-repository", "#687b96"),
+    },
     ink: v("--text-primary", "#111113"),
     secondary: v("--text-secondary", "#52525b"),
     muted: v("--text-muted", "#6b6b74"),
@@ -143,8 +154,7 @@ function readPalette(): Palette {
 }
 
 /**
- * Node type is encoded by shape (with a legend), so identity never rests
- * on color: the page stays monochrome and the accent means "selected".
+ * Node type is encoded by both shape and color, matching the legend.
  * Subjects (projects, experience) are solid; supports are hollow or small.
  */
 export const nodeShape: Record<SkillNode["type"], { shape: "circle" | "square" | "diamond"; solid: boolean }> = {
@@ -187,11 +197,38 @@ export function SkillGraph({
   data: SkillMapData;
   /** Human date the graph data was generated. */
   generated: string;
-  /** Server-rendered text index: the List view, and the graph's text equivalent. */
+  /** Server-rendered alphabetical list of technologies and skills. */
   children: React.ReactNode;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState("");
+
+  useEffect(() => {
+    function syncFullscreen() {
+      const expanded = document.fullscreenElement === sectionRef.current;
+      setFullscreen(expanded);
+      if (!expanded) fullscreenButtonRef.current?.focus();
+    }
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
+  async function toggleFullscreen() {
+    setFullscreenError("");
+    try {
+      if (document.fullscreenElement === sectionRef.current) {
+        await document.exitFullscreen();
+      } else {
+        await sectionRef.current?.requestFullscreen();
+      }
+    } catch {
+      setFullscreenError("Fullscreen is unavailable in this browser.");
+    }
+  }
 
   const [view, setView] = useState<ViewId>("core");
   const [filter, setFilter] = useState<FilterId>("all");
@@ -525,31 +562,31 @@ export function SkillGraph({
         const dimmed =
           (q && matches.size > 0 && !isMatch) || (focus.size > 0 && !inFocus);
         const { shape, solid } = nodeShape[s.node.type];
-        const isTech = s.node.type === "technology" || s.node.type === "repository";
+        const color = p.nodes[s.node.type];
 
         ctx.globalAlpha = dimmed ? 0.12 : 1;
         tracePath(ctx, shape, x, y, r);
         if (isSel) {
-          ctx.fillStyle = p.accent;
+          ctx.fillStyle = color;
           ctx.fill();
         } else if (solid) {
           // A surface ring keeps overlapping solid marks separable.
           ctx.lineWidth = 2;
           ctx.strokeStyle = p.surface;
           ctx.stroke();
-          ctx.fillStyle = isTech ? p.muted : p.ink;
+          ctx.fillStyle = color;
           ctx.fill();
         } else {
           ctx.fillStyle = p.surface;
           ctx.fill();
           ctx.lineWidth = 1.25;
-          ctx.strokeStyle = isTech ? p.muted : p.secondary;
+          ctx.strokeStyle = color;
           ctx.stroke();
         }
         if (!isSel && (isHover || inStory || isMatch)) {
           tracePath(ctx, shape, x, y, r + 2.5);
           ctx.lineWidth = 1.25;
-          ctx.strokeStyle = p.accent;
+          ctx.strokeStyle = color;
           ctx.stroke();
         }
 
@@ -557,7 +594,7 @@ export function SkillGraph({
           const pulse = reduced.matches ? 0 : Math.sin(now / 320) * 1.6;
           ctx.beginPath();
           ctx.arc(x, y, r + 5 + pulse, 0, Math.PI * 2);
-          ctx.strokeStyle = p.accent;
+          ctx.strokeStyle = color;
           ctx.globalAlpha = 0.45;
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -961,6 +998,7 @@ export function SkillGraph({
       return;
     }
     if (e.key === "Escape") {
+      if (document.fullscreenElement === sectionRef.current) return;
       setSelectedId(null);
       exitStory();
       return;
@@ -1009,12 +1047,12 @@ export function SkillGraph({
   const filterLabel = (id: FilterId) => filters.find((f) => f.id === id)!.label.toLowerCase();
 
   return (
-    <section aria-labelledby="skill-map-heading" className="flex h-full min-h-0 flex-col">
+    <section ref={sectionRef} aria-labelledby="skill-map-heading" className="skill-map-section flex h-full min-h-0 flex-col">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-3">
         <h1 id="skill-map-heading" className="text-sm font-medium text-primary">
           Skill Map
         </h1>
-        <div className="flex items-baseline gap-4 font-mono text-xs">
+        <div className="flex flex-wrap items-baseline gap-4 font-mono text-xs">
           {mode === "graph" ? (
             <div role="group" aria-label="Depth" className="flex gap-3">
               {views.map((v) => (
@@ -1048,17 +1086,31 @@ export function SkillGraph({
               </button>
             ))}
           </div>
+          <button
+            ref={fullscreenButtonRef}
+            type="button"
+            onClick={toggleFullscreen}
+            aria-pressed={fullscreen}
+            aria-label={fullscreen ? "Exit fullscreen skill map" : "Expand skill map to fullscreen"}
+            className="inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-secondary transition-colors hover:text-primary"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d={fullscreen ? "M1 5h4V1m10 4h-4V1M1 11h4v4m10-4h-4v4" : "M5 1H1v4m10-4h4v4M1 11v4h4m10-4v4h-4"} />
+            </svg>
+            {fullscreen ? "Exit fullscreen" : "Fullscreen"}
+          </button>
         </div>
       </div>
+      {fullscreenError ? <p role="status" className="mt-2 text-xs text-secondary">{fullscreenError}</p> : null}
 
-      <div className="relative mt-5 grid h-[34rem] grid-rows-[minmax(0,1fr)_13rem] overflow-hidden rounded-lg border border-border sm:h-[var(--figure-h)] sm:grid-cols-[minmax(0,1fr)_15.5rem] sm:grid-rows-1">
+      <div className="skill-map-panel relative mt-5 grid h-[34rem] grid-rows-[minmax(0,1fr)_13rem] overflow-hidden rounded-lg border border-border sm:h-[var(--figure-h)] sm:grid-cols-[minmax(0,1fr)_15.5rem] sm:grid-rows-1">
         <div ref={wrapRef} className="relative min-h-0 min-w-0">
           <canvas
             ref={canvasRef}
             role="application"
             tabIndex={0}
             onKeyDown={onCanvasKey}
-            aria-label="Force-directed graph of skills and projects. Click a node for its evidence; arrow keys move between nodes; the List view has the same content as text."
+            aria-label="Force-directed graph of skills and projects. Click a node for its evidence; arrow keys move between nodes. The List view lists technologies and skills."
             className="block h-full w-full touch-none outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent"
           />
           <input
@@ -1067,6 +1119,7 @@ export function SkillGraph({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Escape") {
+                if (document.fullscreenElement === sectionRef.current) return;
                 setQuery("");
                 canvasRef.current?.focus();
               }
@@ -1244,7 +1297,7 @@ export function SkillGraph({
           )}
         </aside>
 
-        {/* The text index: the List view, and always present for assistive tech and crawlers. */}
+        {/* The technology and skill list, also available to assistive tech and crawlers. */}
         <div
           className={
             mode === "list"
@@ -1263,12 +1316,11 @@ function ShapeGlyph({ type }: { type: SkillNode["type"] }) {
   const { shape, solid } = nodeShape[type];
   const tech = type === "technology" || type === "repository";
   const small = tech;
-  const tone = tech ? "text-muted" : solid ? "text-primary" : "text-secondary";
   const common = solid
     ? { fill: "currentColor" }
     : { fill: "none", stroke: "currentColor", strokeWidth: 1.25 };
   return (
-    <svg viewBox="0 0 12 12" className={`size-3 shrink-0 ${tone}`} aria-hidden="true">
+    <svg viewBox="0 0 12 12" className="size-3 shrink-0" style={{ color: nodeColor(type) }} aria-hidden="true">
       {shape === "square" ? (
         <rect x={small ? 3.5 : 2} y={small ? 3.5 : 2} width={small ? 5 : 8} height={small ? 5 : 8} {...common} />
       ) : shape === "diamond" ? (
@@ -1336,7 +1388,7 @@ function NodePanel({
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+          <p className="font-mono text-[10px] uppercase tracking-widest" style={{ color: nodeColor(node.type) }}>
             {nodeTypeLabel[node.type]} · {node.tier}
           </p>
           <p className="mt-0.5 font-medium text-primary">{node.name}</p>

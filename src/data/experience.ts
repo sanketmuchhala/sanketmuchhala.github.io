@@ -65,10 +65,13 @@ export const timelineEntries: TimelineEntry[] = [
     start: "2024-05",
     end: null,
     points: [
+      "Built NLP workflows for claims data intake with Python and Azure ML, streamlining processing by 25%.",
       "Designed agentic AI workflows for claims document processing and decision support.",
       "Deployed GPT-4 summarization tools, cutting compliance and legal review cycles by 40%.",
       "Improved fraud detection precision by 22% with real-time anomaly models on SQL data streams.",
       "Built AWS MLOps pipelines (Step Functions, SQS) for monitoring and retraining, reducing drift incidents by 35%.",
+      "Developed FastAPI APIs integrating LLM services into claims and legal platforms.",
+      "Designed executive-facing Tableau dashboards for AI outputs, supporting underwriting and fraud strategy.",
       "Set up LLM governance: prompt logging, version control, and access auditing.",
     ],
     stack: ["Python", "Azure ML", "AWS", "FastAPI", "GPT-4", "SQL", "Tableau"],

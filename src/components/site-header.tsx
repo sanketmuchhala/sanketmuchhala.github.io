@@ -6,10 +6,10 @@ import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 const nav: NavItem[] = [
+  { label: "Experience", href: "/experience/" },
   { label: "Building", href: "/building/" },
   { label: "Projects", href: "/projects/" },
   { label: "Writing", href: "/writing/" },
-  { label: "Experience", href: "/experience/" },
 ];
 
 /** Opens the keyboard jump list; QuickJump listens for this event. */

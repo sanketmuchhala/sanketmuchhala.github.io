@@ -1,8 +1,8 @@
 # sanketmuchhala.com
 
-Personal site and project index for Sanket Muchhala. A single-column,
-image-free index of projects, interactive spaces, writing, and
-certifications, with first-class light and dark modes.
+Personal site and project index for Sanket Muchhala. A centered,
+image-free index of projects, products in progress, interactive spaces,
+writing, and certifications, with first-class light and dark modes.
 
 Built with Next.js (App Router), TypeScript, and Tailwind CSS, exported as a
 static site and served from GitHub Pages at `sanketmuchhala.com`.
@@ -33,7 +33,8 @@ need to change to add or update an entry.
 | File | Holds |
 |---|---|
 | `src/data/profile.ts` | Name, intro copy, contact and utility links, interactive spaces, hidden-mechanic URLs |
-| `src/data/projects.ts` | Project index rows, categories, and expanded details |
+| `src/data/projects.ts` | Project index rows, categories, building group, and expanded details |
+| `src/data/project-loc.ts` | Lines-of-code counts and language splits per project |
 | `src/data/writing.ts` | Writing list (newest first) |
 | `src/data/certifications.ts` | Certifications and credential links |
 | `src/data/legacy-routes.ts` | Redirect targets for URLs from the previous site |
@@ -46,9 +47,10 @@ HTML) and is served at `/blogs/<slug>/`. Add the matching entry to
 
 ```
 src/
-  app/              routes: home, /blogs/[slug], legacy redirects, robots, sitemap
-  components/       header, intro + signal field, project index, spaces, sections,
-                    quick jump, theme toggle, claudos overlay
+  app/              routes: home, /projects/, /building/, /writing/, /certifications/,
+                    /spaces/, /blogs/[slug], legacy redirects, robots, sitemap
+  components/       header, intro + signal field, project wave + index, building list,
+                    spaces, sections, quick jump, theme toggle, claudos overlay
   data/             typed content modules
   lib/theme.ts      theme storage and the pre-paint init script
 content/writing/    long-form posts
@@ -77,6 +79,15 @@ _projects/          project write-ups used as evidence by the skill-map pipeline
   single editorial accent face (intro phrases wrapped in `*asterisks*` in
   `src/data/profile.ts`).
 
+## Pages
+
+The homepage is just the centered intro. Each section has its own page,
+reached from the nav or the command palette: `/projects/` (an interactive
+waveform sized by lines of code, with the full scannable list as its table
+view), `/building/` (products in active development), `/writing/`,
+`/certifications/`, and `/spaces/`. The header, page, and footer sit in an
+invisible frame so the window keeps desktop proportions on portrait screens.
+
 ## Signature graphic
 
 The header renders a dot-matrix "signal field" on a lightweight canvas:
@@ -92,7 +103,8 @@ device pixel ratio at 2 to stay at 60fps.
 | `/` or `⌘K` / `Ctrl+K` | Command palette: sections, projects, spaces, posts, actions |
 | `T` | Toggle light and dark mode |
 
-Links of the form `/#project-<id>` open and scroll to that project's row.
+Links of the form `/projects/#project-<id>` open and select that project's
+bar on the wave chart (or its row in the list view).
 
 ## Hidden mechanics
 

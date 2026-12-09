@@ -1,0 +1,28 @@
+/**
+ * Lines of code per project: non-blank lines in tracked source files.
+ * Excludes dependencies, lockfiles, minified bundles, type declarations,
+ * and generated output in public/ or static/ folders. PreFlight is a fork,
+ * so it counts only the net lines added by the owner's own commits.
+ * ClaimSignal includes its JevGate repo. Counted 2026-12-09.
+ */
+export type ProjectLoc = { loc: number; languages: Record<string, number> };
+
+export const locCountedOn = "2026-12-09";
+
+export const projectLoc: Record<string, ProjectLoc> = {
+  "persona-pundit": { loc: 29597, languages: {"TypeScript": 26126, "JavaScript": 2253, "CSS": 1202, "HTML": 16} },
+  "mattergraph": { loc: 28477, languages: {"TypeScript": 26664, "JavaScript": 859, "Python": 579, "CSS": 375} },
+  "lex-orchestrator": { loc: 25020, languages: {"TypeScript": 24707, "CSS": 154, "Python": 138, "JavaScript": 21} },
+  "language-lineage": { loc: 25011, languages: {"TypeScript": 21002, "CSS": 3724, "HTML": 186, "JavaScript": 99} },
+  "raichu": { loc: 23284, languages: {"TypeScript": 17114, "Swift": 4675, "CSS": 937, "Python": 316, "JavaScript": 173, "Shell": 69} },
+  "nerdplexity": { loc: 22569, languages: {"TypeScript": 20115, "CSS": 1082, "JavaScript": 913, "SQL": 187, "Python": 171, "Shell": 83, "HTML": 18} },
+  "preflight": { loc: 19918, languages: {"Vue": 8948, "Python": 8189, "JavaScript": 2777, "HTML": 4} },
+  "claimsignal": { loc: 10118, languages: {"TypeScript": 4289, "Python": 3418, "JavaScript": 1753, "CSS": 484, "HTML": 174} },
+  "funny-news": { loc: 9295, languages: {"TypeScript": 8900, "CSS": 172, "JavaScript": 120, "SQL": 103} },
+  "kemlang": { loc: 8509, languages: {"TypeScript": 4830, "Python": 2873, "HTML": 392, "Shell": 147, "CSS": 141, "JavaScript": 126} },
+  "airnet": { loc: 5889, languages: {"JavaScript": 3126, "CSS": 2227, "Python": 488, "HTML": 24, "TypeScript": 24} },
+  "rtx-tracker": { loc: 3549, languages: {"JavaScript": 1205, "Python": 1149, "CSS": 865, "HTML": 330} },
+  "one-router": { loc: 2260, languages: {"TypeScript": 2260} },
+  "voice4-core": { loc: 999, languages: {"Python": 999} },
+  "deliberation-engine": { loc: 916, languages: {"Python": 916} },
+};

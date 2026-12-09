@@ -1,6 +1,7 @@
 "use client";
 
 import { introLinks, profile } from "@/data/profile";
+import { useRef } from "react";
 import { SignalField } from "./signal-field";
 import { MonogramMark } from "./marks";
 import { TextLink } from "./text-link";
@@ -32,17 +33,29 @@ function openDesktop() {
   window.dispatchEvent(new CustomEvent("sm:open-claudos"));
 }
 
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
 export function Intro() {
+  // Written straight to the DOM: the readout changes per lattice cell,
+  // and re-rendering the intro for that would be wasteful.
+  const sigRef = useRef<HTMLSpanElement>(null);
+  const onReadout = (cell: { col: number; row: number } | null) => {
+    if (sigRef.current)
+      sigRef.current.textContent = cell ? `SIG/${pad2(cell.col)}·${pad2(cell.row)}` : "SIG/00";
+  };
+
   return (
     <section aria-label="Introduction" className="space-y-8">
       <div>
         <div className="h-40 w-full sm:h-52">
-          <SignalField />
+          <SignalField onReadout={onReadout} />
         </div>
         {/* Instrument strip: coordinates on the left, index tick on the right. */}
         <div className="mt-1 flex items-baseline justify-between border-t border-border pt-2 font-mono text-[10px] tracking-wide text-muted">
           <span className="tabular-nums">40.7128°N · 74.0060°W</span>
-          <span>SIG/00</span>
+          <span ref={sigRef} aria-hidden="true" className="tabular-nums">
+            SIG/00
+          </span>
         </div>
       </div>
 

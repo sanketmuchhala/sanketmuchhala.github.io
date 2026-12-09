@@ -3,10 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "skill-map": "node scripts/build-skill-map-page.mjs",
-    "predev": "npm run skill-map",
     "dev": "next dev",
-    "prebuild": "npm run skill-map",
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint",

@@ -23,7 +23,6 @@ npm run dev        # http://localhost:3000
 | `npm run start` | Serve `out/` locally |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |
-| `npm run skill-map` | Rebuild only the standalone `/skill-map/` page |
 
 ## Editing content
 
@@ -118,10 +117,13 @@ Carried over from the previous site, kept understated:
 
 ## Skill map
 
-`/skill-map/` is a standalone page generated at build time by
-`scripts/build-skill-map-page.mjs` from `skill-map/index.html`,
-`skill-map/graph.js`, and `skill-map/data.generated.json`. The data itself is
-produced by `scripts/build_skill_map.py`; see `docs/skill-map-updating.md`.
+`/skill-map/` is an app route: a canvas force graph over the generated
+knowledge graph, with search, tier views, type filters, story walkthroughs,
+deep links (`?node=`, `?story=`, `?view=`), and a server-rendered text index
+for no-JS and crawlers. The data is `skill-map/data.generated.json`, produced
+by `scripts/build_skill_map.py`; see `docs/skill-map-updating.md`. Regenerate
+with `python3 scripts/build_skill_map.py` after curating
+`skill-map/source/`.
 
 ## Deploy
 

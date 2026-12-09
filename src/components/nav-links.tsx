@@ -26,26 +26,18 @@ export function NavLinks({ items }: { items: NavItem[] }) {
           );
         }
         const current = pathname === item.href || pathname === item.href.replace(/\/$/, "");
-        // Static pages in public/ (e.g. /skill-map/) need a full page load.
-        const isAppRoute = item.href !== "/skill-map/";
         const className = `transition-colors hover:text-primary ${
           current ? "text-primary underline decoration-border underline-offset-[6px]" : ""
         }`;
         return (
           <li key={item.label}>
-            {isAppRoute ? (
-              <Link
-                href={item.href}
-                aria-current={current ? "page" : undefined}
-                className={className}
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a href={item.href} className={className}>
-                {item.label}
-              </a>
-            )}
+            <Link
+              href={item.href}
+              aria-current={current ? "page" : undefined}
+              className={className}
+            >
+              {item.label}
+            </Link>
           </li>
         );
       })}

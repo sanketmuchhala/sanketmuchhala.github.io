@@ -7,8 +7,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Generated at build time from skill-map/
-public/skill-map/
 
 # Env
 .env*

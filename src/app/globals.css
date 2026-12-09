@@ -417,3 +417,40 @@ body {
 [data-theme="dark"] .mac-warning {
   color: #d29922;
 }
+
+/* Skill graph categories use the same colors in the canvas and legend. */
+:root,
+[data-theme="light"] {
+  --map-experience: #c3456f;
+  --map-project: #7950c7;
+  --map-capability: #316bc0;
+  --map-domain: #aa7017;
+  --map-technology: #17836e;
+  --map-repository: #687b96;
+}
+[data-theme="dark"] {
+  --map-experience: #f48aab;
+  --map-project: #b39af4;
+  --map-capability: #7baff5;
+  --map-domain: #e7b761;
+  --map-technology: #67cfb5;
+  --map-repository: #a0b4d1;
+}
+
+.skill-map-section:fullscreen {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.skill-map-section:fullscreen .skill-map-panel {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  background: var(--surface);
+}
+.skill-map-section::backdrop {
+  background: var(--bg);
+}

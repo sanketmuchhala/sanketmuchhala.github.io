@@ -4,11 +4,8 @@ import path from "node:path";
 import { CenteredPage } from "@/components/centered-page";
 import { SkillGraph } from "@/components/skill-graph";
 import {
-  nodeTypeLabel,
   parseSkillMap,
   type SkillMapData,
-  type SkillNode,
-  type SkillNodeType,
 } from "@/data/skill-map";
 
 const description =
@@ -20,19 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/skill-map/" },
   openGraph: { title: "Skill Map · Sanket Muchhala", description, url: "/skill-map/" },
 };
-
-const typeOrder: SkillNodeType[] = [
-  "experience",
-  "project",
-  "capability",
-  "domain",
-  "technology",
-  "repository",
-];
-
-function nodeHref(node: SkillNode) {
-  return node.homepage ?? node.url ?? `?node=${encodeURIComponent(node.id)}`;
-}
 
 export default async function SkillMapPage() {
   const raw = await readFile(
@@ -54,45 +38,21 @@ export default async function SkillMapPage() {
   );
 }
 
-/** Text version of the graph: every node, grouped by type, with links. */
+/** Alphabetical list of technologies and capabilities represented in the map. */
 function SemanticIndex({ data }: { data: SkillMapData }) {
+  const names = [...new Set(
+    data.nodes
+      .filter((node) => node.type === "technology" || node.type === "capability")
+      .map((node) => node.name),
+  )].sort((a, b) => a.localeCompare(b));
+
   return (
-    <section aria-labelledby="index-heading" className="space-y-5">
-      <h2 id="index-heading" className="sr-only">
-        Text index
-      </h2>
-      {typeOrder.map((type) => {
-        const nodes = data.nodes.filter((n) => n.type === type);
-        if (nodes.length === 0) return null;
-        return (
-          <div key={type}>
-            <h3 className="text-sm font-medium text-primary">
-              {nodeTypeLabel[type]}
-              <span className="ml-2 font-mono text-xs text-muted tabular-nums">
-                {nodes.length}
-              </span>
-            </h3>
-            <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5">
-              {nodes.map((node) => {
-                const external = Boolean(node.homepage ?? node.url);
-                return (
-                  <li key={node.id}>
-                    <a
-                      href={nodeHref(node)}
-                      {...(external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="rounded-md border border-border px-2 py-1 text-xs text-secondary transition-colors hover:text-primary"
-                    >
-                      {node.name}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
-    </section>
+    <ul aria-label="Technologies and skills" className="divide-y divide-border">
+      {names.map((name) => (
+        <li key={name} className="py-2.5 text-sm text-primary">
+          {name}
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -93,7 +93,7 @@ export const projects: Project[] = [
     summary:
       "Open-source multi-agent legal workflow with citation validation and adversarial review.",
     category: "ai",
-    year: 2024,
+    year: 2026,
     domain: "Legal tech",
     live: "https://lex-orchestrator.vercel.app",
     repo: "https://github.com/sanketmuchhala/LexOrchestrator",
@@ -175,10 +175,9 @@ export const projects: Project[] = [
     summary:
       "Programming language in Python with Gujarati keywords, a lexer, parser, AST, interpreter, CLI, and web playground.",
     category: "tools",
-    year: 2024,
+    year: 2025,
     domain: "Languages",
     live: "https://www.kemlang.cloud",
-    liveExtra: [{ label: "kemlang.dev", href: "https://kemlang.dev" }],
     repo: "https://github.com/sanketmuchhala/kemlang-py",
     stack: ["Python", "Interpreter", "CLI"],
     highlight:
@@ -232,7 +231,7 @@ export const projects: Project[] = [
     summary:
       "A fully functional macOS desktop simulator in the browser: windows, dock, Finder, and system apps in vanilla JavaScript.",
     category: "web",
-    year: 2024,
+    year: 2026,
     domain: "Desktop sim",
     live: "https://sanketmuchhala.com/claudos/",
     repo: "https://github.com/sanketmuchhala/claudos",
@@ -272,7 +271,7 @@ export const projects: Project[] = [
     summary:
       "Monetized prediction API on the MiroFish swarm engine: diverse AI agents debate and collectively predict outcomes.",
     category: "ai",
-    year: 2024,
+    year: 2026,
     domain: "API",
     repo: "https://github.com/sanketmuchhala/mirofish-api-server",
     stack: ["Python", "FastAPI", "Web3", "Docker"],
@@ -285,7 +284,7 @@ export const projects: Project[] = [
     summary:
       "AI-vs-human text classifier with training, evaluation, and inference APIs for browser and server deployment.",
     category: "ai",
-    year: 2024,
+    year: 2026,
     domain: "NLP",
     repo: "https://github.com/sanketmuchhala/ai-slop-detector-model",
     stack: ["Python", "FastAPI", "NLP"],
@@ -298,7 +297,7 @@ export const projects: Project[] = [
     summary:
       "Multi-source question answering with GPT-3, LangChain, FAISS vector search, and PDF chunking.",
     category: "ai",
-    year: 2024,
+    year: 2025,
     domain: "Search",
     live: "https://filechatai-production.up.railway.app/",
     repo: "https://github.com/sanketmuchhala/FileChatAI",
@@ -312,7 +311,7 @@ export const projects: Project[] = [
     summary:
       "Hands-on retrieval-augmented generation pipeline built around the DeepSeek-R1 model.",
     category: "ai",
-    year: 2024,
+    year: 2025,
     domain: "RAG",
     repo: "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
     stack: ["DeepSeek-R1", "LangChain", "FAISS", "Transformers"],
@@ -392,7 +391,7 @@ export const projects: Project[] = [
     summary:
       "Network analysis that maps connections to job opportunities and suggests warm introduction paths.",
     category: "ai",
-    year: 2024,
+    year: 2026,
     domain: "Network analysis",
     repo: "https://github.com/sanketmuchhala/Linkedin-Connections",
     stack: ["Python", "NetworkX", "NLP"],
@@ -431,7 +430,7 @@ export const projects: Project[] = [
     summary:
       "Patent-data analysis of regional innovation patterns and economic impact with BART-based classification.",
     category: "ai",
-    year: 2024,
+    year: 2023,
     domain: "Data science",
     repo: "https://github.com/sanketmuchhala/Project-Patent-Classification",
     stack: ["Python", "BART", "GeoPandas"],
@@ -484,7 +483,7 @@ export const projects: Project[] = [
     summary:
       "Proximity-based file exchange on AWS: files unlock only inside a geographic boundary.",
     category: "web",
-    year: 2024,
+    year: 2023,
     domain: "Cloud",
     live: "https://d3vjtmq7zqrgp7.cloudfront.net/",
     repo: "https://github.com/sanketmuchhala/ECC-LBFS",
@@ -498,7 +497,7 @@ export const projects: Project[] = [
     summary:
       "Native iOS grocery assistant that tracks per-item spending and learns buying patterns.",
     category: "web",
-    year: 2024,
+    year: 2026,
     domain: "iOS",
     repo: "https://github.com/sanketmuchhala/TallyCart",
     stack: ["Swift", "SwiftUI", "Core Data"],
@@ -511,7 +510,7 @@ export const projects: Project[] = [
     summary:
       "Client real-estate site with listings, lead capture, and local-search SEO on a custom WordPress theme.",
     category: "web",
-    year: 2024,
+    year: 2025,
     domain: "Client work",
     live: "https://ruthierealty.com/",
     stack: ["WordPress", "PHP", "SEO"],
@@ -553,7 +552,7 @@ export const building: Project[] = [
     summary:
       "Interactive Cytoscape.js graph of what programming languages, compilers, and runtimes are built in.",
     category: "web",
-    year: 2024,
+    year: 2026,
     domain: "Data viz",
     live: "https://www.languagelineage.org",
     repo: "https://github.com/sanketmuchhala/LanguageLineage",

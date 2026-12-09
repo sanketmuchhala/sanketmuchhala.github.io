@@ -24,41 +24,14 @@ export type Project = {
   /** Extra live surfaces, e.g. an app alongside a marketing site. */
   liveExtra?: { label: string; href: string }[];
   repo?: string;
+  /** Built with a team; a lines-of-code count covers the whole repository. */
+  team?: boolean;
   /** Revealed when a row is expanded. */
   stack: string[];
   highlight: string;
 };
 
 export const projects: Project[] = [
-  {
-    id: "mattergraph",
-    name: "MatterGraph",
-    summary:
-      "Legal-tech platform with an AI fact graph, contradiction detection, evidence tracking, and multi-agent client intake.",
-    category: "ai",
-    year: 2026,
-    domain: "Legal tech",
-    live: "https://getmattergraph.com",
-    liveExtra: [
-      // TODO: confirm pilot URL before deploy — not listed in SITE_INVENTORY.md.
-      { label: "pilot app", href: "https://pilot.mattergraph.app" },
-    ],
-    stack: ["Next.js", "TypeScript", "Multi-agent", "LLM"],
-    highlight:
-      "Turns a client's account into a sourced chronology. Every extracted event keeps a pointer to the sentence it came from, conflicts are surfaced as review items, and attorneys keep final judgment.",
-  },
-  {
-    id: "merchant",
-    name: "Merchant",
-    summary:
-      "Compares ticket prices across resale marketplaces and shows what's playing near you tonight.",
-    category: "web",
-    domain: "Consumer",
-    live: "https://merchantgo.com",
-    stack: ["Web", "iOS"],
-    highlight:
-      "Section-level price comparison, price trends, and alerts that check every seller every 15 minutes and notify once when a seat drops below your price.",
-  },
   {
     id: "one-router",
     name: "OneRouter",
@@ -153,20 +126,6 @@ export const projects: Project[] = [
     stack: ["Python", "faster-whisper", "Streamlit"],
     highlight:
       "Server-side transcription with word timestamps and alternate hypotheses, and an agent that asks to clarify only when the uncertainty actually matters.",
-  },
-  {
-    id: "language-lineage",
-    name: "Language Lineage",
-    summary:
-      "Interactive Cytoscape.js graph of what programming languages, compilers, and runtimes are built in.",
-    category: "web",
-    year: 2024,
-    domain: "Data viz",
-    live: "https://www.languagelineage.org",
-    repo: "https://github.com/sanketmuchhala/LanguageLineage",
-    stack: ["React", "TypeScript", "Cytoscape.js", "Vite"],
-    highlight:
-      "Maps compiler bootstrapping chains, runtimes, and influence across 204 languages and 550 relationships, with cited and confidence-scored edges.",
   },
   {
     id: "nerdplexity",
@@ -560,6 +519,52 @@ export const projects: Project[] = [
       "Property search, structured data, and page-speed work aimed at local rankings.",
   },
 ];
+
+/** Products in active development, shown on the Building page. */
+export const building: Project[] = [
+  {
+    id: "mattergraph",
+    name: "MatterGraph",
+    summary:
+      "Legal-tech platform with an AI fact graph, contradiction detection, evidence tracking, and multi-agent client intake.",
+    category: "ai",
+    year: 2026,
+    domain: "Legal tech",
+    live: "https://getmattergraph.com",
+    stack: ["Next.js", "TypeScript", "Multi-agent", "LLM"],
+    highlight:
+      "Turns a client's account into a sourced chronology. Every extracted event keeps a pointer to the sentence it came from, conflicts are surfaced as review items, and attorneys keep final judgment.",
+  },
+  {
+    id: "merchant",
+    name: "Merchant",
+    summary:
+      "Compares ticket prices across resale marketplaces and shows what's playing near you tonight.",
+    category: "web",
+    domain: "Consumer",
+    live: "https://merchantgo.com",
+    stack: ["Web", "iOS"],
+    highlight:
+      "Section-level price comparison, price trends, and alerts that check every seller every 15 minutes and notify once when a seat drops below your price.",
+  },
+  {
+    id: "language-lineage",
+    name: "Language Lineage",
+    summary:
+      "Interactive Cytoscape.js graph of what programming languages, compilers, and runtimes are built in.",
+    category: "web",
+    year: 2024,
+    domain: "Data viz",
+    live: "https://www.languagelineage.org",
+    repo: "https://github.com/sanketmuchhala/LanguageLineage",
+    stack: ["React", "TypeScript", "Cytoscape.js", "Vite"],
+    highlight:
+      "Maps compiler bootstrapping chains, runtimes, and influence across 204 languages and 550 relationships, with cited and confidence-scored edges.",
+  },
+];
+
+/** Building products plus the full archive index. */
+export const allProjects: Project[] = [...building, ...projects];
 
 /** Full archive of everything else lives on GitHub. */
 export const projectsArchiveUrl = "https://github.com/sanketmuchhala?tab=repositories";

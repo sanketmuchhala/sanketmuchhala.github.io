@@ -11,25 +11,46 @@ export const socialImage = {
   alt: "Sanket Muchhala — AI/ML Engineer. Applied AI systems, LLMs and agent workflows.",
 };
 
+export type PageMetadataOptions = {
+  /** "website" (default) or "article" for dated writing. */
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+};
+
+/** Normalize a route to a canonical, trailing-slashed absolute path. */
+function canonicalPath(pathname: string): string {
+  const withSlash = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return withSlash.endsWith("/") ? withSlash : `${withSlash}/`;
+}
+
 /** Give each page its own canonical and complete social card metadata. */
 export function pageMetadata(
   title: string,
   description: string,
   pathname: string,
-  publishedTime?: string,
+  /** A bare string is shorthand for `{ publishedTime }`. */
+  options?: string | PageMetadataOptions,
 ): Metadata {
+  const opts: PageMetadataOptions =
+    typeof options === "string" ? { publishedTime: options } : (options ?? {});
+  const canonical = canonicalPath(pathname);
+  const isArticle = opts.ogType === "article" || Boolean(opts.publishedTime);
   return {
     title,
     description,
-    alternates: { canonical: pathname },
+    alternates: { canonical },
     openGraph: {
       title,
       description,
-      url: pathname,
+      url: canonical,
       siteName: profile.name,
       locale: "en_US",
-      type: publishedTime ? "article" : "website",
-      ...(publishedTime ? { publishedTime, authors: [profile.name] } : {}),
+      type: isArticle ? "article" : "website",
+      ...(opts.publishedTime
+        ? { publishedTime: opts.publishedTime, authors: [profile.name] }
+        : {}),
+      ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
       images: [socialImage],
     },
     twitter: {

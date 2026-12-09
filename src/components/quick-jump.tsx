@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { spaces } from "@/data/profile";
+import { profile, spaces } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { writing } from "@/data/writing";
 import { toggleTheme } from "@/lib/theme";
@@ -9,28 +9,52 @@ import { toggleTheme } from "@/lib/theme";
 type JumpItem = {
   label: string;
   hint: string;
-  href: string;
+  keywords?: string;
+  href?: string;
   external?: boolean;
+  /** Palette actions run a function instead of navigating. */
+  run?: () => void;
 };
 
-const items: JumpItem[] = [
-  { label: "Projects", hint: "section", href: "/#projects" },
-  { label: "Interactive spaces", hint: "section", href: "/#spaces" },
-  { label: "Writing", hint: "section", href: "/#writing" },
-  { label: "Certifications", hint: "section", href: "/#certifications" },
-  ...projects.map((p) => ({
-    label: p.name,
-    hint: "project",
-    href: `/#project-${p.id}`,
-  })),
-  ...spaces.map((s) => ({
-    label: s.address,
-    hint: "space",
-    href: s.href,
-    external: s.href.startsWith("http"),
-  })),
-  ...writing.map((w) => ({ label: w.title, hint: "writing", href: w.href })),
-];
+function buildItems(): JumpItem[] {
+  return [
+    { label: "Projects", hint: "section", href: "/#projects" },
+    { label: "Interactive spaces", hint: "section", href: "/#spaces" },
+    { label: "Writing", hint: "section", href: "/#writing" },
+    { label: "Certifications", hint: "section", href: "/#certifications" },
+    {
+      label: "Toggle theme",
+      hint: "action",
+      keywords: "light dark mode",
+      run: () => toggleTheme(),
+    },
+    {
+      label: "Boot the laptop",
+      hint: "action",
+      keywords: "claudos desktop easter egg screen",
+      run: () => window.dispatchEvent(new CustomEvent("sm:open-claudos")),
+    },
+    {
+      label: "RTX 5090 tracker",
+      hint: "action",
+      keywords: "rtx restock gpu hack",
+      href: profile.easterEggs.rtxTracker,
+      external: true,
+    },
+    ...projects.map((p) => ({
+      label: p.name,
+      hint: "project",
+      href: `/#project-${p.id}`,
+    })),
+    ...spaces.map((s) => ({
+      label: s.address,
+      hint: "space",
+      href: s.href,
+      external: s.href.startsWith("http"),
+    })),
+    ...writing.map((w) => ({ label: w.title, hint: "writing", href: w.href })),
+  ];
+}
 
 /** True when the keystroke is meant for a text field, not for shortcuts. */
 function isTyping(target: EventTarget | null) {
@@ -45,24 +69,27 @@ function isTyping(target: EventTarget | null) {
 }
 
 /**
- * Keyboard layer: "/" or Cmd/Ctrl+K opens a small jump list; "T" toggles
- * the theme. Nothing is shown until it is asked for.
+ * Command palette: "/" or Cmd/Ctrl+K opens it; sections, projects,
+ * spaces, posts, and a few quiet actions (theme, the hidden laptop, the
+ * RTX tracker) are one search away. "T" still toggles the theme directly.
  */
 export function QuickJump() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const items = useMemo(() => buildItems(), []);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
     // Prefix matches first, then word-start matches, then anywhere.
     const score = (item: JumpItem) => {
+      const haystack = `${item.label} ${item.keywords ?? ""}`.toLowerCase();
       const label = item.label.toLowerCase();
       if (label.startsWith(q)) return 0;
       if (label.split(/[\s./-]+/).some((w) => w.startsWith(q))) return 1;
-      if (label.includes(q) || item.hint.startsWith(q)) return 2;
+      if (haystack.includes(q) || item.hint.startsWith(q)) return 2;
       return -1;
     };
     return items
@@ -70,7 +97,7 @@ export function QuickJump() {
       .filter((r) => r.s >= 0)
       .sort((a, b) => a.s - b.s)
       .map((r) => r.item);
-  }, [query]);
+  }, [query, items]);
 
   const open = useCallback(() => {
     const dialog = dialogRef.current;
@@ -87,6 +114,11 @@ export function QuickJump() {
     (item: JumpItem | undefined) => {
       if (!item) return;
       close();
+      if (item.run) {
+        item.run();
+        return;
+      }
+      if (!item.href) return;
       if (item.external) {
         window.open(item.href, "_blank", "noopener,noreferrer");
         return;
@@ -151,7 +183,10 @@ export function QuickJump() {
       }}
       className="mx-auto mt-[15vh] w-[min(28rem,calc(100%-2rem))] rounded-lg border border-border bg-surface p-0 text-primary shadow-sm backdrop:bg-black/20 dark:backdrop:bg-black/50"
     >
-      <div className="border-b border-border px-4">
+      <div className="flex items-center gap-2 border-b border-border px-4">
+        <span aria-hidden="true" className="font-mono text-xs text-muted">
+          ›
+        </span>
         <input
           ref={inputRef}
           value={query}
@@ -161,7 +196,7 @@ export function QuickJump() {
           }}
           onKeyDown={onInputKey}
           placeholder="Jump to…"
-          aria-label="Jump to a section, project, or space"
+          aria-label="Jump to a section, project, space, or action"
           role="combobox"
           aria-expanded="true"
           aria-controls="jump-list"
@@ -175,7 +210,7 @@ export function QuickJump() {
         ) : (
           results.map((item, i) => (
             <li
-              key={`${item.hint}-${item.href}`}
+              key={`${item.hint}-${item.label}`}
               id={`jump-${i}`}
               role="option"
               aria-selected={i === active}

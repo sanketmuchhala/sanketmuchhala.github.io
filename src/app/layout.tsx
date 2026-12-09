@@ -5,6 +5,8 @@ import { themeInitScript } from "@/lib/theme";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { QuickJump } from "@/components/quick-jump";
+import { ClaudosOverlay } from "@/components/claudos-overlay";
+import { ConsoleSignature } from "@/components/console-signature";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -70,6 +72,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <QuickJump />
+        <ClaudosOverlay />
+        <ConsoleSignature />
       </body>
     </html>
   );

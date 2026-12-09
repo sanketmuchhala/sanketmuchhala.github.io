@@ -1,6 +1,9 @@
+import { CertificationList } from "@/components/certification-list";
 import { Intro } from "@/components/intro";
 import { ProjectIndex } from "@/components/project-index";
 import { Section } from "@/components/section";
+import { SpacesIndex } from "@/components/spaces-index";
+import { WritingList } from "@/components/writing-list";
 
 export default function Home() {
   return (
@@ -8,6 +11,15 @@ export default function Home() {
       <Intro />
       <Section id="projects" title="Projects">
         <ProjectIndex />
+      </Section>
+      <Section id="spaces" title="Interactive spaces">
+        <SpacesIndex />
+      </Section>
+      <Section id="writing" title="Writing">
+        <WritingList />
+      </Section>
+      <Section id="certifications" title="Certifications">
+        <CertificationList />
       </Section>
     </main>
   );

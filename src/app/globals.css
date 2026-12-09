@@ -80,3 +80,49 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Long-form writing. Kept small and token-based instead of a typography plugin. */
+.prose-post {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.prose-post > * + * {
+  margin-top: 1.25em;
+}
+.prose-post h2 {
+  margin-top: 2.25em;
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.prose-post strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.25em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.4em;
+}
+.prose-post li::marker {
+  color: var(--text-muted);
+}
+.prose-post blockquote {
+  border-left: 1px solid var(--border);
+  padding-left: 1.25em;
+  color: var(--text-primary);
+}
+.prose-post .lead-paragraph {
+  font-size: 1.125rem;
+  color: var(--text-primary);
+}

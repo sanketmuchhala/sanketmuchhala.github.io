@@ -3,6 +3,7 @@ import type {
   FrontierModel,
   FrontierPayload,
   FrontierSummary,
+  InferenceModel,
   Lab,
 } from "@/data/frontier-labs";
 import fallbackData from "@/data/frontier-fallback.json";
@@ -221,40 +222,76 @@ type OpenRouterModel = {
   pricing?: { prompt?: string; completion?: string };
 };
 
-async function fetchOpenRouter(known: Set<string>, now: number): Promise<EpochRow[]> {
+type CatalogEntry = InferenceModel & { key: string; orgDisplay: string; created: number };
+
+const cents = (n: number) => Math.round(n * 100) / 100;
+
+/** Flagship text models from the major US and Chinese labs, one row per base model. */
+async function fetchCatalog(): Promise<CatalogEntry[]> {
   const { data } = JSON.parse(await fetchText(OPENROUTER_MODELS)) as { data: OpenRouterModel[] };
-  const seen = new Set<string>();
-  const out: EpochRow[] = [];
+  const byKey = new Map<string, CatalogEntry>();
   for (const m of data) {
     if (m.id.includes(":")) continue; // :free, :batch, :tee variants
     const match = LIVE_PREFIXES.find(([p]) => m.id.startsWith(p));
     if (!match) continue;
-    if ((now - m.created * 1000) / 86_400_000 > LIVE_WINDOW_DAYS) continue;
     const name = m.name.replace(/^[^:]+:\s*/, "");
     if (NOT_FRONTIER.test(`${m.id} ${name}`)) continue;
-    const prompt = Number(m.pricing?.prompt ?? 0) * 1e6;
-    const completion = Number(m.pricing?.completion ?? 0) * 1e6;
-    if (completion < MIN_FRONTIER_OUTPUT_PRICE) continue;
-    // "X Pro" is the same base model as "X"; keep one row.
+    const prompt = cents(Number(m.pricing?.prompt ?? 0) * 1e6);
+    const completion = cents(Number(m.pricing?.completion ?? 0) * 1e6);
+    if (!(prompt > 0) || !(completion > 0)) continue;
+    // "X Pro" is the same base model as "X"; keep the first one listed.
     const key = normalizeName(name.replace(/\s+pro$/i, ""));
-    if (known.has(key) || seen.has(key)) continue;
-    seen.add(key);
-    out.push({
-      id: `live-${slug(m.id)}`,
+    const prev = byKey.get(key);
+    if (prev && prev.created <= m.created) continue;
+    byKey.set(key, {
+      key,
+      id: `or-${slug(m.id)}`,
       name,
       lab: match[1],
-      orgDisplay: m.id.split("/")[0],
-      releaseDate: new Date(m.created * 1000).toISOString().slice(0, 10),
       country: match[2],
+      orgDisplay: m.id.split("/")[0],
+      created: m.created,
+      releaseDate: new Date(m.created * 1000).toISOString().slice(0, 10),
+      pricePer1M: { prompt, completion },
+      blendedPer1M: cents((3 * prompt + completion) / 4),
+    });
+  }
+  return [...byKey.values()].sort((x, y) => x.created - y.created);
+}
+
+/** Recent flagship launches that Epoch has not logged yet. */
+function liveLaunches(catalog: CatalogEntry[], known: Set<string>, now: number): EpochRow[] {
+  return catalog
+    .filter(
+      (m) =>
+        (now - m.created * 1000) / 86_400_000 <= LIVE_WINDOW_DAYS &&
+        m.pricePer1M.completion >= MIN_FRONTIER_OUTPUT_PRICE &&
+        !known.has(m.key),
+    )
+    .map((m) => ({
+      id: m.id.replace(/^or-/, "live-"),
+      name: m.name,
+      lab: m.lab,
+      orgDisplay: m.orgDisplay,
+      releaseDate: m.releaseDate,
+      country: m.country,
       flop: null,
       trainingCostUsd: null,
       parameters: null,
-      pricePer1M: { prompt: Math.round(prompt * 100) / 100, completion: Math.round(completion * 100) / 100 },
-      source: "live_launch",
-    });
-  }
-  return out;
+      pricePer1M: m.pricePer1M,
+      source: "live_launch" as const,
+    }));
 }
+
+const toInference = (m: CatalogEntry): InferenceModel => ({
+  id: m.id,
+  name: m.name,
+  lab: m.lab,
+  country: m.country,
+  releaseDate: m.releaseDate,
+  pricePer1M: m.pricePer1M,
+  blendedPer1M: m.blendedPer1M,
+});
 
 /* ---------- Plot values and summary ---------- */
 
@@ -356,19 +393,23 @@ async function load(): Promise<FrontierPayload> {
   } catch (error) {
     epochOk = false;
     console.warn("[frontier] Epoch AI unavailable, using the bundled snapshot:", (error as Error).message);
-    rows = fallbackData.models as FrontierModel[];
+    rows = fallbackData.models as EpochRow[];
   }
 
   let liveRows: EpochRow[] = [];
+  let inference: InferenceModel[];
   let liveOk = true;
   try {
-    liveRows = await fetchOpenRouter(new Set(rows.map((r) => normalizeName(r.name))), now);
+    const catalog = await fetchCatalog();
+    liveRows = liveLaunches(catalog, new Set(rows.map((r) => normalizeName(r.name))), now);
+    inference = catalog.map(toInference);
   } catch (error) {
     liveOk = false;
-    console.warn("[frontier] OpenRouter unavailable, skipping live launches:", (error as Error).message);
+    console.warn("[frontier] OpenRouter unavailable, using the bundled price snapshot:", (error as Error).message);
+    inference = fallbackData.inference as InferenceModel[];
   }
 
   const models = withPlotCost([...rows, ...liveRows]);
   const status = epochOk && liveOk ? "live" : epochOk || liveOk ? "partial" : "fallback";
-  return { summary: summarize(models, new Date(now).toISOString()), models, status };
+  return { summary: summarize(models, new Date(now).toISOString()), models, inference, status };
 }

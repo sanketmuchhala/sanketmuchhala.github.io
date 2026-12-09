@@ -25,6 +25,20 @@ export type FrontierModel = {
   source: "epoch" | "live_launch";
 };
 
+/** A model as served on OpenRouter, for the inference price view. */
+export type InferenceModel = {
+  id: string;
+  name: string;
+  lab: Lab;
+  country: Country;
+  /** YYYY-MM-DD, when it appeared on OpenRouter. */
+  releaseDate: string;
+  /** USD per 1M tokens. */
+  pricePer1M: { prompt: number; completion: number };
+  /** 3:1 input:output blend, the usual single number for comparing prices. */
+  blendedPer1M: number;
+};
+
 export type FrontierSummary = {
   scalingPerYear: string;
   peakFlop: number;
@@ -36,6 +50,8 @@ export type FrontierSummary = {
 export type FrontierPayload = {
   summary: FrontierSummary;
   models: FrontierModel[];
+  /** Flagship models with live inference prices, oldest first. */
+  inference: InferenceModel[];
   /** "live" when both feeds answered, "partial" if one did, "fallback" if neither. */
   status: "live" | "partial" | "fallback";
 };

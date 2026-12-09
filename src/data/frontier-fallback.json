@@ -313,5 +313,1183 @@
    "parameters": 594000000000,
    "source": "epoch"
   }
+ ],
+ "inference": [
+  {
+   "id": "or-openai-gpt-4o",
+   "name": "GPT-4o",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2024-05-13",
+   "pricePer1M": {
+    "prompt": 2.5,
+    "completion": 10
+   },
+   "blendedPer1M": 4.38
+  },
+  {
+   "id": "or-deepseek-deepseek-chat",
+   "name": "DeepSeek V3",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2024-12-26",
+   "pricePer1M": {
+    "prompt": 0.32,
+    "completion": 0.89
+   },
+   "blendedPer1M": 0.46
+  },
+  {
+   "id": "or-qwen-qwen-plus",
+   "name": "Qwen-Plus",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2025-02-01",
+   "pricePer1M": {
+    "prompt": 0.26,
+    "completion": 0.78
+   },
+   "blendedPer1M": 0.39
+  },
+  {
+   "id": "or-deepseek-deepseek-chat-v3-0324",
+   "name": "DeepSeek V3 0324",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-03-24",
+   "pricePer1M": {
+    "prompt": 0.25,
+    "completion": 1
+   },
+   "blendedPer1M": 0.44
+  },
+  {
+   "id": "or-meta-llama-llama-4-scout",
+   "name": "Llama 4 Scout",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2025-04-05",
+   "pricePer1M": {
+    "prompt": 0.1,
+    "completion": 0.3
+   },
+   "blendedPer1M": 0.15
+  },
+  {
+   "id": "or-meta-llama-llama-4-maverick",
+   "name": "Llama 4 Maverick",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2025-04-05",
+   "pricePer1M": {
+    "prompt": 0.35,
+    "completion": 1
+   },
+   "blendedPer1M": 0.51
+  },
+  {
+   "id": "or-openai-gpt-4-1",
+   "name": "GPT-4.1",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-04-14",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 8
+   },
+   "blendedPer1M": 3.5
+  },
+  {
+   "id": "or-openai-o3",
+   "name": "o3",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-04-16",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 8
+   },
+   "blendedPer1M": 3.5
+  },
+  {
+   "id": "or-deepseek-deepseek-r1-0528",
+   "name": "R1 0528",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-05-28",
+   "pricePer1M": {
+    "prompt": 0.5,
+    "completion": 2.15
+   },
+   "blendedPer1M": 0.91
+  },
+  {
+   "id": "or-google-gemini-2-5-pro-preview",
+   "name": "Gemini 2.5 Pro Preview 06-05",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2025-06-05",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 10
+   },
+   "blendedPer1M": 3.44
+  },
+  {
+   "id": "or-z-ai-glm-4-5-air",
+   "name": "GLM 4.5 Air",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-07-25",
+   "pricePer1M": {
+    "prompt": 0.2,
+    "completion": 1.1
+   },
+   "blendedPer1M": 0.43
+  },
+  {
+   "id": "or-z-ai-glm-4-5",
+   "name": "GLM 4.5",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-07-25",
+   "pricePer1M": {
+    "prompt": 0.6,
+    "completion": 2.2
+   },
+   "blendedPer1M": 1
+  },
+  {
+   "id": "or-anthropic-claude-opus-4-1",
+   "name": "Claude Opus 4.1",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2025-08-05",
+   "pricePer1M": {
+    "prompt": 15,
+    "completion": 75
+   },
+   "blendedPer1M": 30
+  },
+  {
+   "id": "or-openai-gpt-oss-120b",
+   "name": "gpt-oss-120b",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-08-05",
+   "pricePer1M": {
+    "prompt": 0.09,
+    "completion": 0.36
+   },
+   "blendedPer1M": 0.16
+  },
+  {
+   "id": "or-openai-gpt-5",
+   "name": "GPT-5",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-08-07",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 10
+   },
+   "blendedPer1M": 3.44
+  },
+  {
+   "id": "or-z-ai-glm-4-5v",
+   "name": "GLM 4.5V",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-08-11",
+   "pricePer1M": {
+    "prompt": 0.6,
+    "completion": 1.8
+   },
+   "blendedPer1M": 0.9
+  },
+  {
+   "id": "or-deepseek-deepseek-chat-v3-1",
+   "name": "DeepSeek V3.1",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-08-21",
+   "pricePer1M": {
+    "prompt": 0.25,
+    "completion": 0.95
+   },
+   "blendedPer1M": 0.43
+  },
+  {
+   "id": "or-deepseek-deepseek-v3-1-terminus",
+   "name": "DeepSeek V3.1 Terminus",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-09-22",
+   "pricePer1M": {
+    "prompt": 0.27,
+    "completion": 1
+   },
+   "blendedPer1M": 0.45
+  },
+  {
+   "id": "or-deepseek-deepseek-v3-2-exp",
+   "name": "DeepSeek V3.2 Exp",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-09-29",
+   "pricePer1M": {
+    "prompt": 0.27,
+    "completion": 0.41
+   },
+   "blendedPer1M": 0.31
+  },
+  {
+   "id": "or-anthropic-claude-sonnet-4-5",
+   "name": "Claude Sonnet 4.5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2025-09-29",
+   "pricePer1M": {
+    "prompt": 3,
+    "completion": 15
+   },
+   "blendedPer1M": 6
+  },
+  {
+   "id": "or-z-ai-glm-4-6",
+   "name": "GLM 4.6",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-09-30",
+   "pricePer1M": {
+    "prompt": 0.5,
+    "completion": 2
+   },
+   "blendedPer1M": 0.88
+  },
+  {
+   "id": "or-openai-gpt-5-1-codex",
+   "name": "GPT-5.1-Codex",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-11-13",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 10
+   },
+   "blendedPer1M": 3.44
+  },
+  {
+   "id": "or-openai-gpt-5-1",
+   "name": "GPT-5.1",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-11-13",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 10
+   },
+   "blendedPer1M": 3.44
+  },
+  {
+   "id": "or-anthropic-claude-opus-4-5",
+   "name": "Claude Opus 4.5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2025-11-24",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 25
+   },
+   "blendedPer1M": 10
+  },
+  {
+   "id": "or-deepseek-deepseek-v3-2",
+   "name": "DeepSeek V3.2",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2025-12-01",
+   "pricePer1M": {
+    "prompt": 0.28,
+    "completion": 0.42
+   },
+   "blendedPer1M": 0.32
+  },
+  {
+   "id": "or-openai-gpt-5-1-codex-max",
+   "name": "GPT-5.1-Codex-Max",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-12-04",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 10
+   },
+   "blendedPer1M": 3.44
+  },
+  {
+   "id": "or-z-ai-glm-4-6v",
+   "name": "GLM 4.6V",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-12-08",
+   "pricePer1M": {
+    "prompt": 0.3,
+    "completion": 0.9
+   },
+   "blendedPer1M": 0.45
+  },
+  {
+   "id": "or-openai-gpt-5-2",
+   "name": "GPT-5.2",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-12-10",
+   "pricePer1M": {
+    "prompt": 1.75,
+    "completion": 14
+   },
+   "blendedPer1M": 4.81
+  },
+  {
+   "id": "or-openai-gpt-5-2-chat",
+   "name": "GPT-5.2 Chat",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2025-12-10",
+   "pricePer1M": {
+    "prompt": 1.75,
+    "completion": 14
+   },
+   "blendedPer1M": 4.81
+  },
+  {
+   "id": "or-z-ai-glm-4-7",
+   "name": "GLM 4.7",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2025-12-22",
+   "pricePer1M": {
+    "prompt": 0.4,
+    "completion": 1.75
+   },
+   "blendedPer1M": 0.74
+  },
+  {
+   "id": "or-openai-gpt-5-2-codex",
+   "name": "GPT-5.2-Codex",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-01-14",
+   "pricePer1M": {
+    "prompt": 1.75,
+    "completion": 14
+   },
+   "blendedPer1M": 4.81
+  },
+  {
+   "id": "or-moonshotai-kimi-k2-5",
+   "name": "Kimi K2.5",
+   "lab": "kimi",
+   "country": "CN",
+   "releaseDate": "2026-01-27",
+   "pricePer1M": {
+    "prompt": 0.5,
+    "completion": 2.5
+   },
+   "blendedPer1M": 1
+  },
+  {
+   "id": "or-anthropic-claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-02-04",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 25
+   },
+   "blendedPer1M": 10
+  },
+  {
+   "id": "or-z-ai-glm-5",
+   "name": "GLM 5",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-02-11",
+   "pricePer1M": {
+    "prompt": 1,
+    "completion": 3.2
+   },
+   "blendedPer1M": 1.55
+  },
+  {
+   "id": "or-minimax-minimax-m2-5",
+   "name": "MiniMax M2.5",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-02-12",
+   "pricePer1M": {
+    "prompt": 0.3,
+    "completion": 1.2
+   },
+   "blendedPer1M": 0.52
+  },
+  {
+   "id": "or-qwen-qwen3-5-plus-02-15",
+   "name": "Qwen3.5 Plus 2026-02-15",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-02-16",
+   "pricePer1M": {
+    "prompt": 0.26,
+    "completion": 1.56
+   },
+   "blendedPer1M": 0.59
+  },
+  {
+   "id": "or-anthropic-claude-sonnet-4-6",
+   "name": "Claude Sonnet 4.6",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-02-17",
+   "pricePer1M": {
+    "prompt": 3,
+    "completion": 15
+   },
+   "blendedPer1M": 6
+  },
+  {
+   "id": "or-google-gemini-3-1-pro-preview",
+   "name": "Gemini 3.1 Pro Preview",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-02-19",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 12
+   },
+   "blendedPer1M": 4.5
+  },
+  {
+   "id": "or-openai-gpt-5-3-codex",
+   "name": "GPT-5.3-Codex",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-02-24",
+   "pricePer1M": {
+    "prompt": 1.75,
+    "completion": 14
+   },
+   "blendedPer1M": 4.81
+  },
+  {
+   "id": "or-google-gemini-3-1-pro-preview-customtools",
+   "name": "Gemini 3.1 Pro Preview Custom Tools",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-02-25",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 12
+   },
+   "blendedPer1M": 4.5
+  },
+  {
+   "id": "or-openai-gpt-5-4",
+   "name": "GPT-5.4",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-03-05",
+   "pricePer1M": {
+    "prompt": 2.5,
+    "completion": 15
+   },
+   "blendedPer1M": 5.63
+  },
+  {
+   "id": "or-z-ai-glm-5-turbo",
+   "name": "GLM 5 Turbo",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-03-15",
+   "pricePer1M": {
+    "prompt": 1.2,
+    "completion": 4
+   },
+   "blendedPer1M": 1.9
+  },
+  {
+   "id": "or-minimax-minimax-m2-7",
+   "name": "MiniMax M2.7",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-03-18",
+   "pricePer1M": {
+    "prompt": 0.6,
+    "completion": 1.8
+   },
+   "blendedPer1M": 0.9
+  },
+  {
+   "id": "or-x-ai-grok-4-20",
+   "name": "Grok 4.20",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-03-31",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 2.5
+   },
+   "blendedPer1M": 1.56
+  },
+  {
+   "id": "or-x-ai-grok-4-20-multi-agent",
+   "name": "Grok 4.20 Multi-Agent",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-03-31",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 2.5
+   },
+   "blendedPer1M": 1.56
+  },
+  {
+   "id": "or-z-ai-glm-5v-turbo",
+   "name": "GLM 5V Turbo",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-04-01",
+   "pricePer1M": {
+    "prompt": 1.2,
+    "completion": 4
+   },
+   "blendedPer1M": 1.9
+  },
+  {
+   "id": "or-qwen-qwen3-6-plus",
+   "name": "Qwen3.6 Plus",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-04-02",
+   "pricePer1M": {
+    "prompt": 0.33,
+    "completion": 1.95
+   },
+   "blendedPer1M": 0.74
+  },
+  {
+   "id": "or-z-ai-glm-5-1",
+   "name": "GLM 5.1",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-04-07",
+   "pricePer1M": {
+    "prompt": 0.94,
+    "completion": 2.95
+   },
+   "blendedPer1M": 1.44
+  },
+  {
+   "id": "or-anthropic-claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-04-16",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 25
+   },
+   "blendedPer1M": 10
+  },
+  {
+   "id": "or-moonshotai-kimi-k2-6",
+   "name": "Kimi K2.6",
+   "lab": "kimi",
+   "country": "CN",
+   "releaseDate": "2026-04-20",
+   "pricePer1M": {
+    "prompt": 0.95,
+    "completion": 4
+   },
+   "blendedPer1M": 1.71
+  },
+  {
+   "id": "or-deepseek-deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro 0423",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2026-04-24",
+   "pricePer1M": {
+    "prompt": 0.7,
+    "completion": 1.53
+   },
+   "blendedPer1M": 0.91
+  },
+  {
+   "id": "or-openai-gpt-5-5",
+   "name": "GPT-5.5",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-04-24",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 30
+   },
+   "blendedPer1M": 11.25
+  },
+  {
+   "id": "or-qwen-qwen3-5-plus-20260420",
+   "name": "Qwen3.5 Plus 2026-04-20",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-04-27",
+   "pricePer1M": {
+    "prompt": 0.3,
+    "completion": 1.8
+   },
+   "blendedPer1M": 0.68
+  },
+  {
+   "id": "or-x-ai-grok-4-3",
+   "name": "Grok 4.3",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-04-30",
+   "pricePer1M": {
+    "prompt": 1.25,
+    "completion": 2.5
+   },
+   "blendedPer1M": 1.56
+  },
+  {
+   "id": "or-openai-gpt-chat-latest",
+   "name": "GPT Chat Latest",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-05-05",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 30
+   },
+   "blendedPer1M": 11.25
+  },
+  {
+   "id": "or-qwen-qwen3-7-max",
+   "name": "Qwen3.7 Max",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-05-21",
+   "pricePer1M": {
+    "prompt": 1.48,
+    "completion": 4.43
+   },
+   "blendedPer1M": 2.22
+  },
+  {
+   "id": "or-anthropic-claude-opus-4-8",
+   "name": "Claude Opus 4.8",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-05-27",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 25
+   },
+   "blendedPer1M": 10
+  },
+  {
+   "id": "or-minimax-minimax-m3",
+   "name": "MiniMax M3",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-05-31",
+   "pricePer1M": {
+    "prompt": 0.3,
+    "completion": 1.2
+   },
+   "blendedPer1M": 0.52
+  },
+  {
+   "id": "or-qwen-qwen3-7-plus",
+   "name": "Qwen3.7 Plus",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-06-03",
+   "pricePer1M": {
+    "prompt": 0.22,
+    "completion": 0.88
+   },
+   "blendedPer1M": 0.39
+  },
+  {
+   "id": "or-anthropic-claude-fable-5",
+   "name": "Claude Fable 5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-06-09",
+   "pricePer1M": {
+    "prompt": 10,
+    "completion": 50
+   },
+   "blendedPer1M": 20
+  },
+  {
+   "id": "or-moonshotai-kimi-k2-7-code",
+   "name": "Kimi K2.7 Code",
+   "lab": "kimi",
+   "country": "CN",
+   "releaseDate": "2026-06-12",
+   "pricePer1M": {
+    "prompt": 0.63,
+    "completion": 3.5
+   },
+   "blendedPer1M": 1.35
+  },
+  {
+   "id": "or-z-ai-glm-5-2",
+   "name": "GLM 5.2",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-06-16",
+   "pricePer1M": {
+    "prompt": 0.01,
+    "completion": 5.8
+   },
+   "blendedPer1M": 1.46
+  },
+  {
+   "id": "or-anthropic-claude-sonnet-5",
+   "name": "Claude Sonnet 5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-06-30",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 10
+   },
+   "blendedPer1M": 4
+  },
+  {
+   "id": "or-x-ai-grok-4-5",
+   "name": "Grok 4.5",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-07-08",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 6
+   },
+   "blendedPer1M": 3
+  },
+  {
+   "id": "or-openai-gpt-5-6-sol",
+   "name": "GPT-5.6 Sol",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-07-09",
+   "pricePer1M": {
+    "prompt": 5.5,
+    "completion": 33
+   },
+   "blendedPer1M": 12.38
+  },
+  {
+   "id": "or-openai-gpt-5-6-terra",
+   "name": "GPT-5.6 Terra",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-07-09",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 12
+   },
+   "blendedPer1M": 4.5
+  },
+  {
+   "id": "or-openai-gpt-5-6-luna",
+   "name": "GPT-5.6 Luna",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-07-09",
+   "pricePer1M": {
+    "prompt": 0.2,
+    "completion": 1.2
+   },
+   "blendedPer1M": 0.45
+  },
+  {
+   "id": "or-moonshotai-kimi-k3",
+   "name": "Kimi K3",
+   "lab": "kimi",
+   "country": "CN",
+   "releaseDate": "2026-07-16",
+   "pricePer1M": {
+    "prompt": 0.19,
+    "completion": 15.9
+   },
+   "blendedPer1M": 4.12
+  },
+  {
+   "id": "or-anthropic-claude-opus-5",
+   "name": "Claude Opus 5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-07-24",
+   "pricePer1M": {
+    "prompt": 5,
+    "completion": 25
+   },
+   "blendedPer1M": 10
+  },
+  {
+   "id": "or-x-ai-grok-4-6",
+   "name": "Grok 4.6",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-08-12",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 6
+   },
+   "blendedPer1M": 3
+  },
+  {
+   "id": "or-deepseek-deepseek-v4-pro-0813",
+   "name": "DeepSeek V4 Pro 0813",
+   "lab": "deepseek",
+   "country": "CN",
+   "releaseDate": "2026-08-12",
+   "pricePer1M": {
+    "prompt": 0.13,
+    "completion": 4.4
+   },
+   "blendedPer1M": 1.2
+  },
+  {
+   "id": "or-z-ai-glm-5-3",
+   "name": "GLM 5.3",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-08-18",
+   "pricePer1M": {
+    "prompt": 0.07,
+    "completion": 1.4
+   },
+   "blendedPer1M": 0.4
+  },
+  {
+   "id": "or-anthropic-claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-09-01",
+   "pricePer1M": {
+    "prompt": 10,
+    "completion": 50
+   },
+   "blendedPer1M": 20
+  },
+  {
+   "id": "or-qwen-qwen3-8-max-0902",
+   "name": "Qwen3.8 Max (0902)",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-09-03",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 6
+   },
+   "blendedPer1M": 3
+  },
+  {
+   "id": "or-openai-gpt-6-astra-pro",
+   "name": "GPT-6 Astra Pro",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-09-04",
+   "pricePer1M": {
+    "prompt": 10,
+    "completion": 50
+   },
+   "blendedPer1M": 20
+  },
+  {
+   "id": "or-x-ai-grok-4-7",
+   "name": "Grok 4.7",
+   "lab": "other",
+   "country": "US",
+   "releaseDate": "2026-09-21",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 6
+   },
+   "blendedPer1M": 3
+  },
+  {
+   "id": "or-anthropic-claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-09-22",
+   "pricePer1M": {
+    "prompt": 4,
+    "completion": 20
+   },
+   "blendedPer1M": 8
+  },
+  {
+   "id": "or-openai-gpt-6-sol",
+   "name": "GPT-6 Sol",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-09-22",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 10
+   },
+   "blendedPer1M": 4
+  },
+  {
+   "id": "or-openai-gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-09-22",
+   "pricePer1M": {
+    "prompt": 0.1,
+    "completion": 0.5
+   },
+   "blendedPer1M": 0.2
+  },
+  {
+   "id": "or-qwen-qwen3-8-max-prime",
+   "name": "Qwen3.8 Max Prime",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-09-23",
+   "pricePer1M": {
+    "prompt": 4,
+    "completion": 12
+   },
+   "blendedPer1M": 6
+  },
+  {
+   "id": "or-z-ai-glm-5-3-prime",
+   "name": "GLM 5.3 Prime",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-09-23",
+   "pricePer1M": {
+    "prompt": 1.68,
+    "completion": 5.28
+   },
+   "blendedPer1M": 2.58
+  },
+  {
+   "id": "or-anthropic-claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-09-28",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 10
+   },
+   "blendedPer1M": 4
+  },
+  {
+   "id": "or-openai-gpt-6-1-sol",
+   "name": "GPT-6.1 Sol",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-09-29",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 10
+   },
+   "blendedPer1M": 4
+  },
+  {
+   "id": "or-google-gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-10-13",
+   "pricePer1M": {
+    "prompt": 4,
+    "completion": 20
+   },
+   "blendedPer1M": 8
+  },
+  {
+   "id": "or-moonshotai-kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "lab": "kimi",
+   "country": "CN",
+   "releaseDate": "2026-10-23",
+   "pricePer1M": {
+    "prompt": 0.25,
+    "completion": 8.1
+   },
+   "blendedPer1M": 2.21
+  },
+  {
+   "id": "or-openai-gpt-6-1-terra",
+   "name": "GPT-6.1 Terra",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-10-26",
+   "pricePer1M": {
+    "prompt": 1,
+    "completion": 5
+   },
+   "blendedPer1M": 2
+  },
+  {
+   "id": "or-anthropic-claude-mythos-5-1",
+   "name": "Claude Mythos 5.1",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-10-29",
+   "pricePer1M": {
+    "prompt": 10,
+    "completion": 50
+   },
+   "blendedPer1M": 20
+  },
+  {
+   "id": "or-anthropic-claude-mythos-5",
+   "name": "Claude Mythos 5",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-10-29",
+   "pricePer1M": {
+    "prompt": 10,
+    "completion": 50
+   },
+   "blendedPer1M": 20
+  },
+  {
+   "id": "or-anthropic-claude-mythos-5-2",
+   "name": "Claude Mythos 5.2",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-11-09",
+   "pricePer1M": {
+    "prompt": 8,
+    "completion": 40
+   },
+   "blendedPer1M": 16
+  },
+  {
+   "id": "or-anthropic-claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "lab": "anthropic",
+   "country": "US",
+   "releaseDate": "2026-11-09",
+   "pricePer1M": {
+    "prompt": 8,
+    "completion": 40
+   },
+   "blendedPer1M": 16
+  },
+  {
+   "id": "or-google-gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-11-10",
+   "pricePer1M": {
+    "prompt": 4,
+    "completion": 20
+   },
+   "blendedPer1M": 8
+  },
+  {
+   "id": "or-google-gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-11-12",
+   "pricePer1M": {
+    "prompt": 1.5,
+    "completion": 7.5
+   },
+   "blendedPer1M": 3
+  },
+  {
+   "id": "or-qwen-qwen4-max",
+   "name": "Qwen4 Max",
+   "lab": "qwen",
+   "country": "CN",
+   "releaseDate": "2026-11-16",
+   "pricePer1M": {
+    "prompt": 1.42,
+    "completion": 4.27
+   },
+   "blendedPer1M": 2.13
+  },
+  {
+   "id": "or-openai-gpt-6-2-sol",
+   "name": "GPT-6.2 Sol",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-11-17",
+   "pricePer1M": {
+    "prompt": 2,
+    "completion": 10
+   },
+   "blendedPer1M": 4
+  },
+  {
+   "id": "or-openai-gpt-6-2-astra",
+   "name": "GPT-6.2 Astra",
+   "lab": "openai",
+   "country": "US",
+   "releaseDate": "2026-11-17",
+   "pricePer1M": {
+    "prompt": 8,
+    "completion": 40
+   },
+   "blendedPer1M": 16
+  },
+  {
+   "id": "or-google-gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "lab": "google",
+   "country": "US",
+   "releaseDate": "2026-11-18",
+   "pricePer1M": {
+    "prompt": 3,
+    "completion": 15
+   },
+   "blendedPer1M": 6
+  },
+  {
+   "id": "or-z-ai-glm-5-4",
+   "name": "GLM 5.4",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-12-02",
+   "pricePer1M": {
+    "prompt": 1.4,
+    "completion": 4.4
+   },
+   "blendedPer1M": 2.15
+  },
+  {
+   "id": "or-minimax-minimax-m4",
+   "name": "MiniMax M4",
+   "lab": "other",
+   "country": "CN",
+   "releaseDate": "2026-12-03",
+   "pricePer1M": {
+    "prompt": 0.8,
+    "completion": 3.1
+   },
+   "blendedPer1M": 1.38
+  }
  ]
 }

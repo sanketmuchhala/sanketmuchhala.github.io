@@ -188,6 +188,38 @@ body {
   --wave-rest: #3f3f46;
 }
 
+/* Market pulse on the homepage: ink up to the crosshair, sage after it;
+   gains in sage, losses in terracotta. */
+:root,
+[data-theme="light"] {
+  --mkt-ink: #2b2b2b;
+  --mkt-up: #2e6f5e;
+  --mkt-down: #a84a3f;
+}
+[data-theme="dark"] {
+  --mkt-ink: #d4d4d2;
+  --mkt-up: #63c7ad;
+  --mkt-down: #e07a6d;
+}
+
+/* A new symbol's chart wipes in from the opening bell. */
+@keyframes mkt-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.mkt-reveal {
+  animation: mkt-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkt-reveal {
+    animation: none;
+  }
+}
+
 /* Long-form writing. Kept small and token-based instead of a typography plugin. */
 .prose-post {
   color: var(--text-secondary);

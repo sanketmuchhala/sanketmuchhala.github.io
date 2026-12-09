@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { spaces } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { building, projects } from "@/data/projects";
 import { writing } from "@/data/writing";
 import { toggleTheme } from "@/lib/theme";
 
@@ -15,9 +15,15 @@ type JumpItem = {
 
 const items: JumpItem[] = [
   { label: "Home", hint: "page", href: "/" },
+  { label: "Building", hint: "page", href: "/building/" },
   { label: "Projects", hint: "page", href: "/projects/" },
   { label: "Certifications", hint: "page", href: "/certifications/" },
   { label: "Writing", hint: "page", href: "/writing/" },
+  ...building.map((p) => ({
+    label: p.name,
+    hint: "building",
+    href: `/building/#${p.id}`,
+  })),
   ...projects.map((p) => ({
     label: p.name,
     hint: "project",

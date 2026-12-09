@@ -4,6 +4,7 @@ import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 const nav: NavItem[] = [
+  { label: "Building", href: "/building/" },
   { label: "Projects", href: "/projects/" },
   { label: "Certifications", href: "/certifications/" },
   { label: "Writing", href: "/writing/" },

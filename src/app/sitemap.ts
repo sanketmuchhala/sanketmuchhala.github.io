@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { writing } from "@/data/writing";
+
+export const dynamic = "force-static";
+
+const base = "https://sanketmuchhala.com";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/skill-map/`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/resume/`, changeFrequency: "monthly", priority: 0.6 },
+    ...writing
+      .filter((w) => w.href.startsWith("/"))
+      .map((w) => ({
+        url: `${base}${w.href}`,
+        lastModified: w.date,
+        changeFrequency: "yearly" as const,
+        priority: 0.5,
+      })),
+  ];
+}

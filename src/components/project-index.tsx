@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   projectCategories,
   projects,
@@ -17,6 +17,28 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 export function ProjectIndex() {
   const [filter, setFilter] = useState<Filter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
+
+  // Deep links (#project-<id>), e.g. from the quick-jump list, open that row.
+  useEffect(() => {
+    function openFromHash() {
+      const match = window.location.hash.match(/^#project-(.+)$/);
+      const target = match && projects.find((p) => p.id === match[1]);
+      if (!target) return;
+      setFilter("all");
+      setOpenId(target.id);
+      requestAnimationFrame(() =>
+        document
+          .getElementById(`project-${target.id}`)
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
+    const frame = requestAnimationFrame(openFromHash);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
 
   const visible =
     filter === "all" ? projects : projects.filter((p) => p.category === filter);

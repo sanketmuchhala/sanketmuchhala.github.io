@@ -7,7 +7,7 @@ import { WritingList } from "@/components/writing-list";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-2xl space-y-20 px-6 py-16 sm:py-20">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-2xl outline-none space-y-20 px-6 py-16 sm:py-20">
       <Intro />
       <Section id="projects" title="Projects">
         <ProjectIndex />

@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { QuickJump } from "@/components/quick-jump";
 import { ClaudosOverlay } from "@/components/claudos-overlay";
 import { ConsoleSignature } from "@/components/console-signature";
+import { FooterRibbons } from "@/components/footer-ribbons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,7 +69,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="site-frame flex w-full flex-col">
+        <FooterRibbons />
+        <div className="site-frame relative z-[1] flex w-full flex-col">
           <SiteHeader />
           <div className="flex flex-1 flex-col">{children}</div>
           <SiteFooter />

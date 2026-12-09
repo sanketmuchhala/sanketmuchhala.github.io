@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Slop Detector - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="AI-vs-human text classifier with training, evaluation, and inference APIs. Built for browser and server deployment with REST endpoints for real-time classification">
+    <meta name="keywords" content="AI engineer, data scientist, machine learning engineer, artificial intelligence, deep learning, NLP, natural language processing, Python, TensorFlow, PyTorch, AWS, generative AI, LLMs, data science portfolio">
+    <meta name="author" content="Sanket Muchhala">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI Slop Detector - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+    <meta property="og:description" content="AI-vs-human text classifier with training, evaluation, and inference APIs. Built for browser and server deployment with REST endpoints for real-time classification">
+    <meta property="og:image" content="https://sanketmuchhala.com/photos/export.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://sanketmuchhala.com/" />
+    <meta property="og:site_name" content="Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sanketmuchhala">
+    <meta name="twitter:creator" content="@sanketmuchhala">
+    <meta name="twitter:title" content="AI Slop Detector - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+    <meta name="twitter:description" content="AI-vs-human text classifier with training, evaluation, and inference APIs. Built for browser and server deployment with REST endpoints for real-time classification">
+    <meta name="twitter:image" content="https://sanketmuchhala.com/photos/export.png">
+    <meta name="twitter:url" content="https://sanketmuchhala.com/" />
+
+    <!-- LinkedIn -->
+    <meta property="article:author" content="https://linkedin.com/in/sanketmuchhala">
+    <meta property="profile:first_name" content="Sanket">
+    <meta property="profile:last_name" content="Muchhala">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sanketmuchhala.com/" />
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css?v=5.0">
+    <link rel="stylesheet" href="/polish.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sanket Muchhala",
+      "url": "https://sanketmuchhala.com",
+      "image": "https://sanketmuchhala.com/photos/export.png",
+      "jobTitle": "AI Engineer & Data Scientist",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Progressive Insurance"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Indiana University Bloomington"
+      },
+      "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Data Science", "Deep Learning", "NLP", "Generative AI", "LLMs"],
+      "sameAs": [
+        "https://linkedin.com/in/sanketmuchhala",
+        "https://github.com/sanketmuchhala",
+        "https://twitter.com/sanketmuchhala"
+      ],
+      "email": "sanketmuchhala@gmail.com",
+      "description": "AI Engineer and Data Scientist specializing in machine learning, deep learning, NLP, generative AI, and LLMs. Expert in Python, TensorFlow, PyTorch, AWS, and scalable AI solutions."
+    }
+    </script>
+
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "AI Slop Detector",
+      "description": "AI-vs-human text classifier with training, evaluation, and inference APIs. Built for browser and server deployment with REST endpoints for real-time classification",
+      "author": { "@type": "Person", "name": "Sanket Muchhala" },
+      "url": "https://sanketmuchhala.com/projects/16-ai-slop-detector/",
+      "dateCreated": "2024-11-01T00:00:00-04:00"
+    }
+    </script>
+    
+
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><span>SM</span></a>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#experience" class="nav-link">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#blogs" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="theme-icon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <article class="project-detail-page split-project-page">
+    <div class="container">
+        <div class="project-split-layout">
+            
+            <!-- Left Sidebar (Sticky) -->
+            <aside class="project-sidebar">
+                <a href="/projects/" class="project-back-link">
+                    &larr; All Projects
+                </a>
+                
+                <h1 class="project-title">AI Slop Detector</h1>
+                
+                
+                <p class="project-subtitle">AI-vs-human text classifier with training, evaluation, and inference APIs. Built for browser and server deployment with REST endpoints for real-time classification</p>
+                
+                
+                <div class="project-meta-list">
+                    
+                    <div class="meta-item">
+                        <h4>Built With</h4>
+                        <div class="tech-stack-flex">
+                            
+                            <span class="tech-tag">Python</span>
+                            
+                            <span class="tech-tag">Machine Learning</span>
+                            
+                            <span class="tech-tag">FastAPI</span>
+                            
+                            <span class="tech-tag">NLP</span>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="meta-item">
+                        <h4>Domain</h4>
+                        <div class="tech-stack-flex">
+                            
+                            <span class="cat-tag">AI/ML</span>
+                            
+                            <span class="cat-tag">NLP</span>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="meta-item">
+                        <h4>Timeline</h4>
+                        <p class="meta-text">November 2024</p>
+                    </div>
+                    
+                    
+                    
+                    
+                    <div class="meta-item meta-actions">
+                        <h4>Links</h4>
+                        <div class="project-actions-sidebar">
+                            
+                            
+                            <a href="https://github.com/sanketmuchhala/ai-slop-detector-model" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> View Source
+                            </a>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </aside>
+            
+            <!-- Right Content (Scrollable) -->
+            <main class="project-main-content prose">
+                <h2 id="overview">Overview</h2>
+
+<p>AI Slop Detector is a machine learning model that classifies text as AI-generated or human-written. The project includes a complete pipeline for training, evaluation, and deployment with REST APIs for both browser and server environments.</p>
+
+<h2 id="key-features">Key Features</h2>
+
+<ul>
+  <li><strong>Training Pipeline</strong>: Complete ML pipeline for model training and evaluation</li>
+  <li><strong>Inference APIs</strong>: REST endpoints for real-time text classification</li>
+  <li><strong>Dual Deployment</strong>: Support for both browser (WASM) and server deployment</li>
+  <li><strong>High Accuracy</strong>: Optimized model for distinguishing AI-generated content</li>
+  <li><strong>FastAPI Backend</strong>: Modern async API framework for low-latency responses</li>
+</ul>
+
+<h2 id="technical-highlights">Technical Highlights</h2>
+
+<ul>
+  <li>Implements state-of-the-art NLP techniques for text classification</li>
+  <li>Containerized deployment for easy scaling</li>
+  <li>Comprehensive evaluation metrics and model monitoring</li>
+  <li>API documentation with OpenAPI/Swagger</li>
+</ul>
+
+<h2 id="use-cases">Use Cases</h2>
+
+<ul>
+  <li>Content moderation and authenticity verification</li>
+  <li>Academic integrity checking</li>
+  <li>Quality control for AI-generated content</li>
+  <li>Research tool for studying AI text generation patterns</li>
+</ul>
+
+            </main>
+            
+        </div>
+    </div>
+</article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p class="footer-name">Sanket Muchhala</p>
+                    <p class="footer-email">
+                        <a href="/cdn-cgi/l/email-protection#7300121d1816071e06101b1b121f124233141e121a1f5d101c1e"><span class="__cf_email__" data-cfemail="8cffede2e7e9f8e1f9efe4e4ede0edbdccebe1ede5e0a2efe3e1">[email&#160;protected]</span></a>
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-social">
+                        <a href="https://linkedin.com/in/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p class="footer-copy">&copy; 2026 Sanket Muchhala</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/script.js" defer></script>
+    <script src="/polish.js?v=2" defer></script>
+
+    
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a673c8e07853e775',t:'MTc5NjgxNjk0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a673c8e07853e775',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"77bb4b208b2d489990ff62945fe41e46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

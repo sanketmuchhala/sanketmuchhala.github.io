@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price ML Pipeline - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="End-to-end machine learning pipeline for real estate price prediction using advanced feature engineering, model selection, and deployment automation">
+    <meta name="keywords" content="AI engineer, data scientist, machine learning engineer, artificial intelligence, deep learning, NLP, natural language processing, Python, TensorFlow, PyTorch, AWS, generative AI, LLMs, data science portfolio">
+    <meta name="author" content="Sanket Muchhala">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="House Price ML Pipeline - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+    <meta property="og:description" content="End-to-end machine learning pipeline for real estate price prediction using advanced feature engineering, model selection, and deployment automation">
+    <meta property="og:image" content="https://sanketmuchhala.com/photos/export.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://sanketmuchhala.com/" />
+    <meta property="og:site_name" content="Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sanketmuchhala">
+    <meta name="twitter:creator" content="@sanketmuchhala">
+    <meta name="twitter:title" content="House Price ML Pipeline - Sanket Muchhala | AI Engineer & Data Scientist | Machine Learning Expert">
+    <meta name="twitter:description" content="End-to-end machine learning pipeline for real estate price prediction using advanced feature engineering, model selection, and deployment automation">
+    <meta name="twitter:image" content="https://sanketmuchhala.com/photos/export.png">
+    <meta name="twitter:url" content="https://sanketmuchhala.com/" />
+
+    <!-- LinkedIn -->
+    <meta property="article:author" content="https://linkedin.com/in/sanketmuchhala">
+    <meta property="profile:first_name" content="Sanket">
+    <meta property="profile:last_name" content="Muchhala">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sanketmuchhala.com/" />
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css?v=5.0">
+    <link rel="stylesheet" href="/polish.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sanket Muchhala",
+      "url": "https://sanketmuchhala.com",
+      "image": "https://sanketmuchhala.com/photos/export.png",
+      "jobTitle": "AI Engineer & Data Scientist",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Progressive Insurance"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Indiana University Bloomington"
+      },
+      "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Data Science", "Deep Learning", "NLP", "Generative AI", "LLMs"],
+      "sameAs": [
+        "https://linkedin.com/in/sanketmuchhala",
+        "https://github.com/sanketmuchhala",
+        "https://twitter.com/sanketmuchhala"
+      ],
+      "email": "sanketmuchhala@gmail.com",
+      "description": "AI Engineer and Data Scientist specializing in machine learning, deep learning, NLP, generative AI, and LLMs. Expert in Python, TensorFlow, PyTorch, AWS, and scalable AI solutions."
+    }
+    </script>
+
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "House Price ML Pipeline",
+      "description": "End-to-end machine learning pipeline for real estate price prediction using advanced feature engineering, model selection, and deployment automation",
+      "author": { "@type": "Person", "name": "Sanket Muchhala" },
+      "url": "https://sanketmuchhala.com/projects/06-house-price-ml-pipeline/",
+      "dateCreated": "2025-01-01T00:00:00-05:00"
+    }
+    </script>
+    
+
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><span>SM</span></a>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#experience" class="nav-link">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/#blogs" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="theme-icon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <article class="project-detail-page split-project-page">
+    <div class="container">
+        <div class="project-split-layout">
+            
+            <!-- Left Sidebar (Sticky) -->
+            <aside class="project-sidebar">
+                <a href="/projects/" class="project-back-link">
+                    &larr; All Projects
+                </a>
+                
+                <h1 class="project-title">House Price ML Pipeline</h1>
+                
+                
+                <p class="project-subtitle">End-to-end machine learning pipeline for real estate price prediction using advanced feature engineering, model selection, and deployment automation</p>
+                
+                
+                <div class="project-meta-list">
+                    
+                    <div class="meta-item">
+                        <h4>Built With</h4>
+                        <div class="tech-stack-flex">
+                            
+                            <span class="tech-tag">Python</span>
+                            
+                            <span class="tech-tag">Scikit-learn</span>
+                            
+                            <span class="tech-tag">Pandas</span>
+                            
+                            <span class="tech-tag">NumPy</span>
+                            
+                            <span class="tech-tag">MLflow</span>
+                            
+                            <span class="tech-tag">Docker</span>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="meta-item">
+                        <h4>Domain</h4>
+                        <div class="tech-stack-flex">
+                            
+                            <span class="cat-tag">AI/ML</span>
+                            
+                            <span class="cat-tag">Data Science</span>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="meta-item">
+                        <h4>Timeline</h4>
+                        <p class="meta-text">January 2025</p>
+                    </div>
+                    
+                    
+                    
+                    
+                    <div class="meta-item meta-actions">
+                        <h4>Links</h4>
+                        <div class="project-actions-sidebar">
+                            
+                            
+                            <a href="https://github.com/sanketmuchhala/house-price-ml-pipeline" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> View Source
+                            </a>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </aside>
+            
+            <!-- Right Content (Scrollable) -->
+            <main class="project-main-content prose">
+                <div class="project-slideshow">
+  <div class="slideshow-container">
+    <div class="slide active">
+      <img src="https://github.com/user-attachments/assets/ef859721-fa92-4f96-86c0-00a9a9167d67" alt="Screenshot 2025-09-14 at 12 54 23 AM" width="720" />
+    </div>
+    <div class="slide">
+      <img src="https://github.com/user-attachments/assets/3129a3c0-33db-416f-9baf-0c331e75b7cd" alt="Screenshot 2025-09-14 at 12 54 30 AM" width="720" />
+    </div>
+    <div class="slide">
+      <img src="https://github.com/user-attachments/assets/87ad5caf-4a89-40a8-8966-12b6017b6c8e" alt="Screenshot 2025-09-14 at 12 55 49 AM" width="720" />
+    </div>
+    <div class="slide">
+      <img src="https://github.com/user-attachments/assets/4e02de97-9f6c-4cc3-810d-40018fa7d5d8" alt="Screenshot 2025-09-14 at 12 56 31 AM" width="720" />
+    </div>
+    <div class="slide">
+      <img src="https://github.com/user-attachments/assets/6daea533-be3d-47da-a785-6b63207646c5" alt="Screenshot 2025-09-14 at 12 56 38 AM" width="720" />
+    </div>
+    <div class="slide">
+      <img src="https://github.com/user-attachments/assets/539b485c-d795-46d2-a421-b4232e73a51d" alt="Screenshot 2025-09-14 at 12 57 02 AM" width="720" />
+    </div>
+    <button class="prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="next-btn" onclick="changeSlide(1)">&#10095;</button>
+  </div>
+  <div class="slide-dots">
+    <span class="dot active" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+    <span class="dot" onclick="currentSlide(6)"></span>
+  </div>
+</div>
+
+<script>
+let slideIndex = 1;
+
+function changeSlide(n) {
+  showSlide(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlide(slideIndex = n);
+}
+
+function showSlide(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) { slideIndex = 1 }
+  if (n < 1) { slideIndex = slides.length }
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("active");
+  }
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove("active");
+  }
+  slides[slideIndex - 1].classList.add("active");
+  dots[slideIndex - 1].classList.add("active");
+}
+</script>
+
+<style>
+.project-slideshow {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 2rem auto;
+}
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  text-align: center;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.prev-btn, .next-btn {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+.next-btn {
+  right: 0;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.slide-dots {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 5px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active, .dot:hover {
+  background-color: #717171;
+}
+</style>
+
+<h2 id="project-overview">Project Overview</h2>
+
+<p>This project addresses the complex challenge of accurately predicting real estate prices using machine learning. The solution encompasses the entire ML lifecycle from data collection and preprocessing to model deployment and monitoring, demonstrating production-ready MLOps practices.</p>
+
+<h2 id="key-features">Key Features</h2>
+
+<h3 id="advanced-feature-engineering">Advanced Feature Engineering</h3>
+<ul>
+  <li><strong>Geospatial Features</strong>: Location-based features including proximity to amenities, schools, and transportation</li>
+  <li><strong>Temporal Features</strong>: Time-based patterns and seasonal adjustments</li>
+  <li><strong>Property Characteristics</strong>: Comprehensive analysis of property attributes and their impact on pricing</li>
+  <li><strong>Market Indicators</strong>: Economic and demographic factors affecting local real estate markets</li>
+</ul>
+
+<h3 id="automated-model-selection">Automated Model Selection</h3>
+<ul>
+  <li><strong>Ensemble Methods</strong>: Combination of multiple algorithms for improved accuracy</li>
+  <li><strong>Hyperparameter Optimization</strong>: Automated tuning using advanced optimization techniques</li>
+  <li><strong>Cross-Validation</strong>: Robust model evaluation with time-series aware validation</li>
+  <li><strong>Feature Selection</strong>: Automated identification of most predictive features</li>
+</ul>
+
+<h3 id="production-ready-deployment">Production-Ready Deployment</h3>
+<ul>
+  <li><strong>Containerized Models</strong>: Docker-based deployment for consistency across environments</li>
+  <li><strong>API Endpoints</strong>: RESTful API for real-time price predictions</li>
+  <li><strong>Model Versioning</strong>: MLflow integration for experiment tracking and model management</li>
+  <li><strong>Monitoring</strong>: Real-time model performance monitoring and drift detection</li>
+</ul>
+
+<h3 id="mlops-integration">MLOps Integration</h3>
+<ul>
+  <li><strong>Automated Pipelines</strong>: CI/CD for model training and deployment</li>
+  <li><strong>Data Validation</strong>: Comprehensive data quality checks and validation</li>
+  <li><strong>Model Registry</strong>: Centralized model storage and version management</li>
+  <li><strong>Retraining Automation</strong>: Scheduled model updates with new data</li>
+</ul>
+
+<h2 id="technical-architecture">Technical Architecture</h2>
+
+<h3 id="core-components">Core Components</h3>
+<ul>
+  <li><strong>Data Pipeline</strong>: Automated data collection, cleaning, and feature engineering</li>
+  <li><strong>Model Training</strong>: Scalable training pipeline with experiment tracking</li>
+  <li><strong>Model Serving</strong>: Production-ready API with load balancing and monitoring</li>
+  <li><strong>Monitoring System</strong>: Real-time performance tracking and alerting</li>
+</ul>
+
+<h3 id="technology-stack">Technology Stack</h3>
+<div class="project-tech">
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">Scikit-learn</span>
+    <span class="tech-tag">Pandas</span>
+    <span class="tech-tag">NumPy</span>
+    <span class="tech-tag">MLflow</span>
+    <span class="tech-tag">Docker</span>
+</div>
+
+<h2 id="machine-learning-pipeline">Machine Learning Pipeline</h2>
+
+<h3 id="data-collection--preprocessing">Data Collection &amp; Preprocessing</h3>
+<ul>
+  <li><strong>Multiple Data Sources</strong>: Integration of real estate listings, demographic data, and economic indicators</li>
+  <li><strong>Data Cleaning</strong>: Automated handling of missing values, outliers, and data inconsistencies</li>
+  <li><strong>Feature Engineering</strong>: Creation of 50+ engineered features from raw data</li>
+  <li><strong>Data Validation</strong>: Comprehensive quality checks and data integrity validation</li>
+</ul>
+
+<h3 id="model-development">Model Development</h3>
+<ul>
+  <li><strong>Algorithm Selection</strong>: Evaluation of regression algorithms including Random Forest, XGBoost, and Neural Networks</li>
+  <li><strong>Feature Engineering</strong>: Advanced feature creation including polynomial features and interaction terms</li>
+  <li><strong>Cross-Validation</strong>: Time-series aware validation to prevent data leakage</li>
+  <li><strong>Hyperparameter Tuning</strong>: Automated optimization using Bayesian methods</li>
+</ul>
+
+<h3 id="model-evaluation">Model Evaluation</h3>
+<ul>
+  <li><strong>Performance Metrics</strong>: RMSE, MAE, and R² for regression evaluation</li>
+  <li><strong>Feature Importance</strong>: Analysis of feature contributions to predictions</li>
+  <li><strong>Residual Analysis</strong>: Comprehensive error analysis and model diagnostics</li>
+  <li><strong>Business Metrics</strong>: Translation of technical metrics to business value</li>
+</ul>
+
+<h2 id="implementation-details">Implementation Details</h2>
+
+<h3 id="feature-engineering-pipeline">Feature Engineering Pipeline</h3>
+<p>The advanced feature engineering system:</p>
+<ul>
+  <li><strong>Geospatial Analysis</strong>: Distance calculations to key amenities and services</li>
+  <li><strong>Market Trends</strong>: Historical price trends and market indicators</li>
+  <li><strong>Property Features</strong>: Comprehensive analysis of property characteristics</li>
+  <li><strong>Economic Factors</strong>: Integration of local economic indicators and demographics</li>
+</ul>
+
+<h3 id="model-training-pipeline">Model Training Pipeline</h3>
+<p>The automated training system:</p>
+<ul>
+  <li><strong>Data Splitting</strong>: Time-aware train/validation/test splits</li>
+  <li><strong>Feature Scaling</strong>: Automated normalization and scaling</li>
+  <li><strong>Model Selection</strong>: Automated comparison of multiple algorithms</li>
+  <li><strong>Hyperparameter Optimization</strong>: Grid search and random search implementation</li>
+</ul>
+
+<h3 id="deployment-architecture">Deployment Architecture</h3>
+<p>The production deployment system:</p>
+<ul>
+  <li><strong>Containerization</strong>: Docker containers for consistent deployment</li>
+  <li><strong>API Development</strong>: FastAPI-based RESTful service</li>
+  <li><strong>Load Balancing</strong>: Horizontal scaling for high availability</li>
+  <li><strong>Monitoring</strong>: Real-time performance and health monitoring</li>
+</ul>
+
+<h2 id="data-flow-architecture">Data Flow Architecture</h2>
+
+<h3 id="data-pipeline">Data Pipeline</h3>
+<ul>
+  <li><strong>Data Ingestion</strong>: Automated collection from multiple sources</li>
+  <li><strong>Data Processing</strong>: ETL pipeline with data quality validation</li>
+  <li><strong>Feature Store</strong>: Centralized feature storage and versioning</li>
+  <li><strong>Model Training</strong>: Automated training with experiment tracking</li>
+</ul>
+
+<h3 id="model-serving">Model Serving</h3>
+<ul>
+  <li><strong>API Gateway</strong>: Request routing and load balancing</li>
+  <li><strong>Model Inference</strong>: Real-time prediction serving</li>
+  <li><strong>Caching</strong>: Intelligent caching for improved performance</li>
+  <li><strong>Monitoring</strong>: Real-time metrics and alerting</li>
+</ul>
+
+<h2 id="performance-metrics">Performance Metrics</h2>
+
+<h3 id="model-performance">Model Performance</h3>
+<ul>
+  <li><strong>RMSE</strong>: $45,000 (15% improvement over baseline)</li>
+  <li><strong>MAE</strong>: $32,000 (12% improvement over baseline)</li>
+  <li><strong>R² Score</strong>: 0.87 (strong predictive power)</li>
+  <li><strong>Prediction Latency</strong>: &lt;100ms for real-time inference</li>
+</ul>
+
+<h3 id="system-performance">System Performance</h3>
+<ul>
+  <li><strong>Throughput</strong>: 1000+ predictions per minute</li>
+  <li><strong>Availability</strong>: 99.9% uptime with automated failover</li>
+  <li><strong>Scalability</strong>: Horizontal scaling to handle traffic spikes</li>
+  <li><strong>Data Freshness</strong>: Daily model updates with new data</li>
+</ul>
+
+<h2 id="technical-challenges-solved">Technical Challenges Solved</h2>
+
+<h3 id="challenge-1-feature-engineering-complexity">Challenge 1: Feature Engineering Complexity</h3>
+<p>Creating meaningful features from raw real estate data. The solution involved domain expertise integration, automated feature generation, and comprehensive feature selection.</p>
+
+<h3 id="challenge-2-model-generalization">Challenge 2: Model Generalization</h3>
+<p>Ensuring models perform well across different market conditions. The solution implemented robust cross-validation, ensemble methods, and regular model retraining.</p>
+
+<h3 id="challenge-3-production-deployment">Challenge 3: Production Deployment</h3>
+<p>Deploying ML models at scale with high availability. The solution used containerization, API development, and comprehensive monitoring systems.</p>
+
+<h2 id="mlops-implementation">MLOps Implementation</h2>
+
+<h3 id="experiment-tracking">Experiment Tracking</h3>
+<ul>
+  <li><strong>MLflow Integration</strong>: Comprehensive experiment logging and comparison</li>
+  <li><strong>Model Registry</strong>: Centralized model storage and version management</li>
+  <li><strong>Artifact Management</strong>: Automated storage of models, data, and results</li>
+  <li><strong>Reproducibility</strong>: Complete pipeline reproducibility with version control</li>
+</ul>
+
+<h3 id="model-monitoring">Model Monitoring</h3>
+<ul>
+  <li><strong>Performance Tracking</strong>: Real-time model performance monitoring</li>
+  <li><strong>Data Drift Detection</strong>: Automated detection of data distribution changes</li>
+  <li><strong>Model Drift</strong>: Monitoring for model performance degradation</li>
+  <li><strong>Alerting</strong>: Automated alerts for performance issues</li>
+</ul>
+
+<h3 id="automated-retraining">Automated Retraining</h3>
+<ul>
+  <li><strong>Scheduled Updates</strong>: Daily model retraining with new data</li>
+  <li><strong>A/B Testing</strong>: Gradual rollout of new model versions</li>
+  <li><strong>Rollback Capability</strong>: Quick rollback to previous model versions</li>
+  <li><strong>Quality Gates</strong>: Automated validation before model deployment</li>
+</ul>
+
+<h2 id="future-enhancements">Future Enhancements</h2>
+
+<ul>
+  <li>Integration with real-time market data feeds</li>
+  <li>Advanced deep learning models for complex pattern recognition</li>
+  <li>Multi-region deployment for global scalability</li>
+  <li>Integration with real estate platforms and APIs</li>
+  <li>Advanced visualization and reporting dashboards</li>
+  <li>Mobile app development for on-the-go predictions</li>
+</ul>
+
+<h2 id="key-learnings">Key Learnings</h2>
+
+<p>This project demonstrates the importance of end-to-end ML pipeline development with proper MLOps practices. The combination of advanced feature engineering, robust model development, and production-ready deployment creates a scalable and maintainable solution for real estate price prediction.</p>
+
+<h2 id="business-impact">Business Impact</h2>
+
+<ul>
+  <li><strong>Accuracy Improvement</strong>: 15% reduction in prediction error compared to traditional methods</li>
+  <li><strong>Automation</strong>: 90% reduction in manual analysis time</li>
+  <li><strong>Scalability</strong>: Ability to process thousands of predictions per day</li>
+  <li><strong>Cost Efficiency</strong>: Significant reduction in manual appraisal costs</li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>The House Price ML Pipeline represents a comprehensive approach to real estate price prediction that combines advanced machine learning techniques with production-ready MLOps practices. By focusing on the entire ML lifecycle from data collection to deployment, the project demonstrates how to build scalable, maintainable, and accurate prediction systems for real-world applications.</p>
+
+            </main>
+            
+        </div>
+    </div>
+</article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p class="footer-name">Sanket Muchhala</p>
+                    <p class="footer-email">
+                        <a href="/cdn-cgi/l/email-protection#93e0f2fdf8f6e7fee6f0fbfbf2fff2a2d3f4fef2faffbdf0fcfe"><span class="__cf_email__" data-cfemail="582b3936333d2c352d3b303039343969183f35393134763b3735">[email&#160;protected]</span></a>
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-social">
+                        <a href="https://linkedin.com/in/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com/sanketmuchhala" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p class="footer-copy">&copy; 2026 Sanket Muchhala</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/script.js" defer></script>
+    <script src="/polish.js?v=2" defer></script>
+
+    
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a673c90bd845e769',t:'MTc5NjgxNjk1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a673c90bd845e769',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"77bb4b208b2d489990ff62945fe41e46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

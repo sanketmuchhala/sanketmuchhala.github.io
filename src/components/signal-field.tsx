@@ -168,6 +168,36 @@ export function SignalField({
           }
         }
       }
+
+      // Mark the moving lens with quiet instrument rings. The staggered
+      // radii keep a focal point visible even over empty weeks.
+      const pulse = reduced.matches ? 0 : (Math.sin(time * 1.25) + 1) * 0.5;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 13 + pulse * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.11;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 23 + pulse * 5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.32;
+      ctx.beginPath();
+      ctx.moveTo(pointer.x - 19, pointer.y);
+      ctx.lineTo(pointer.x - 10, pointer.y);
+      ctx.moveTo(pointer.x + 10, pointer.y);
+      ctx.lineTo(pointer.x + 19, pointer.y);
+      ctx.moveTo(pointer.x, pointer.y - 19);
+      ctx.lineTo(pointer.x, pointer.y - 10);
+      ctx.moveTo(pointer.x, pointer.y + 10);
+      ctx.lineTo(pointer.x, pointer.y + 19);
+      ctx.stroke();
+      ctx.globalAlpha = 0.82;
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 1.5, 0, Math.PI * 2);
+      ctx.fill();
       ctx.globalAlpha = 1;
     }
 

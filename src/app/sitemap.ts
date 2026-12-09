@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-metadata";
 import { writing } from "@/data/writing";
 
 export const dynamic = "force-static";
 
-const base = "https://sanketmuchhala.com";
+const base = siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

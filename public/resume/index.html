@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -13,10 +13,36 @@
     <link rel="icon" type="image/png" href="../favicon.png" />
     <meta name="apple-mobile-web-app-title" content="Sanket" />
 
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="profile">
+    <meta property="og:description" content="Resume of Sanket Muchhala, AI/ML Engineer building production-grade AI systems.">
+    <meta property="og:image" content="https://sanketmuchhala.com/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sanket Muchhala — AI/ML Engineer. Applied AI systems, LLMs and agent workflows.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sanket Muchhala – Resume">
+    <meta name="twitter:description" content="Resume of Sanket Muchhala, AI/ML Engineer building production-grade AI systems.">
+    <meta name="twitter:image" content="https://sanketmuchhala.com/social-preview.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved === 'light' || saved === 'dark' ? saved :
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+            } catch { document.documentElement.dataset.theme = 'light'; }
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -29,32 +55,26 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to resume</a>
 
     <!-- ── Navbar ─────────────────────────────────────── -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="../" aria-label="Home">SM</a>
+                <a href="../" aria-label="Home">Sanket Muchhala</a>
             </div>
             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item"><a href="../" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="index.html" class="nav-link active">Resume</a></li>
+                <li class="nav-item"><a href="./" class="nav-link active" aria-current="page">Resume</a></li>
                 <li class="nav-item">
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                        <i class="fas fa-sun" id="theme-icon"></i>
-                    </button>
+                    <button id="theme-toggle" class="theme-toggle" type="button">Toggle theme</button>
                 </li>
             </ul>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
         </div>
     </nav>
 
     <!-- ── Resume Page ────────────────────────────────── -->
-    <main class="resume-page">
+    <main id="main" class="resume-page">
 
         <!-- Toolbar above the paper -->
         <div class="resume-toolbar">
@@ -257,7 +277,7 @@
             <section class="rp-section">
                 <div class="rp-section-header-row">
                     <h2 class="rp-section-title rp-section-title--inline">Projects</h2>
-                    <a href="https://sanketmuchhala.com/projects" target="_blank" rel="noopener"
+                    <a href="https://sanketmuchhala.com/projects/" target="_blank" rel="noopener"
                         class="rp-view-all">View all projects →</a>
                 </div>
 
@@ -344,9 +364,10 @@
 
     <!-- Footer -->
     <footer class="resume-footer">
-        <p>© 2025 Sanket Muchhala · <a href="../">Portfolio</a></p>
+        <p>© 2026 Sanket Muchhala · <a href="../">Portfolio</a></p>
     </footer>
 
+    <script src="resume.js"></script>
 </body>
 
 </html>

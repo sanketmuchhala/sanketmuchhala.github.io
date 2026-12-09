@@ -24,9 +24,7 @@ export const profile = {
   links: {
     github: "https://github.com/sanketmuchhala",
     linkedin: "https://linkedin.com/in/sanketmuchhala",
-    // TODO: resume.sanketmuchhala.com does not resolve yet. The existing
-    // resume page is served at /resume/ until the subdomain is set up.
-    resume: "https://resume.sanketmuchhala.com",
+    resume: "https://sanketmuchhala.com/resume/",
     terminal: "https://terminal.sanketmuchhala.com",
     skillMap: "https://sanketmuchhala.com/skill-map/",
   },
@@ -64,7 +62,7 @@ export const spaces: Space[] = [
     mark: "graph",
   },
   {
-    address: "resume.sanketmuchhala.com",
+    address: "sanketmuchhala.com/resume",
     href: profile.links.resume,
     description: "Structured resume",
     mark: "document",

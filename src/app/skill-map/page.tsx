@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CenteredPage } from "@/components/centered-page";
@@ -11,12 +12,11 @@ import {
 const description =
   "An explorable, evidence-backed graph of Sanket Muchhala's projects, technologies, capabilities, and experience — generated from public repository data.";
 
-export const metadata: Metadata = {
-  title: "Skill Map · Sanket Muchhala",
+export const metadata: Metadata = pageMetadata(
+  "Skill Map · Sanket Muchhala",
   description,
-  alternates: { canonical: "/skill-map/" },
-  openGraph: { title: "Skill Map · Sanket Muchhala", description, url: "/skill-map/" },
-};
+  "/skill-map/",
+);
 
 export default async function SkillMapPage() {
   const raw = await readFile(

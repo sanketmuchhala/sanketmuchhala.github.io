@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
+import { pageMetadata, siteUrl } from "@/lib/site-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { writing } from "@/data/writing";
@@ -20,12 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = hosted.find((e) => e.slug === slug);
   if (!entry) return {};
-  return {
-    title: `${entry.title} · Sanket Muchhala`,
-    description: entry.description,
-    alternates: { canonical: entry.href },
-    openGraph: { title: entry.title, description: entry.description, type: "article", url: entry.href },
-  };
+  return pageMetadata(`${entry.title} · Sanket Muchhala`, entry.description, entry.href, entry.date);
 }
 
 export default async function WritingPage({ params }: PageProps<"/blogs/[slug]">) {
@@ -39,9 +35,25 @@ export default async function WritingPage({ params }: PageProps<"/blogs/[slug]">
     "utf8",
   );
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: entry.title,
+    description: entry.description,
+    datePublished: entry.date,
+    url: `${siteUrl}${entry.href}`,
+    mainEntityOfPage: `${siteUrl}${entry.href}`,
+    author: { "@id": `${siteUrl}/#person` },
+    image: `${siteUrl}/social-preview.png`,
+  };
+
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl outline-none px-6 py-16 sm:py-20">
       <article>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
         <header className="space-y-3 border-b border-border pb-6">
           <Link
             href="/writing/"

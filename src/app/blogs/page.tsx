@@ -3,6 +3,7 @@ import { LegacyRedirect } from "@/components/legacy-redirect";
 
 export const metadata: Metadata = {
   title: "Writing · Sanket Muchhala",
+  alternates: { canonical: "/writing/" },
   robots: { index: false, follow: true },
 };
 

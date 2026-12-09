@@ -1,30 +1,9 @@
-/* ============================================================
-   resume.css  -  PDF-faithful resume in the site's dark theme
-   ============================================================ */
-
-/* ====================================================================
-   CRITICAL GLOBAL OVERRIDE
-   style.css has: section { display:flex; min-height:100vh; }
-   That turns every <section class="rp-section"> into a massive
-   full-viewport flex column. We hard-reset it here so sections
-   behave like normal block elements (rows stacked top-to-bottom).
-   ==================================================================== */
-.resume-paper section,
-.resume-paper section + section,
-.rp-section,
-.rp-section + .rp-section {
-    display: block !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 0 !important;
-    align-items: initial !important;
-    flex-direction: initial !important;
-}
+/* Résumé typography, content layout, and print rules. */
 
 /* ── Page shell ────────────────────────────────────────────── */
 .resume-page {
     min-height: 100vh;
-    padding: calc(var(--nav-height) + 2rem) 1.5rem 3rem;
+    padding: 2rem 1.5rem 3rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -37,7 +16,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 1050px;
+    max-width: 48rem;
 }
 
 .resume-toolbar-btn {
@@ -73,11 +52,11 @@
 /* ── The Paper ─────────────────────────────────────────────── */
 .resume-paper {
     width: 100%;
-    max-width: 1050px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 2.5rem 3rem;
+    max-width: 48rem;
+    background: var(--color-bg);
+    border: 0;
+    border-radius: 0;
+    padding: 2rem 1.5rem;
     box-shadow: var(--shadow-lg);
     font-family: var(--font-sans);
     color: var(--color-text);
@@ -86,16 +65,16 @@
 
 /* ── Header ────────────────────────────────────────────────── */
 .rp-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 1.4rem;
     padding-bottom: 1.2rem;
-    border-bottom: 2px solid var(--color-accent);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .rp-name {
     font-size: 2rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: -0.03em;
     color: var(--color-text);
     margin: 0 0 0.15rem;
     line-height: 1.1;
@@ -112,7 +91,7 @@
 .rp-contact {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 0.3rem 0.55rem;
     font-size: 0.82rem;
@@ -151,7 +130,7 @@
 
 .rp-section-title {
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--color-accent);
@@ -187,7 +166,7 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
 }
 
 .rp-degree {
@@ -231,7 +210,7 @@
 .rp-skill-label {
     font-weight: 600;
     color: var(--color-text);
-    white-space: nowrap;
+    white-space: normal;
     padding-right: 0.75rem;
     width: 210px;
 }
@@ -258,7 +237,7 @@
     display: flex;
     flex-direction: row;  /* ALWAYS row */
     align-items: baseline;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.4rem;
     flex: 1;
     min-width: 0;
@@ -282,8 +261,8 @@
     color: var(--color-text-secondary);
     font-style: italic;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 /* ── Projects ──────────────────────────────────────────────── */
@@ -506,10 +485,17 @@
     .rp-skill-label, .rp-section-title { color: #000 !important; }
 
     .rp-title, .rp-cert-icon, .rp-project-link,
-    .rp-bullets li::before { color: #4f46e5 !important; }
+    .rp-bullets li::before { color: #1a7f37 !important; }
 
     .rp-summary, .rp-company, .rp-institution, .rp-bullets li,
     .rp-skill-value { color: #333 !important; }
 
     .rp-date, .rp-contact { color: #555 !important; }
+}
+
+@media (max-width: 700px) {
+    .rp-row { flex-wrap: wrap; }
+    .rp-job-left { flex-wrap: wrap; }
+    .rp-skill-label { width: 38%; }
+    .rp-contact { justify-content: flex-start; }
 }

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { CenteredPage } from "@/components/centered-page";
 import { Section } from "@/components/section";
 import { TerminalBox } from "@/components/terminal-box";
 
-export const metadata: Metadata = {
-  title: "Terminal · Sanket Muchhala",
-  description: "Explore Sanket Muchhala’s projects and profile through a small interactive terminal.",
-  alternates: { canonical: "/terminal/" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Terminal · Sanket Muchhala",
+  "Explore Sanket Muchhala’s projects and profile through a small interactive terminal.",
+  "/terminal/",
+);
 
 export default function TerminalPage() {
   return (

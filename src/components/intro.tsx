@@ -58,10 +58,20 @@ export function Intro() {
     <section aria-label="Introduction" className="space-y-8">
       <div>
         <SignalField onReadout={onReadout} />
-        {/* Instrument strip: coordinates on the left, index tick on the right. */}
-        <div className="mt-1 flex items-baseline justify-between border-t border-border pt-2 font-mono text-[10px] tracking-wide text-muted">
-          <span className="tabular-nums">40.7128°N · 74.0060°W</span>
-          <span ref={sigRef} className="tabular-nums">
+        {/* Key on the left, the hovered day (or the year's total) on the right. */}
+        <div className="mt-2 flex items-center justify-between gap-4 font-mono text-[10px] tracking-wide text-muted">
+          <span className="hidden items-center gap-1 sm:flex" aria-hidden="true">
+            Less
+            {[0, 1, 2, 3, 4].map((level) => (
+              <span
+                key={level}
+                className="size-2 rounded-[2px]"
+                style={{ backgroundColor: `var(--contrib-${level})` }}
+              />
+            ))}
+            More
+          </span>
+          <span ref={sigRef} className="ml-auto truncate tabular-nums">
             {yearSummary}
           </span>
         </div>

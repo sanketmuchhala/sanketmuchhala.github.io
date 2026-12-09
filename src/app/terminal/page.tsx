@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TerminalPage() {
   return (
-    <CenteredPage compact>
+    <CenteredPage>
       <Section id="terminal" title="Terminal" level={1}>
         <p className="mb-5 mt-4 text-sm leading-6 text-secondary">
           A small command line for exploring the work behind this site.

@@ -54,7 +54,7 @@ src/
   lib/theme.ts      theme storage and the pre-paint init script
 content/writing/    long-form posts
 public/             static files served as-is (CNAME, favicon, resume)
-skill-map/          knowledge-graph template, renderer, and generated data
+skill-map/          generated graph data and the pipeline source that curates it
 scripts/            skill-map pipeline (Python) and page builder (Node)
 _projects/          project write-ups used as evidence by the skill-map pipeline
 ```
@@ -117,13 +117,15 @@ Carried over from the previous site, kept understated:
 
 ## Skill map
 
-`/skill-map/` is an app route: a canvas force graph over the generated
-knowledge graph, with search, tier views, type filters, story walkthroughs,
-deep links (`?node=`, `?story=`, `?view=`), and a server-rendered text index
-for no-JS and crawlers. The data is `skill-map/data.generated.json`, produced
-by `scripts/build_skill_map.py`; see `docs/skill-map-updating.md`. Regenerate
-with `python3 scripts/build_skill_map.py` after curating
-`skill-map/source/`.
+`/skill-map/` is an app route: a bespoke canvas force graph over the
+generated knowledge graph — drag to pan, scroll to zoom, click for evidence,
+arrow keys hop between nodes, `f` filters. Tier views (core/full/technical),
+type filters, live search, and six story walkthroughs with an accent path
+through the graph. Deep links (`?node=`, `?story=`, `?view=`) are shareable,
+and a server-rendered text index keeps no-JS visitors and crawlers covered.
+The data is `skill-map/data.generated.json`, produced by
+`scripts/build_skill_map.py`; see `docs/skill-map-updating.md`. Regenerate
+with `python3 scripts/build_skill_map.py` after curating `skill-map/source/`.
 
 ## Deploy
 

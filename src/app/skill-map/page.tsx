@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { SkillGraph } from "@/components/skill-graph";

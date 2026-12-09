@@ -24,7 +24,9 @@
    python3 scripts/build_skill_map.py
    ```
    Review the diff of `skill-map/data.generated.json` before committing — this is the same discipline as reviewing any generated-code diff.
-7. Preview it: `npm run dev` (or `npm run skill-map` on its own) rebuilds the standalone page in `public/skill-map/` from `skill-map/index.html`, `graph.js`, and the new data. That output is generated and gitignored.
+7. Preview it: `npm run dev` serves `/skill-map/` as an app route whose canvas
+   renderer reads the generated data at build time. There is no separate
+   page build anymore; committing `skill-map/data.generated.json` is enough.
 8. Commit `skill-map/data.generated.json`, `_data/skill_map.json`, and whatever `skill-map/source/*.yml` files you changed together.
 
 ## Narrative connections (evolved-into / related-to)

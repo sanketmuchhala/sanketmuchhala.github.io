@@ -1,0 +1,4882 @@
+{
+  "person": {
+    "name": "Sanket Muchhala",
+    "role": "AI/ML Engineer",
+    "intro": "I build AI that ships. MS in Data Science from Indiana University Bloomington.",
+    "focus": [
+      "Agentic systems",
+      "Document intelligence",
+      "ML pipelines"
+    ]
+  },
+  "projects": [
+    {
+      "id": "LexOrchestrator",
+      "name": "LexOrchestrator",
+      "description": "A litigation workflow demo with specialist agents, hybrid retrieval, and citation verification.",
+      "tags": [
+        "ai",
+        "rag",
+        "hybrid-retrieval",
+        "agent-orchestration",
+        "mcp",
+        "evaluation-pipelines",
+        "observability",
+        "citation-verification",
+        "legal-tech"
+      ],
+      "stack": [
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "OpenAI",
+        "Supabase",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Model Context Protocol SDK",
+        "Tailwind CSS"
+      ],
+      "architecture": "Litigation workflow agent demo: a legal drafting request moves through eight sequential specialist agents (intake, retrieval, drafting, citation verification, adversarial review, local rules review, judge brief prep, eval scoring). Hybrid RAG over indexed court opinions, a stdio MCP server exposing nine litigation tools, and a full observability/trace-viewer dashboard.",
+      "repository": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "demo": "https://lex-orchestrator.vercel.app",
+      "url": "https://lex-orchestrator.vercel.app",
+      "skills": [
+        "typescript",
+        "css",
+        "javascript",
+        "python",
+        "openai",
+        "supabase",
+        "react",
+        "nextjs",
+        "nodejs",
+        "mcp",
+        "tailwind",
+        "cap-rag",
+        "cap-hybrid-retrieval",
+        "cap-agent-orchestration",
+        "cap-mcp",
+        "cap-evaluation-pipelines",
+        "cap-observability",
+        "cap-citation-verification"
+      ],
+      "aliases": [
+        "lexorchestrator",
+        "lex"
+      ]
+    },
+    {
+      "id": "matter-graph-legal-ai",
+      "name": "MatterGraph",
+      "description": "A legal case workspace that turns client stories into chronologies, evidence graphs, and case outlines.",
+      "tags": [
+        "ai",
+        "agent-orchestration",
+        "evidence-graph-construction",
+        "rag",
+        "legal-tech"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "architecture": "B2B legal-tech SaaS: an AI-powered legal case collaboration workspace that turns a client's messy narrated story into a structured chronology, evidence graph, review queue, and attorney-controlled case outline. Evolved from the public LexOrchestrator demo into a production-oriented product. Public portfolio summary; implementation source is not publicly linked.",
+      "url": "https://sanketmuchhala.com/skill-map/",
+      "skills": [
+        "nextjs",
+        "typescript",
+        "tailwind",
+        "cap-agent-orchestration",
+        "cap-evidence-graph-construction",
+        "cap-rag"
+      ],
+      "aliases": [
+        "mattergraph",
+        "matter-graph"
+      ]
+    },
+    {
+      "id": "Nerdplexity",
+      "name": "Nerdplexity",
+      "description": "An analytics-focused chat interface for cloud and local language models.",
+      "tags": [
+        "ai",
+        "developer-tooling"
+      ],
+      "stack": [
+        "TypeScript",
+        "Shell",
+        "HTML",
+        "JavaScript",
+        "CSS",
+        "Ollama",
+        "React",
+        "Node.js",
+        "Tailwind CSS",
+        "Vite",
+        "Vitest"
+      ],
+      "architecture": "Analytics-first chat UI for cloud and local LLMs — conversation quality/performance insights layered on top of a minimal React/Node chat client with local Ollama inference.",
+      "repository": "https://github.com/sanketmuchhala/Nerdplexity",
+      "demo": "https://nerdplexity-server.vercel.app",
+      "url": "https://nerdplexity-server.vercel.app",
+      "skills": [
+        "typescript",
+        "shell",
+        "html",
+        "javascript",
+        "css",
+        "ollama",
+        "react",
+        "nodejs",
+        "tailwind",
+        "vite",
+        "vitest"
+      ],
+      "aliases": [
+        "nerdplexity"
+      ]
+    },
+    {
+      "id": "LanguageLineage",
+      "name": "LanguageLineage",
+      "description": "An interactive, cited graph tracing what programming languages and tools were implemented in.",
+      "tags": [
+        "graph-visualization",
+        "linguistics",
+        "developer-tooling"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "TypeScript",
+        "JavaScript",
+        "Vercel",
+        "React",
+        "D3.js",
+        "Cytoscape.js",
+        "Zustand",
+        "Zod",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ],
+      "architecture": "An interactive, cited, confidence-scored graph of 152 programming languages and tools showing what each was implemented in. Built with React, Cytoscape.js (cose-bilkent layout) and D3 for the graph views, Zustand for state, Zod for schema validation, and a Satori/resvg build step for generated OG images.",
+      "repository": "https://github.com/sanketmuchhala/LanguageLineage",
+      "demo": "https://languagelineage.org",
+      "url": "https://languagelineage.org",
+      "skills": [
+        "html",
+        "css",
+        "typescript",
+        "javascript",
+        "vercel",
+        "react",
+        "d3",
+        "cytoscape",
+        "zustand",
+        "zod",
+        "vite",
+        "vitest",
+        "playwright",
+        "cap-graph-visualization"
+      ],
+      "aliases": [
+        "languagelineage",
+        "language-lineage"
+      ]
+    },
+    {
+      "id": "GTM-SImulator",
+      "name": "GTM Simulator",
+      "description": "An AI simulation engine for buyer personas, objections, and outbound experiment plans.",
+      "tags": [
+        "ai",
+        "developer-tooling"
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "HTML",
+        "Vue.js",
+        "Docker",
+        "Node.js"
+      ],
+      "architecture": "Open-source AI simulation engine for B2B founders: enter a product brief, ICP, and messaging strategy, get back AI-generated buyer personas, objection ranking, and a ready-to-execute outbound experiment plan. The portfolio identifies this as a substantially modified fork.",
+      "repository": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "demo": "https://gtm-s-imulator.vercel.app",
+      "url": "https://gtm-s-imulator.vercel.app",
+      "skills": [
+        "python",
+        "javascript",
+        "html",
+        "vuejs",
+        "docker",
+        "nodejs"
+      ],
+      "aliases": [
+        "gtm-simulator"
+      ]
+    },
+    {
+      "id": "mirofish-api-server",
+      "name": "Mirofish Swarm API",
+      "description": "A prediction API using multi-agent swarm simulations and USDC payment gating.",
+      "tags": [
+        "ai",
+        "agent-orchestration",
+        "api-development",
+        "distributed-simulation",
+        "finance"
+      ],
+      "stack": [
+        "Python",
+        "OpenAI",
+        "FastAPI",
+        "Flask",
+        "Web3"
+      ],
+      "architecture": "Monetized prediction API: spawns multi-agent swarm simulations (10-500 agents with distinct roles — analyst, skeptic, expert, journalist, activist) that debate and converge on a structured prediction, with on-chain USDC payment gating via x402 on Base.",
+      "repository": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "skills": [
+        "python",
+        "openai",
+        "fastapi",
+        "flask",
+        "web3",
+        "cap-agent-orchestration",
+        "cap-api-development",
+        "cap-distributed-simulation"
+      ],
+      "aliases": [
+        "mirofish-swarm-api",
+        "mirofish"
+      ]
+    },
+    {
+      "id": "ai-slop-detector-model",
+      "name": "AI Slop Detector",
+      "description": "An AI-vs-human text classifier with calibrated predictions and a browser-ready ONNX artifact.",
+      "tags": [
+        "ai",
+        "evaluation-pipelines",
+        "nlp",
+        "classification"
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Scikit-learn",
+        "Transformers",
+        "Pandas",
+        "NumPy",
+        "Matplotlib"
+      ],
+      "architecture": "Binary AI-vs-human text classifier with calibrated probabilities and threshold-based labels, trained on a Wikipedia human/AI dataset and benchmarked against RAID. Exports an HF checkpoint plus an ONNX artifact consumable in-browser.",
+      "repository": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "skills": [
+        "python",
+        "pytorch",
+        "sklearn",
+        "transformers",
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "cap-evaluation-pipelines",
+        "cap-nlp",
+        "cap-classification"
+      ],
+      "aliases": [
+        "ai-slop-detector"
+      ]
+    },
+    {
+      "id": "Project-AirNet",
+      "name": "AirNet",
+      "description": "Interactive visualization of the US domestic airport network — degrees of separation, clustering coefficient, preferential attachment, and network vulnerability over real US airport routes.",
+      "tags": [
+        "graph-visualization",
+        "network-analysis",
+        "transportation",
+        "social-network-analysis"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python",
+        "TypeScript",
+        "React",
+        "D3.js",
+        "Vite"
+      ],
+      "architecture": "Interactive visualization of the US domestic airport network — degrees of separation, clustering coefficient, preferential attachment, and network vulnerability over real US airport routes.",
+      "repository": "https://github.com/sanketmuchhala/Project-AirNet",
+      "demo": "https://network-graph-delta.vercel.app",
+      "url": "https://network-graph-delta.vercel.app",
+      "skills": [
+        "javascript",
+        "html",
+        "css",
+        "python",
+        "typescript",
+        "react",
+        "d3",
+        "vite",
+        "cap-graph-visualization",
+        "cap-network-analysis"
+      ],
+      "aliases": [
+        "project-airnet",
+        "airnet"
+      ]
+    },
+    {
+      "id": "US-Metro-Transit-Network-Mega-Visualization",
+      "name": "Metro Transit Network",
+      "description": "Map-first interactive visualization of US metro transit networks across 10 major cities — network analytics, pathfinding, and disruption simulation on real transit topology.",
+      "tags": [
+        "graph-visualization",
+        "network-analysis",
+        "transportation",
+        "social-network-analysis"
+      ],
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "React",
+        "D3.js",
+        "Tailwind CSS",
+        "Zustand",
+        "Vite",
+        "Leaflet.js"
+      ],
+      "architecture": "Map-first interactive visualization of US metro transit networks across 10 major cities — network analytics, pathfinding, and disruption simulation on real transit topology.",
+      "repository": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "demo": "https://us-metro-transit-network-mega-visua.vercel.app",
+      "url": "https://us-metro-transit-network-mega-visua.vercel.app",
+      "skills": [
+        "typescript",
+        "javascript",
+        "html",
+        "css",
+        "react",
+        "d3",
+        "tailwind",
+        "zustand",
+        "vite",
+        "leaflet",
+        "cap-graph-visualization",
+        "cap-network-analysis"
+      ],
+      "aliases": [
+        "us-metro-transit-network-mega-visualization",
+        "metro-transit-network",
+        "metro"
+      ]
+    },
+    {
+      "id": "AIStudyBuddy",
+      "name": "AI Study Buddy",
+      "description": "AI study companion: chat assistance, interview prep, spaced- repetition flashcards (SM-2 algorithm), and a Pomodoro timer, built with Next.js and TypeScript.",
+      "tags": [
+        "ai",
+        "education"
+      ],
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "CSS",
+        "Shell",
+        "Vercel",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Tailwind CSS",
+        "Zustand",
+        "Zod"
+      ],
+      "architecture": "AI study companion: chat assistance, interview prep, spaced- repetition flashcards (SM-2 algorithm), and a Pomodoro timer, built with Next.js and TypeScript.",
+      "repository": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "skills": [
+        "typescript",
+        "javascript",
+        "css",
+        "shell",
+        "vercel",
+        "react",
+        "nextjs",
+        "nodejs",
+        "tailwind",
+        "zustand",
+        "zod"
+      ],
+      "aliases": [
+        "aistudybuddy",
+        "ai-study-buddy"
+      ]
+    },
+    {
+      "id": "house-price-ml-pipeline",
+      "name": "House Price ML Pipeline",
+      "description": "End-to-end ML pipeline for California house price prediction — feature engineering, Random Forest/XGBoost with cross-validation, MLflow experiment tracking, and a Docker-reproducible training run.",
+      "tags": [
+        "ai",
+        "mlops",
+        "real-estate"
+      ],
+      "stack": [
+        "Python",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "MLflow",
+        "Docker",
+        "Railway"
+      ],
+      "architecture": "End-to-end ML pipeline for California house price prediction — feature engineering, Random Forest/XGBoost with cross-validation, MLflow experiment tracking, and a Docker-reproducible training run.",
+      "repository": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "skills": [
+        "python",
+        "sklearn",
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "seaborn",
+        "mlflow",
+        "docker",
+        "railway",
+        "cap-mlops"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "FileChatAI",
+      "name": "RAG Document Chatbot",
+      "description": "Streamlit RAG chatbot: upload documents and converse about their content using DeepSeek generation and Google Gemini embeddings over a FAISS vector index.",
+      "tags": [
+        "ai",
+        "rag",
+        "embeddings"
+      ],
+      "stack": [
+        "Python",
+        "OpenAI",
+        "Google Gemini",
+        "DeepSeek",
+        "NumPy",
+        "FAISS"
+      ],
+      "architecture": "Streamlit RAG chatbot: upload documents and converse about their content using DeepSeek generation and Google Gemini embeddings over a FAISS vector index.",
+      "repository": "https://github.com/sanketmuchhala/FileChatAI",
+      "url": "https://github.com/sanketmuchhala/FileChatAI",
+      "skills": [
+        "python",
+        "openai",
+        "gemini",
+        "deepseek",
+        "numpy",
+        "faiss",
+        "cap-rag",
+        "cap-embeddings"
+      ],
+      "aliases": [
+        "filechatai",
+        "rag-document-chatbot",
+        "rag-chatbot"
+      ]
+    },
+    {
+      "id": "RAG-Chatbot-Jupyter",
+      "name": "RAG Notebooks (DeepSeek-R1)",
+      "description": "Notebook-based RAG practice: DeepSeek-R1 as the generative model, Sentence Transformers for embeddings, FAISS for retrieval — the earliest hands-on RAG experimentation in the portfolio.",
+      "tags": [
+        "ai",
+        "rag"
+      ],
+      "stack": [
+        "Python",
+        "DeepSeek",
+        "FAISS",
+        "Sentence Transformers"
+      ],
+      "architecture": "Notebook-based RAG practice: DeepSeek-R1 as the generative model, Sentence Transformers for embeddings, FAISS for retrieval — the earliest hands-on RAG experimentation in the portfolio.",
+      "repository": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "skills": [
+        "python",
+        "deepseek",
+        "faiss",
+        "sentence-transformers",
+        "cap-rag"
+      ],
+      "aliases": [
+        "rag-chatbot-jupyter",
+        "rag-notebooks-deepseek-r1",
+        "rag-notebooks"
+      ]
+    },
+    {
+      "id": "Linkedin-Connections",
+      "name": "LinkedIn Connections Graph",
+      "description": "Analyzes a LinkedIn connections graph with NetworkX — centrality, community detection, and connection-pattern insights.",
+      "tags": [
+        "social-network-analysis"
+      ],
+      "stack": [
+        "Python",
+        "Shell",
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "NetworkX"
+      ],
+      "architecture": "Analyzes a LinkedIn connections graph with NetworkX — centrality, community detection, and connection-pattern insights.",
+      "repository": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "skills": [
+        "python",
+        "shell",
+        "typescript",
+        "css",
+        "javascript",
+        "networkx"
+      ],
+      "aliases": [
+        "linkedin-connections",
+        "linkedin-connections-graph"
+      ]
+    },
+    {
+      "id": "kemlang-py",
+      "name": "KemLang",
+      "description": "A Gujarati-flavored, English-typed educational programming language (lexer, parser, interpreter in Python), inspired by Bhailang.",
+      "tags": [
+        "education",
+        "linguistics"
+      ],
+      "stack": [
+        "TypeScript",
+        "Shell",
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "PostgreSQL"
+      ],
+      "architecture": "A Gujarati-flavored, English-typed educational programming language (lexer, parser, interpreter in Python), inspired by Bhailang.",
+      "repository": "https://github.com/sanketmuchhala/kemlang-py",
+      "demo": "https://www.kemlang.cloud/",
+      "url": "https://www.kemlang.cloud/",
+      "skills": [
+        "typescript",
+        "shell",
+        "python",
+        "javascript",
+        "html",
+        "css",
+        "postgresql"
+      ],
+      "aliases": [
+        "kemlang",
+        "gujju.py"
+      ]
+    },
+    {
+      "id": "claudos",
+      "name": "ClaudOS",
+      "description": "A fully functional macOS desktop simulator in the browser — window management, app chrome, and desktop interaction patterns in vanilla JavaScript.",
+      "tags": [],
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "architecture": "A fully functional macOS desktop simulator in the browser — window management, app chrome, and desktop interaction patterns in vanilla JavaScript.",
+      "repository": "https://github.com/sanketmuchhala/claudos",
+      "url": "https://github.com/sanketmuchhala/claudos",
+      "skills": [
+        "javascript",
+        "html",
+        "css"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "Raichu",
+      "name": "Raichu",
+      "description": "Chess meets checkers: a strategic board game with a minimax + alpha-beta pruning AI engine and a React game UI.",
+      "tags": [
+        "ai",
+        "gaming"
+      ],
+      "stack": [
+        "TypeScript",
+        "Python",
+        "JavaScript",
+        "CSS",
+        "Swift",
+        "Shell",
+        "Supabase",
+        "Node.js",
+        "Vite"
+      ],
+      "architecture": "Chess meets checkers: a strategic board game with a minimax + alpha-beta pruning AI engine and a React game UI.",
+      "repository": "https://github.com/sanketmuchhala/Raichu",
+      "demo": "https://raichu.live",
+      "url": "https://raichu.live",
+      "skills": [
+        "typescript",
+        "python",
+        "javascript",
+        "css",
+        "swift",
+        "shell",
+        "supabase",
+        "nodejs",
+        "vite"
+      ],
+      "aliases": [
+        "raichu"
+      ]
+    },
+    {
+      "id": "NewsSite",
+      "name": "Funny News Aggregator",
+      "description": "AI-powered news aggregation platform that curates the funniest, most absurd news stories, with a vis-network graph visualizing story relationships, on Next.js 14 + PostgreSQL.",
+      "tags": [
+        "ai",
+        "graph-visualization",
+        "developer-tooling"
+      ],
+      "stack": [
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "Vercel",
+        "PostgreSQL",
+        "Firebase",
+        "React",
+        "Next.js",
+        "Node.js",
+        "vis-network",
+        "Tailwind CSS"
+      ],
+      "architecture": "AI-powered news aggregation platform that curates the funniest, most absurd news stories, with a vis-network graph visualizing story relationships, on Next.js 14 + PostgreSQL.",
+      "repository": "https://github.com/sanketmuchhala/NewsSite",
+      "demo": "https://www.funnynews.club/",
+      "url": "https://www.funnynews.club/",
+      "skills": [
+        "typescript",
+        "css",
+        "javascript",
+        "vercel",
+        "postgresql",
+        "firebase",
+        "react",
+        "nextjs",
+        "nodejs",
+        "vis-network",
+        "tailwind",
+        "cap-graph-visualization"
+      ],
+      "aliases": [
+        "newssite",
+        "funny-news-aggregator",
+        "funnynews",
+        "funny-news"
+      ]
+    },
+    {
+      "id": "ApplicationAgent",
+      "name": "Job Application Agent",
+      "description": "Agentic job-application automation: reads job forms, matches a profile to fields, and generates tailored responses using DeepSeek for semantic field matching, exposed as an MCP tool for Claude Desktop.",
+      "tags": [
+        "ai",
+        "mcp"
+      ],
+      "stack": [
+        "Python",
+        "HTML",
+        "Shell",
+        "JavaScript",
+        "CSS",
+        "OpenAI",
+        "DeepSeek",
+        "Claude / Anthropic",
+        "FastAPI",
+        "Model Context Protocol SDK"
+      ],
+      "architecture": "Agentic job-application automation: reads job forms, matches a profile to fields, and generates tailored responses using DeepSeek for semantic field matching, exposed as an MCP tool for Claude Desktop.",
+      "repository": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "skills": [
+        "python",
+        "html",
+        "shell",
+        "javascript",
+        "css",
+        "openai",
+        "deepseek",
+        "claude",
+        "fastapi",
+        "mcp",
+        "cap-mcp"
+      ],
+      "aliases": [
+        "applicationagent",
+        "job-application-agent"
+      ]
+    },
+    {
+      "id": "mcp-security-tooling",
+      "name": "MCP Flight Recorder & Security Control Plane",
+      "description": "An MCP security scanner and flight recorder for agent tool calls and evidence graphs.",
+      "tags": [
+        "ai",
+        "observability",
+        "mcp",
+        "security",
+        "developer-tooling"
+      ],
+      "stack": [
+        "TypeScript",
+        "Vitest"
+      ],
+      "architecture": "Open-source-intent, CI-native security scanner and out-of-band \"flight recorder\" for the Model Context Protocol — captures agent tool calls, identities, data access, tool versions, and side effects as an evidence graph, aimed at autonomous coding agents moving from chat interfaces into deep tool-driven systems. Public portfolio summary; implementation source is not publicly linked.",
+      "url": "https://sanketmuchhala.com/skill-map/",
+      "skills": [
+        "typescript",
+        "vitest",
+        "cap-observability",
+        "cap-mcp"
+      ],
+      "aliases": [
+        "mcp-flight-recorder-security-control-plane",
+        "mcp-security"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "faiss",
+      "name": "FAISS",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "RAG-Chatbot-Jupyter",
+          "label": "RAG Notebooks (DeepSeek-R1)",
+          "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+          "kind": "project",
+          "detail": "portfolio project write-up in RAG-Chatbot-Jupyter"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "portfolio project write-up in FileChatAI"
+        }
+      ]
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "sklearn",
+      "name": "Scikit-learn",
+      "category": "ai-framework",
+      "aliases": [
+        "scikit-learn"
+      ],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "sentence-transformers",
+      "name": "Sentence Transformers",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "RAG-Chatbot-Jupyter",
+          "label": "RAG Notebooks (DeepSeek-R1)",
+          "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+          "kind": "project",
+          "detail": "portfolio project write-up in RAG-Chatbot-Jupyter"
+        }
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "transformers",
+      "name": "Transformers",
+      "category": "ai-framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        }
+      ]
+    },
+    {
+      "id": "cap-agent-orchestration",
+      "name": "Agent Orchestration",
+      "category": "capability",
+      "aliases": [
+        "agent-orchestration",
+        "agents",
+        "agentic-ai"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        },
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "description/topics in mirofish-api-server"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "cap-api-development",
+      "name": "API Development",
+      "category": "capability",
+      "aliases": [
+        "api-development"
+      ],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "description/topics in mirofish-api-server"
+        }
+      ]
+    },
+    {
+      "id": "cap-citation-verification",
+      "name": "Citation Verification",
+      "category": "capability",
+      "aliases": [
+        "citation-verification"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        }
+      ]
+    },
+    {
+      "id": "cap-classification",
+      "name": "Classification / Text Classification",
+      "category": "capability",
+      "aliases": [
+        "classification",
+        "classification-text-classification"
+      ],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "description/topics in ai-slop-detector-model"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "cap-computer-vision",
+      "name": "Computer Vision",
+      "category": "capability",
+      "aliases": [
+        "computer-vision"
+      ],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "cap-embeddings",
+      "name": "Embeddings",
+      "category": "capability",
+      "aliases": [
+        "embeddings"
+      ],
+      "evidence": [
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "README in FileChatAI"
+        }
+      ]
+    },
+    {
+      "id": "cap-etl",
+      "name": "ETL / Data Pipelines",
+      "category": "capability",
+      "aliases": [
+        "etl",
+        "etl-data-pipelines"
+      ],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "cap-evaluation-pipelines",
+      "name": "Evaluation Pipelines",
+      "category": "capability",
+      "aliases": [
+        "evaluation-pipelines"
+      ],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "README in ai-slop-detector-model"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        }
+      ]
+    },
+    {
+      "id": "cap-evidence-graph-construction",
+      "name": "Evidence Graph Construction",
+      "category": "capability",
+      "aliases": [
+        "evidence-graph-construction"
+      ],
+      "evidence": [
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "cap-graph-visualization",
+      "name": "Graph Visualization",
+      "category": "capability",
+      "aliases": [
+        "graph-visualization",
+        "graphs",
+        "graph"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "README in LanguageLineage"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "README in NewsSite"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "description/topics in Project-AirNet"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "README in US-Metro-Transit-Network-Mega-Visualization"
+        }
+      ]
+    },
+    {
+      "id": "cap-hybrid-retrieval",
+      "name": "Hybrid Retrieval",
+      "category": "capability",
+      "aliases": [
+        "hybrid-retrieval"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        }
+      ]
+    },
+    {
+      "id": "cap-mcp",
+      "name": "MCP / Model Context Protocol",
+      "category": "capability",
+      "aliases": [
+        "mcp",
+        "mcp-model-context-protocol",
+        "model-context-protocol"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "README in ApplicationAgent"
+        },
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "cap-mlops",
+      "name": "MLOps",
+      "category": "capability",
+      "aliases": [
+        "mlops"
+      ],
+      "evidence": [
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "README in house-price-ml-pipeline"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "cap-distributed-simulation",
+      "name": "Multi-Agent Simulation",
+      "category": "capability",
+      "aliases": [
+        "distributed-simulation",
+        "multi-agent-simulation"
+      ],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "description/topics in mirofish-api-server"
+        }
+      ]
+    },
+    {
+      "id": "cap-network-analysis",
+      "name": "Network / Graph Analysis",
+      "category": "capability",
+      "aliases": [
+        "network-analysis",
+        "network-graph-analysis"
+      ],
+      "evidence": [
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "README in Project-AirNet"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "README in US-Metro-Transit-Network-Mega-Visualization"
+        }
+      ]
+    },
+    {
+      "id": "cap-nlp",
+      "name": "NLP",
+      "category": "capability",
+      "aliases": [
+        "nlp"
+      ],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "README in ai-slop-detector-model"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        }
+      ]
+    },
+    {
+      "id": "cap-observability",
+      "name": "Observability",
+      "category": "capability",
+      "aliases": [
+        "observability"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        },
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "cap-rag",
+      "name": "Retrieval-Augmented Generation",
+      "category": "capability",
+      "aliases": [
+        "rag",
+        "retrieval-augmented-generation",
+        "retrieval"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "README in LexOrchestrator"
+        },
+        {
+          "id": "RAG-Chatbot-Jupyter",
+          "label": "RAG Notebooks (DeepSeek-R1)",
+          "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+          "kind": "project",
+          "detail": "description/topics in RAG-Chatbot-Jupyter"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "README in FileChatAI"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Azure",
+      "category": "cloud",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "category": "cloud",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "cloud",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "category": "database",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "dependency manifest in kemlang-py"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "database",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "dependency manifest in Raichu"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        }
+      ]
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "category": "dev-tooling",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "README mention in house-price-ml-pipeline"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "Model Context Protocol SDK",
+      "category": "dev-tooling",
+      "aliases": [
+        "model-context-protocol-sdk"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "README mention in ApplicationAgent"
+        }
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "dev-tooling",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        }
+      ]
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "category": "dev-tooling",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "dependency manifest in Raichu"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "dependency manifest in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        }
+      ]
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "dev-tooling",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "zod",
+      "name": "Zod",
+      "category": "dev-tooling",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "dom-developer-tooling",
+      "name": "Developer Tooling",
+      "category": "domain",
+      "aliases": [
+        "developer-tooling"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "dom-education",
+      "name": "Education",
+      "category": "domain",
+      "aliases": [
+        "education"
+      ],
+      "evidence": [
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        }
+      ]
+    },
+    {
+      "id": "dom-finance",
+      "name": "Finance",
+      "category": "domain",
+      "aliases": [
+        "finance"
+      ],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "dom-gaming",
+      "name": "Gaming",
+      "category": "domain",
+      "aliases": [
+        "gaming"
+      ],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "curated classification"
+        }
+      ]
+    },
+    {
+      "id": "dom-insurance",
+      "name": "Insurance",
+      "category": "domain",
+      "aliases": [
+        "insurance"
+      ],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "dom-legal-tech",
+      "name": "Legal Tech",
+      "category": "domain",
+      "aliases": [
+        "legal-tech"
+      ],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "dom-linguistics",
+      "name": "Linguistics / Language",
+      "category": "domain",
+      "aliases": [
+        "linguistics",
+        "linguistics-language"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "curated classification"
+        }
+      ]
+    },
+    {
+      "id": "dom-real-estate",
+      "name": "Real Estate",
+      "category": "domain",
+      "aliases": [
+        "real-estate"
+      ],
+      "evidence": [
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "curated classification"
+        }
+      ]
+    },
+    {
+      "id": "dom-security",
+      "name": "Security",
+      "category": "domain",
+      "aliases": [
+        "security"
+      ],
+      "evidence": [
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "dom-social-network-analysis",
+      "name": "Social / Network Analysis",
+      "category": "domain",
+      "aliases": [
+        "social-network-analysis"
+      ],
+      "evidence": [
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "curated classification"
+        }
+      ]
+    },
+    {
+      "id": "dom-transportation",
+      "name": "Transportation",
+      "category": "domain",
+      "aliases": [
+        "transportation"
+      ],
+      "evidence": [
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "curated classification"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "curated classification"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "dependency manifest in mirofish-api-server"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "dependency manifest in ApplicationAgent"
+        }
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "dependency manifest in mirofish-api-server"
+        }
+      ]
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "networkx",
+      "name": "NetworkX",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "portfolio project write-up in Linkedin-Connections"
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "framework",
+      "aliases": [
+        "next-js",
+        "next",
+        "next.js"
+      ],
+      "evidence": [
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "framework",
+      "aliases": [
+        "node-js",
+        "node",
+        "node.js"
+      ],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "dependency manifest in Raichu"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "dependency manifest in GTM-SImulator"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "dependency manifest in FileChatAI"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "dependency manifest in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "README mention in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "seaborn",
+      "name": "Seaborn",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "framework",
+      "aliases": [
+        "tailwind-css"
+      ],
+      "evidence": [
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "vuejs",
+      "name": "Vue.js",
+      "category": "framework",
+      "aliases": [
+        "vue-js"
+      ],
+      "evidence": [
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "primary language / language breakdown in GTM-SImulator"
+        }
+      ]
+    },
+    {
+      "id": "web3",
+      "name": "Web3",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "dependency manifest in mirofish-api-server"
+        }
+      ]
+    },
+    {
+      "id": "zustand",
+      "name": "Zustand",
+      "category": "framework",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "category": "infrastructure",
+      "aliases": [
+        "apache-airflow"
+      ],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "infrastructure",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "dependency manifest in GTM-SImulator"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "README mention in house-price-ml-pipeline"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "language",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "primary language / language breakdown in LanguageLineage"
+        },
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "dependency manifest in Raichu"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "primary language / language breakdown in kemlang-py"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Linkedin-Connections"
+        },
+        {
+          "id": "claudos",
+          "label": "ClaudOS",
+          "url": "https://github.com/sanketmuchhala/claudos",
+          "kind": "project",
+          "detail": "primary language / language breakdown in claudos"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "primary language / language breakdown in ApplicationAgent"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "language",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "primary language / language breakdown in LanguageLineage"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Nerdplexity"
+        },
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "primary language / language breakdown in GTM-SImulator"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "primary language / language breakdown in kemlang-py"
+        },
+        {
+          "id": "claudos",
+          "label": "ClaudOS",
+          "url": "https://github.com/sanketmuchhala/claudos",
+          "kind": "project",
+          "detail": "primary language / language breakdown in claudos"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "primary language / language breakdown in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "primary language / language breakdown in ApplicationAgent"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "language",
+      "aliases": [
+        "js"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "primary language / language breakdown in LanguageLineage"
+        },
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Raichu"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "primary language / language breakdown in NewsSite"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "primary language / language breakdown in LexOrchestrator"
+        },
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "primary language / language breakdown in GTM-SImulator"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "primary language / language breakdown in kemlang-py"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Linkedin-Connections"
+        },
+        {
+          "id": "claudos",
+          "label": "ClaudOS",
+          "url": "https://github.com/sanketmuchhala/claudos",
+          "kind": "project",
+          "detail": "primary language / language breakdown in claudos"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "primary language / language breakdown in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "primary language / language breakdown in ApplicationAgent"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "primary language / language breakdown in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "language",
+      "aliases": [
+        "py"
+      ],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Raichu"
+        },
+        {
+          "id": "ai-slop-detector-model",
+          "label": "AI Slop Detector",
+          "url": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+          "kind": "project",
+          "detail": "dependency manifest in ai-slop-detector-model"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Project-AirNet"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "primary language / language breakdown in LexOrchestrator"
+        },
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "dependency manifest in mirofish-api-server"
+        },
+        {
+          "id": "GTM-SImulator",
+          "label": "GTM Simulator",
+          "url": "https://github.com/sanketmuchhala/GTM-SImulator",
+          "kind": "project",
+          "detail": "dependency manifest in GTM-SImulator"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "dependency manifest in kemlang-py"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Linkedin-Connections"
+        },
+        {
+          "id": "RAG-Chatbot-Jupyter",
+          "label": "RAG Notebooks (DeepSeek-R1)",
+          "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+          "kind": "project",
+          "detail": "primary language / language breakdown in RAG-Chatbot-Jupyter"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "dependency manifest in FileChatAI"
+        },
+        {
+          "id": "house-price-ml-pipeline",
+          "label": "House Price ML Pipeline",
+          "url": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+          "kind": "project",
+          "detail": "dependency manifest in house-price-ml-pipeline"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "dependency manifest in ApplicationAgent"
+        },
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "category": "language",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Raichu"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Nerdplexity"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "primary language / language breakdown in kemlang-py"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Linkedin-Connections"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "primary language / language breakdown in ApplicationAgent"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "primary language / language breakdown in AIStudyBuddy"
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "language",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "e-progressive",
+          "label": "Progressive Insurance",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "AI Engineer at Progressive Insurance"
+        },
+        {
+          "id": "e-ibm",
+          "label": "IBM",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Data Analyst at IBM"
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "language",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Raichu"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "language",
+      "aliases": [
+        "ts"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "Raichu",
+          "label": "Raichu",
+          "url": "https://github.com/sanketmuchhala/Raichu",
+          "kind": "project",
+          "detail": "dependency manifest in Raichu"
+        },
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Project-AirNet"
+        },
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        },
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "kemlang-py",
+          "label": "KemLang",
+          "url": "https://github.com/sanketmuchhala/kemlang-py",
+          "kind": "project",
+          "detail": "primary language / language breakdown in kemlang-py"
+        },
+        {
+          "id": "Linkedin-Connections",
+          "label": "LinkedIn Connections Graph",
+          "url": "https://github.com/sanketmuchhala/Linkedin-Connections",
+          "kind": "project",
+          "detail": "primary language / language breakdown in Linkedin-Connections"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        },
+        {
+          "id": "AIStudyBuddy",
+          "label": "AI Study Buddy",
+          "url": "https://github.com/sanketmuchhala/AIStudyBuddy",
+          "kind": "project",
+          "detail": "dependency manifest in AIStudyBuddy"
+        },
+        {
+          "id": "matter-graph-legal-ai",
+          "label": "MatterGraph",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        },
+        {
+          "id": "mcp-security-tooling",
+          "label": "MCP Flight Recorder & Security Control Plane",
+          "url": "https://sanketmuchhala.com/skill-map/",
+          "kind": "project",
+          "detail": "public-safe abstraction of private work"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude / Anthropic",
+      "category": "model-provider",
+      "aliases": [
+        "claude-anthropic"
+      ],
+      "evidence": [
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "README mention in ApplicationAgent"
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "category": "model-provider",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "RAG-Chatbot-Jupyter",
+          "label": "RAG Notebooks (DeepSeek-R1)",
+          "url": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+          "kind": "project",
+          "detail": "README mention in RAG-Chatbot-Jupyter"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "README mention in FileChatAI"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "dependency manifest in ApplicationAgent"
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "category": "model-provider",
+      "aliases": [
+        "google-gemini"
+      ],
+      "evidence": [
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "README mention in FileChatAI"
+        }
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "model-provider",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "Nerdplexity",
+          "label": "Nerdplexity",
+          "url": "https://github.com/sanketmuchhala/Nerdplexity",
+          "kind": "project",
+          "detail": "dependency manifest in Nerdplexity"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "category": "model-provider",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "LexOrchestrator",
+          "label": "LexOrchestrator",
+          "url": "https://github.com/sanketmuchhala/LexOrchestrator",
+          "kind": "project",
+          "detail": "dependency manifest in LexOrchestrator"
+        },
+        {
+          "id": "mirofish-api-server",
+          "label": "Mirofish Swarm API",
+          "url": "https://github.com/sanketmuchhala/mirofish-api-server",
+          "kind": "project",
+          "detail": "dependency manifest in mirofish-api-server"
+        },
+        {
+          "id": "FileChatAI",
+          "label": "RAG Document Chatbot",
+          "url": "https://github.com/sanketmuchhala/FileChatAI",
+          "kind": "project",
+          "detail": "dependency manifest in FileChatAI"
+        },
+        {
+          "id": "ApplicationAgent",
+          "label": "Job Application Agent",
+          "url": "https://github.com/sanketmuchhala/ApplicationAgent",
+          "kind": "project",
+          "detail": "dependency manifest in ApplicationAgent"
+        },
+        {
+          "id": "e-iu",
+          "label": "Indiana University Research",
+          "url": "https://sanketmuchhala.com/#experience",
+          "kind": "experience",
+          "detail": "Research Assistant at Indiana University Research"
+        }
+      ]
+    },
+    {
+      "id": "cytoscape",
+      "name": "Cytoscape.js",
+      "category": "visualization",
+      "aliases": [
+        "cytoscape-js"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "D3.js",
+      "category": "visualization",
+      "aliases": [
+        "d3-js"
+      ],
+      "evidence": [
+        {
+          "id": "LanguageLineage",
+          "label": "LanguageLineage",
+          "url": "https://github.com/sanketmuchhala/LanguageLineage",
+          "kind": "project",
+          "detail": "dependency manifest in LanguageLineage"
+        },
+        {
+          "id": "Project-AirNet",
+          "label": "AirNet",
+          "url": "https://github.com/sanketmuchhala/Project-AirNet",
+          "kind": "project",
+          "detail": "dependency manifest in Project-AirNet"
+        },
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        }
+      ]
+    },
+    {
+      "id": "leaflet",
+      "name": "Leaflet.js",
+      "category": "visualization",
+      "aliases": [
+        "leaflet-js"
+      ],
+      "evidence": [
+        {
+          "id": "US-Metro-Transit-Network-Mega-Visualization",
+          "label": "Metro Transit Network",
+          "url": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+          "kind": "project",
+          "detail": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+        }
+      ]
+    },
+    {
+      "id": "vis-network",
+      "name": "vis-network",
+      "category": "visualization",
+      "aliases": [],
+      "evidence": [
+        {
+          "id": "NewsSite",
+          "label": "Funny News Aggregator",
+          "url": "https://github.com/sanketmuchhala/NewsSite",
+          "kind": "project",
+          "detail": "dependency manifest in NewsSite"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "e-progressive",
+      "role": "AI Engineer",
+      "organization": "Progressive Insurance",
+      "period": "May 2024 – Present",
+      "description": "Engineered NLP and computer-vision models using TensorFlow and PyTorch to classify claim texts, forms, and images. Built ML pipelines with Apache Airflow and Azure Data Factory. Deployed to Azure ML Services — 35% reduction in manual claim processing time, 25% improvement in fraud detection.",
+      "url": "https://sanketmuchhala.com/#experience",
+      "skills": [
+        "tensorflow",
+        "pytorch",
+        "azure",
+        "mlflow",
+        "sql",
+        "docker",
+        "python",
+        "airflow",
+        "cap-nlp",
+        "cap-computer-vision",
+        "cap-mlops",
+        "cap-etl"
+      ]
+    },
+    {
+      "id": "e-iu",
+      "role": "Research Assistant",
+      "organization": "Indiana University Research",
+      "period": "Dec 2023 – May 2024",
+      "description": "Improved transcript accuracy by 18 percentage points using a GPT-4 RAG pipeline deployed on BigRed200 HPC, processing 200+ hours of esports video. Reduced chat latency 40% via a sentiment microservice processing 1M+ messages in near real-time.",
+      "url": "https://sanketmuchhala.com/#experience",
+      "skills": [
+        "openai",
+        "langchain",
+        "sklearn",
+        "python",
+        "cap-rag",
+        "cap-nlp"
+      ]
+    },
+    {
+      "id": "e-ibm",
+      "role": "Data Analyst",
+      "organization": "IBM",
+      "period": "Sep 2020 – Jun 2022",
+      "description": "Led churn prediction model development in Python and Scikit-learn — 20% reduction in customer attrition. Refactored ETL workflows with Azure Data Lake and SQL — 15% faster data availability. Deployed ML to Azure ML with CI/CD — 25% faster release cycles.",
+      "url": "https://sanketmuchhala.com/#experience",
+      "skills": [
+        "python",
+        "sklearn",
+        "azure",
+        "sql",
+        "cap-classification",
+        "cap-etl"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "LanguageLineage",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "primary language / language breakdown in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "primary language / language breakdown in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "primary language / language breakdown in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "vercel",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "d3",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "cytoscape",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "zustand",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "zod",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "vite",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "vitest",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "playwright",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "dependency manifest in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "cap-graph-visualization",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "README in LanguageLineage"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "dom-linguistics",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "curated classification"
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "dom-developer-tooling",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "curated classification"
+    },
+    {
+      "source": "Raichu",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "dependency manifest in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "primary language / language breakdown in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "primary language / language breakdown in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "dependency manifest in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "swift",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "primary language / language breakdown in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "primary language / language breakdown in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "supabase",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "dependency manifest in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "dependency manifest in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "vite",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "dependency manifest in Raichu"
+    },
+    {
+      "source": "Raichu",
+      "target": "dom-gaming",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Raichu",
+      "context": "curated classification"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "pytorch",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "sklearn",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "transformers",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "pandas",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "numpy",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "matplotlib",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "dependency manifest in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "cap-evaluation-pipelines",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "README in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "cap-nlp",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "README in ai-slop-detector-model"
+    },
+    {
+      "source": "ai-slop-detector-model",
+      "target": "cap-classification",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ai-slop-detector-model",
+      "context": "description/topics in ai-slop-detector-model"
+    },
+    {
+      "source": "NewsSite",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "primary language / language breakdown in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "vercel",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "postgresql",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "firebase",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "nextjs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "vis-network",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "dependency manifest in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "cap-graph-visualization",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "README in NewsSite"
+    },
+    {
+      "source": "NewsSite",
+      "target": "dom-developer-tooling",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/NewsSite",
+      "context": "curated classification"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "primary language / language breakdown in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "primary language / language breakdown in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "primary language / language breakdown in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "primary language / language breakdown in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "primary language / language breakdown in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "dependency manifest in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "d3",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "dependency manifest in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "vite",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "dependency manifest in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "cap-graph-visualization",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "description/topics in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "cap-network-analysis",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "README in Project-AirNet"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "dom-transportation",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "curated classification"
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "dom-social-network-analysis",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "curated classification"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "primary language / language breakdown in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "primary language / language breakdown in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "primary language / language breakdown in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "ollama",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "README mention in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "vite",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "vitest",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "dependency manifest in Nerdplexity"
+    },
+    {
+      "source": "Nerdplexity",
+      "target": "dom-developer-tooling",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Nerdplexity",
+      "context": "curated classification"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "primary language / language breakdown in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "primary language / language breakdown in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "openai",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "supabase",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "nextjs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "mcp",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "dependency manifest in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-rag",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-hybrid-retrieval",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-agent-orchestration",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-mcp",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-evaluation-pipelines",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-observability",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "cap-citation-verification",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "README in LexOrchestrator"
+    },
+    {
+      "source": "LexOrchestrator",
+      "target": "dom-legal-tech",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LexOrchestrator",
+      "context": "curated classification"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "dependency manifest in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "openai",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "dependency manifest in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "fastapi",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "dependency manifest in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "flask",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "dependency manifest in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "web3",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "dependency manifest in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "cap-agent-orchestration",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "description/topics in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "cap-api-development",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "description/topics in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "cap-distributed-simulation",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "description/topics in mirofish-api-server"
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "dom-finance",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "curated classification"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "dependency manifest in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "primary language / language breakdown in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "primary language / language breakdown in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "vuejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "primary language / language breakdown in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "docker",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "dependency manifest in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "dependency manifest in GTM-SImulator"
+    },
+    {
+      "source": "GTM-SImulator",
+      "target": "dom-developer-tooling",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/GTM-SImulator",
+      "context": "curated classification"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "primary language / language breakdown in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "primary language / language breakdown in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "dependency manifest in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "primary language / language breakdown in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "primary language / language breakdown in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "primary language / language breakdown in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "postgresql",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "dependency manifest in kemlang-py"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "dom-education",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "curated classification"
+    },
+    {
+      "source": "kemlang-py",
+      "target": "dom-linguistics",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/kemlang-py",
+      "context": "curated classification"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "primary language / language breakdown in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "primary language / language breakdown in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "primary language / language breakdown in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "primary language / language breakdown in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "primary language / language breakdown in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "networkx",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "portfolio project write-up in Linkedin-Connections"
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "dom-social-network-analysis",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "curated classification"
+    },
+    {
+      "source": "claudos",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/claudos",
+      "context": "primary language / language breakdown in claudos"
+    },
+    {
+      "source": "claudos",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/claudos",
+      "context": "primary language / language breakdown in claudos"
+    },
+    {
+      "source": "claudos",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/claudos",
+      "context": "primary language / language breakdown in claudos"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "primary language / language breakdown in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "primary language / language breakdown in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "d3",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "zustand",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "vite",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "leaflet",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "dependency manifest in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "cap-graph-visualization",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "README in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "cap-network-analysis",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "README in US-Metro-Transit-Network-Mega-Visualization"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "dom-transportation",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "curated classification"
+    },
+    {
+      "source": "US-Metro-Transit-Network-Mega-Visualization",
+      "target": "dom-social-network-analysis",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/US-Metro-Transit-Network-Mega-Visualization",
+      "context": "curated classification"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "primary language / language breakdown in RAG-Chatbot-Jupyter"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "deepseek",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "README mention in RAG-Chatbot-Jupyter"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "faiss",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "portfolio project write-up in RAG-Chatbot-Jupyter"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "sentence-transformers",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "portfolio project write-up in RAG-Chatbot-Jupyter"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "cap-rag",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "description/topics in RAG-Chatbot-Jupyter"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "dependency manifest in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "openai",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "dependency manifest in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "gemini",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "README mention in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "deepseek",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "README mention in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "numpy",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "dependency manifest in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "faiss",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "portfolio project write-up in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "cap-rag",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "README in FileChatAI"
+    },
+    {
+      "source": "FileChatAI",
+      "target": "cap-embeddings",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "README in FileChatAI"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "sklearn",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "pandas",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "numpy",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "matplotlib",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "seaborn",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "mlflow",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "README mention in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "docker",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "README mention in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "railway",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "dependency manifest in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "cap-mlops",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "README in house-price-ml-pipeline"
+    },
+    {
+      "source": "house-price-ml-pipeline",
+      "target": "dom-real-estate",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/house-price-ml-pipeline",
+      "context": "curated classification"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "python",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "dependency manifest in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "html",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "primary language / language breakdown in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "primary language / language breakdown in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "primary language / language breakdown in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "primary language / language breakdown in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "openai",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "dependency manifest in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "deepseek",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "dependency manifest in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "claude",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "README mention in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "fastapi",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "dependency manifest in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "mcp",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "README mention in ApplicationAgent"
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "cap-mcp",
+      "label": "implements",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "README in ApplicationAgent"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "javascript",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "primary language / language breakdown in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "css",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "shell",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "primary language / language breakdown in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "vercel",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "react",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "nextjs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "nodejs",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "zustand",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "zod",
+      "label": "uses",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "dependency manifest in AIStudyBuddy"
+    },
+    {
+      "source": "AIStudyBuddy",
+      "target": "dom-education",
+      "label": "applies to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/AIStudyBuddy",
+      "context": "curated classification"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "nextjs",
+      "label": "uses",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "tailwind",
+      "label": "uses",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "cap-agent-orchestration",
+      "label": "implements",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "cap-evidence-graph-construction",
+      "label": "implements",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "cap-rag",
+      "label": "implements",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "matter-graph-legal-ai",
+      "target": "dom-legal-tech",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "typescript",
+      "label": "uses",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "vitest",
+      "label": "uses",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "cap-observability",
+      "label": "implements",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "cap-mcp",
+      "label": "implements",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "dom-security",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "mcp-security-tooling",
+      "target": "dom-developer-tooling",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/skill-map/",
+      "context": "public-safe abstraction of private work"
+    },
+    {
+      "source": "e-progressive",
+      "target": "tensorflow",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "pytorch",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "azure",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "mlflow",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "sql",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "docker",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "python",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "airflow",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "cap-nlp",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "cap-computer-vision",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "cap-mlops",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "cap-etl",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-progressive",
+      "target": "dom-insurance",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "AI Engineer at Progressive Insurance"
+    },
+    {
+      "source": "e-iu",
+      "target": "openai",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "langchain",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "sklearn",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "python",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "cap-rag",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "cap-nlp",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-iu",
+      "target": "dom-education",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Research Assistant at Indiana University Research"
+    },
+    {
+      "source": "e-ibm",
+      "target": "python",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "sklearn",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "azure",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "sql",
+      "label": "used",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "cap-classification",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "cap-etl",
+      "label": "demonstrates",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "e-ibm",
+      "target": "dom-finance",
+      "label": "applies to",
+      "evidenceUrl": "https://sanketmuchhala.com/#experience",
+      "context": "Data Analyst at IBM"
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "FileChatAI",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "Two parallel first RAG experiments in 2024 — notebook-based DeepSeek-R1 practice and a Streamlit DeepSeek + Gemini document chatbot."
+    },
+    {
+      "source": "FileChatAI",
+      "target": "LexOrchestrator",
+      "label": "evolved into",
+      "evidenceUrl": "https://github.com/sanketmuchhala/FileChatAI",
+      "context": "Single-document RAG experimentation matured into a production-style hybrid retrieval pipeline (keyword + vector + authority boosts) over an eight-agent litigation workflow."
+    },
+    {
+      "source": "RAG-Chatbot-Jupyter",
+      "target": "LexOrchestrator",
+      "label": "evolved into",
+      "evidenceUrl": "https://github.com/sanketmuchhala/RAG-Chatbot-Jupyter",
+      "context": "Early notebook RAG practice with Sentence Transformers/FAISS preceded the hybrid retrieval design used in LexOrchestrator."
+    },
+    {
+      "source": "ApplicationAgent",
+      "target": "LexOrchestrator",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/ApplicationAgent",
+      "context": "Both are MCP-integrated agent tools built in the same period — ApplicationAgent for job-application automation, LexOrchestrator for litigation workflows."
+    },
+    {
+      "source": "Project-AirNet",
+      "target": "US-Metro-Transit-Network-Mega-Visualization",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Project-AirNet",
+      "context": "Both apply network theory (degree distribution, centrality, disruption simulation) to real-world transportation graphs."
+    },
+    {
+      "source": "LanguageLineage",
+      "target": "Project-AirNet",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/LanguageLineage",
+      "context": "Shared interest in graph-based, evidence-backed visual exploration of large real-world relational datasets."
+    },
+    {
+      "source": "Linkedin-Connections",
+      "target": "LanguageLineage",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/Linkedin-Connections",
+      "context": "Earlier NetworkX graph-analysis work preceded the larger, publicly deployed interactive graph platform LanguageLineage."
+    },
+    {
+      "source": "mirofish-api-server",
+      "target": "GTM-SImulator",
+      "label": "relates to",
+      "evidenceUrl": "https://github.com/sanketmuchhala/mirofish-api-server",
+      "context": "Both are multi-agent simulation engines exposed as monetizable products — swarm prediction and GTM strategy simulation."
+    }
+  ],
+  "links": [
+    {
+      "id": "portfolio",
+      "label": "Main portfolio",
+      "url": "https://sanketmuchhala.com/"
+    },
+    {
+      "id": "projects",
+      "label": "All portfolio projects",
+      "url": "https://sanketmuchhala.com/projects/"
+    },
+    {
+      "id": "skill-map",
+      "label": "Interactive skill map",
+      "url": "https://sanketmuchhala.com/skill-map/"
+    },
+    {
+      "id": "resume",
+      "label": "Resume",
+      "url": "https://sanketmuchhala.com/resume/"
+    },
+    {
+      "id": "resume-pdf",
+      "label": "Download resume PDF",
+      "url": "https://sanketmuchhala.com/Sanket_Muchhala_Resume.pdf"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/sanketmuchhala"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sanketmuchhala/"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "url": "mailto:muchhalasanket@gmail.com"
+    }
+  ],
+  "provenance": {
+    "source": "https://sanketmuchhala.com/skill-map/",
+    "graphGeneratedAt": "2026-09-10T04:54:10.619341+00:00",
+    "graphSha256": "f75717f9f957458f3186b260da7cf08dd9a2fb753d1dada3ffcd894ff7b8c4fc",
+    "homepageSha256": "c0e2dc52a32e306e123c31b7099132e1840fe31ddc5981af8bf08d2d19de9398",
+    "resumeSha256": "c21f802ea8718e3f3f4ca8d352b3c2c931c46a02415401a59d34ea0dee613c61",
+    "policy": "Curated public graph slice; reviewed capability edges; manifest/language and explicit description technology evidence. No runtime API or private repository identifiers."
+  }
+}

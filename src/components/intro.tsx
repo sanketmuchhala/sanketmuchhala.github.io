@@ -4,6 +4,7 @@ import { TextLink } from "./text-link";
 export function Intro() {
   return (
     <section aria-label="Introduction" className="space-y-5">
+      <h1 className="sr-only">{profile.name}</h1>
       <p className="font-mono text-xs uppercase tracking-wider text-muted">
         {profile.role}
       </p>

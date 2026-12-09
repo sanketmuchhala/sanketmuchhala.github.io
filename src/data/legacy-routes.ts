@@ -2,25 +2,25 @@ import { profile } from "./profile";
 
 /**
  * Project detail pages from the previous version of this site, mapped to
- * where that content lives now. Unlisted slugs fall back to /#projects.
+ * where that content lives now. Unlisted slugs fall back to /projects/.
  */
 export const legacyProjectTargets: Record<string, string> = {
-  "00-lantern": "/#project-nerdplexity",
-  "01-funny-news-aggregator": "/#project-funny-news",
-  "17-kemlang": "/#project-kemlang",
-  "19-programming-language-graph": "/#project-language-lineage",
-  "21-raichu": "/#project-raichu",
-  "25-gtm-simulator": "/#project-preflight",
-  "25-preflight": "/#project-preflight",
-  "26-lex-orchestrator": "/#project-lex-orchestrator",
-  "28-one-router": "/#project-one-router",
-  "29-lattice-mcp-flight-recorder": "/#project-lattice",
-  "30-jevgate-claimsignal": "/#project-claimsignal",
-  "31-deliberation-engine": "/#project-deliberation-engine",
-  "32-voice4-core": "/#project-voice4-core",
-  "33-rtx-tracker": "/#project-rtx-tracker",
+  "00-lantern": "/projects/#project-nerdplexity",
+  "01-funny-news-aggregator": "/projects/#project-funny-news",
+  "17-kemlang": "/projects/#project-kemlang",
+  "19-programming-language-graph": "/projects/#project-language-lineage",
+  "21-raichu": "/projects/#project-raichu",
+  "25-gtm-simulator": "/projects/#project-preflight",
+  "25-preflight": "/projects/#project-preflight",
+  "26-lex-orchestrator": "/projects/#project-lex-orchestrator",
+  "28-one-router": "/projects/#project-one-router",
+  "29-lattice-mcp-flight-recorder": "/projects/#project-lattice",
+  "30-jevgate-claimsignal": "/projects/#project-claimsignal",
+  "31-deliberation-engine": "/projects/#project-deliberation-engine",
+  "32-voice4-core": "/projects/#project-voice4-core",
+  "33-rtx-tracker": "/projects/#project-rtx-tracker",
   "34-terminal-portfolio": profile.links.terminal,
-  "35-project-airnet": "/#project-airnet",
+  "35-project-airnet": "/projects/#project-airnet",
 };
 
 /** Every legacy project slug, including ones with no direct successor. */

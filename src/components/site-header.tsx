@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-const nav = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Writing", href: "/#writing" },
+const nav: NavItem[] = [
+  { label: "Projects", href: "/projects/" },
+  { label: "Certifications", href: "/certifications/" },
+  { label: "Writing", href: "/writing/" },
   { label: "Terminal", href: profile.links.terminal, external: true },
   { label: "Skill Map", href: "/skill-map/" },
 ];
@@ -23,21 +24,7 @@ export function SiteHeader() {
         aria-label="Primary"
         className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"
       >
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
-          {nav.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                {...(item.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="transition-colors hover:text-primary"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks items={nav} />
       </nav>
       <div className="order-2 ml-auto sm:order-3 sm:ml-0">
         <ThemeToggle />

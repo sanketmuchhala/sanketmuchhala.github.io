@@ -14,14 +14,14 @@ type JumpItem = {
 };
 
 const items: JumpItem[] = [
-  { label: "Projects", hint: "section", href: "/#projects" },
-  { label: "Interactive spaces", hint: "section", href: "/#spaces" },
-  { label: "Writing", hint: "section", href: "/#writing" },
-  { label: "Certifications", hint: "section", href: "/#certifications" },
+  { label: "Home", hint: "page", href: "/" },
+  { label: "Projects", hint: "page", href: "/projects/" },
+  { label: "Certifications", hint: "page", href: "/certifications/" },
+  { label: "Writing", hint: "page", href: "/writing/" },
   ...projects.map((p) => ({
     label: p.name,
     hint: "project",
-    href: `/#project-${p.id}`,
+    href: `/projects/#project-${p.id}`,
   })),
   ...spaces.map((s) => ({
     label: s.address,

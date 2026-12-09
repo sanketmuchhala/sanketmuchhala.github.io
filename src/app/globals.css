@@ -149,3 +149,16 @@ body {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* Page bodies fade in when you switch sections. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-enter {
+  animation: page-enter 0.25s ease-out both;
+}

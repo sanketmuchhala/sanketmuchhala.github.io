@@ -1,8 +1,8 @@
 # sanketmuchhala.com
 
-Personal site and project index for Sanket Muchhala. A single-column,
-image-free index of projects, interactive spaces, writing, and
-certifications, with first-class light and dark modes.
+Personal site and project index for Sanket Muchhala. A centered,
+single-column home with a short intro, and separate pages for projects,
+writing, and certifications, with first-class light and dark modes.
 
 Built with Next.js (App Router), TypeScript, and Tailwind CSS, exported as a
 static site and served from GitHub Pages at `sanketmuchhala.com`.
@@ -46,7 +46,8 @@ HTML) and is served at `/blogs/<slug>/`. Add the matching entry to
 
 ```
 src/
-  app/              routes: home, /blogs/[slug], legacy redirects, robots, sitemap
+  app/              routes: home, /projects, /certifications, /writing, /blogs/[slug],
+                    legacy redirects, robots, sitemap
   components/       header, intro, project index, sections, quick jump, theme toggle
   data/             typed content modules
   lib/theme.ts      theme storage and the pre-paint init script
@@ -75,10 +76,10 @@ _projects/          project write-ups used as evidence by the skill-map pipeline
 
 | Key | Action |
 |---|---|
-| `/` or `⌘K` / `Ctrl+K` | Jump to a section, project, space, or post |
+| `/` or `⌘K` / `Ctrl+K` | Jump to a page, project, space, or post |
 | `T` | Toggle light and dark mode |
 
-Links of the form `/#project-<id>` open and scroll to that project's row.
+Links of the form `/projects/#project-<id>` open and scroll to that project's row.
 
 ## Skill map
 

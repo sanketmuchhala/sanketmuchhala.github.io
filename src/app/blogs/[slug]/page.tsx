@@ -44,7 +44,7 @@ export default async function WritingPage({ params }: PageProps<"/blogs/[slug]">
       <article>
         <header className="space-y-3 border-b border-border pb-6">
           <Link
-            href="/#writing"
+            href="/writing/"
             className="font-mono text-xs text-muted transition-colors hover:text-primary"
           >
             ← Writing

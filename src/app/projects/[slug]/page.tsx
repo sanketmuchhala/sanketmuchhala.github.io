@@ -17,5 +17,5 @@ export default async function LegacyProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  return <LegacyRedirect to={legacyProjectTargets[slug] ?? "/#projects"} />;
+  return <LegacyRedirect to={legacyProjectTargets[slug] ?? "/projects/"} />;
 }

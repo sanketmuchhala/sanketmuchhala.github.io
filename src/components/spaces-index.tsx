@@ -21,7 +21,7 @@ export function SpacesIndex() {
               {...(isExternal
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="group flex items-center gap-4 py-4"
+              className="group flex items-center gap-3 py-3 sm:gap-4"
             >
               <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border text-secondary transition-colors group-hover:border-secondary group-hover:text-primary">
                 <Mark className="size-4" />
@@ -30,7 +30,7 @@ export function SpacesIndex() {
                 <span className="block truncate font-mono text-[13px] text-primary underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-secondary">
                   {space.address}
                 </span>
-                <span className="mt-0.5 block text-sm text-muted transition-colors group-hover:text-secondary">
+                <span className="mt-0.5 block text-sm text-secondary">
                   {space.description}
                 </span>
               </span>

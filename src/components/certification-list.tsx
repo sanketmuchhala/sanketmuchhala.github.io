@@ -2,10 +2,10 @@ import { certifications } from "@/data/certifications";
 
 export function CertificationList() {
   return (
-    <ul className="mt-2">
+    <ul>
       {certifications.map((cert, index) => (
-        <li key={cert.name} className="border-b border-border last:border-b-0">
-          <div className="group grid gap-3 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+        <li key={cert.name} className="border-b border-border">
+          <div className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-3 py-3 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
             <span
               aria-hidden="true"
               className="font-mono text-xs tabular-nums text-muted"

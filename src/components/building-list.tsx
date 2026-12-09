@@ -15,28 +15,32 @@ export function BuildingList() {
           <li
             key={p.id}
             id={p.id}
-            className="grid scroll-mt-8 gap-x-8 gap-y-2 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_10.5rem]"
+            className="grid scroll-mt-8 gap-x-5 gap-y-2 border-b border-border py-3 sm:grid-cols-[minmax(0,1fr)_10.5rem]"
           >
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                {[p.year ? `Since ${p.year}` : null, p.domain].filter(Boolean).join(" · ")}
+              <div className="flex flex-wrap items-baseline gap-x-3">
+                <h2 className="font-medium text-primary">
+                  {p.live ? (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-secondary"
+                    >
+                      {p.name}
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </h2>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  {[p.year ? `Since ${p.year}` : null, p.domain].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <p className="mt-1 text-sm leading-5 text-secondary sm:[@media(max-height:860px)]:line-clamp-2">
+                {p.summary}
               </p>
-              <h2 className="mt-1 font-medium text-primary">
-                {p.live ? (
-                  <a
-                    href={p.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-secondary"
-                  >
-                    {p.name}
-                  </a>
-                ) : (
-                  p.name
-                )}
-              </h2>
-              <p className="mt-1 text-sm leading-6 text-secondary">{p.summary}</p>
-              <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 {p.live ? (
                   <a
                     href={p.live}
@@ -48,7 +52,7 @@ export function BuildingList() {
                     <ArrowUpRight className="size-3 text-muted" />
                   </a>
                 ) : null}
-                <span className="font-mono text-xs text-muted">{p.stack.join(" · ")}</span>
+                <span className="font-mono text-xs text-muted sm:max-md:text-[10px]">{p.stack.join(" · ")}</span>
               </div>
             </div>
 

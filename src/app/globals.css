@@ -11,25 +11,36 @@
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-hover: #f4f4f5;
-  --text-primary: #111111;
+  --surface-elevated: #ffffff;
+  --text-primary: #111113;
   --text-secondary: #52525b;
   /* Slightly darker than #71717a so it stays >= 4.5:1 on hover surfaces. */
   --text-muted: #6b6b74;
   --border: #e4e4e7;
   --accent: #2563eb;
+  /* Generative canvas: hairline stroke and dot-matrix fill. */
+  --canvas-stroke: rgba(17, 17, 19, 0.14);
+  --canvas-stroke-strong: rgba(17, 17, 19, 0.42);
+  --canvas-dot: rgba(17, 17, 19, 0.22);
+  --canvas-glow: rgba(37, 99, 235, 0.55);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a0a0b;
+  --bg: #09090b;
   --surface: #111113;
   --surface-hover: #18181b;
+  --surface-elevated: #17171a;
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   /* Lighter than #71717a, which is ~4.1:1 here; this keeps AA on all surfaces. */
   --text-muted: #82828b;
-  --border: #27272a;
+  --border: #242428;
   --accent: #60a5fa;
+  --canvas-stroke: rgba(244, 244, 245, 0.12);
+  --canvas-stroke-strong: rgba(244, 244, 245, 0.4);
+  --canvas-dot: rgba(244, 244, 245, 0.2);
+  --canvas-glow: rgba(96, 165, 250, 0.6);
 }
 
 @theme inline {
@@ -39,6 +50,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-elevated: var(--surface-elevated);
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);

@@ -5,7 +5,7 @@ import { profile, spaces } from "@/data/profile";
 import { building, projects } from "@/data/projects";
 import { writing } from "@/data/writing";
 import { toggleTheme } from "@/lib/theme";
-import { MARKET_SYMBOLS, STRIP_SYMBOLS } from "@/data/market-symbols";
+import { LAB_LABEL, LAB_TABS } from "@/data/frontier-labs";
 
 type JumpItem = {
   label: string;
@@ -16,19 +16,6 @@ type JumpItem = {
   /** Palette actions run a function instead of navigating. */
   run?: () => void;
 };
-
-/** The homepage chart listens for #chart=SYMBOL; from other pages this goes home first. */
-const chartHref = (symbol: string) => `/#chart=${symbol}`;
-
-/** A typed ticker (1–5 capital letters) gets its own row at the top. */
-function tickerItem(query: string): JumpItem | null {
-  const symbol = query.trim();
-  if (!/^[A-Z]{1,5}$/.test(symbol)) return null;
-  if (MARKET_SYMBOLS.includes(symbol)) {
-    return { label: `Chart ${symbol}`, hint: "market", href: chartHref(symbol) };
-  }
-  return { label: `${symbol} isn't in this build's market data`, hint: "market" };
-}
 
 function buildItems(): JumpItem[] {
   return [
@@ -46,12 +33,25 @@ function buildItems(): JumpItem[] {
       keywords: "light dark mode",
       run: () => toggleTheme(),
     },
-    ...STRIP_SYMBOLS.map((symbol) => ({
-      label: `Chart ${symbol}`,
-      hint: "market",
-      keywords: "stock ticker market price intraday",
-      href: chartHref(symbol),
+    // The homepage frontier chart listens for these hashes.
+    ...LAB_TABS.map((lab) => ({
+      label: lab === "all" ? "Frontier models: all labs" : `Frontier models: ${LAB_LABEL[lab]}`,
+      hint: "frontier",
+      keywords: "ai compute training cost lab filter chart",
+      href: `/#frontier=${lab}`,
     })),
+    {
+      label: "Latest US frontier model",
+      hint: "frontier",
+      keywords: "ai release launch america usa",
+      href: "/#frontier-latest=us",
+    },
+    {
+      label: "Latest Chinese frontier model",
+      hint: "frontier",
+      keywords: "ai release launch china cn",
+      href: "/#frontier-latest=cn",
+    },
     {
       label: "Boot the laptop",
       hint: "action",
@@ -112,7 +112,6 @@ export function QuickJump() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    const ticker = tickerItem(query);
     // Prefix matches first, then word-start matches, then anywhere.
     const score = (item: JumpItem) => {
       const haystack = `${item.label} ${item.keywords ?? ""}`.toLowerCase();
@@ -122,13 +121,11 @@ export function QuickJump() {
       if (haystack.includes(q) || item.hint.startsWith(q)) return 2;
       return -1;
     };
-    const matches = items
+    return items
       .map((item) => ({ item, s: score(item) }))
       .filter((r) => r.s >= 0)
       .sort((a, b) => a.s - b.s)
       .map((r) => r.item);
-    // The typed ticker leads; drop a duplicate "Chart X" row below it.
-    return ticker ? [ticker, ...matches.filter((m) => m.label !== ticker.label)] : matches;
   }, [query, items]);
 
   const open = useCallback(() => {

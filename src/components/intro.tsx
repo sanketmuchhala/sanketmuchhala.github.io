@@ -1,8 +1,8 @@
 "use client";
 
 import { profile } from "@/data/profile";
-import type { MarketPayload } from "@/lib/market";
-import { MarketPulse } from "./market-pulse";
+import type { FrontierPayload } from "@/data/frontier-labs";
+import { FrontierComputePulse } from "./frontier-compute-pulse";
 
 /**
  * Renders intro copy from data. Segments wrapped in *asterisks* become
@@ -31,10 +31,10 @@ function openDesktop() {
   window.dispatchEvent(new CustomEvent("sm:open-claudos"));
 }
 
-export function Intro({ market }: { market: MarketPayload }) {
+export function Intro({ frontier }: { frontier: FrontierPayload }) {
   return (
     <section aria-label="Introduction" className="space-y-8">
-      <MarketPulse initial={market} />
+      <FrontierComputePulse data={frontier} />
 
       <div className="space-y-5">
         <p className="font-mono text-xs uppercase tracking-wider text-muted">

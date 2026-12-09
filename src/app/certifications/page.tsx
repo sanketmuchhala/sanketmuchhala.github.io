@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CertificationsPage() {
   return (
     <CenteredPage>
-      <Section id="certifications" title="Certifications" level={1}>
+      <Section id="certifications" title="Certifications" level={1} center>
         <CertificationList />
       </Section>
     </CenteredPage>

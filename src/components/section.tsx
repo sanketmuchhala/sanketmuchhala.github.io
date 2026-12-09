@@ -9,17 +9,20 @@ type SectionProps = {
   title: string;
   /** Optional muted note on the right of the heading row, e.g. a count. */
   meta?: ReactNode;
+  /** Center a short section (title and content together) in the page
+   *  frame instead of filling it from the top. */
+  center?: boolean;
   children: ReactNode;
 };
 
-export function Section({ id, index, level = 2, title, meta, children }: SectionProps) {
+export function Section({ id, index, level = 2, title, meta, center = false, children }: SectionProps) {
   const headingId = `${id}-heading`;
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <section
       id={id}
       aria-labelledby={headingId}
-      className="flex h-full min-h-0 scroll-mt-8 flex-col"
+      className={`flex h-full min-h-0 scroll-mt-8 flex-col ${center ? "justify-center" : ""}`}
     >
       <div className="flex items-baseline gap-3 border-b border-border pb-3">
         {index !== undefined ? (
@@ -40,7 +43,11 @@ export function Section({ id, index, level = 2, title, meta, children }: Section
         ) : null}
       </div>
       {/* Fills the page frame; a long list scrolls here, never the page. */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+      <div
+        className={`min-h-0 overflow-y-auto overscroll-contain ${center ? "" : "flex-1"}`}
+      >
+        {children}
+      </div>
     </section>
   );
 }

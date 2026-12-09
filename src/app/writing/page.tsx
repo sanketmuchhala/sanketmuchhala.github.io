@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function WritingPage() {
   return (
     <CenteredPage>
-      <Section id="writing" title="Writing" level={1}>
+      <Section id="writing" title="Writing" level={1} center>
         <WritingList />
       </Section>
     </CenteredPage>

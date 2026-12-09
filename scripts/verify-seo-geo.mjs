@@ -214,9 +214,10 @@ function resolveOutTarget(urlPath) {
 function loadProjectsFromSource() {
   const src = readTextSafe(path.join(process.cwd(), "src/data/projects.ts"));
   if (!src) return [];
-  const marker = src.indexOf("export const projects:");
-  if (marker === -1) return [];
-  const slice = src.slice(marker);
+  const start = src.indexOf("export const projects:");
+  if (start === -1) return [];
+  const end = src.indexOf("export const building:", start);
+  const slice = end === -1 ? src.slice(start) : src.slice(start, end);
   const items = [];
   const re = /\{\s*\n\s*id:\s*"([^"]+)",\s*\n\s*name:\s*"([^"]+)"/g;
   let m;

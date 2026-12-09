@@ -1,9 +1,11 @@
 /**
- * Lines of code per project: non-blank lines in tracked source files.
- * Excludes dependencies, lockfiles, minified bundles, type declarations,
- * and generated output in public/ or static/ folders. PreFlight is a fork,
- * so it counts only the net lines added by the owner's own commits.
- * ClaimSignal includes its JevGate repo. Counted 2026-12-09.
+ * Lines of code per project: non-blank lines in tracked source files
+ * (notebooks count their code cells). Excludes dependencies, lockfiles,
+ * minified bundles, type declarations, files over 600 KB, and generated
+ * output in public/ or static/ folders. PreFlight is a fork, so it counts
+ * only the net lines added by the owner's own commits. ClaimSignal includes
+ * its JevGate repo. Team projects count the whole repository.
+ * Merchant is not counted. Counted 2026-12-09.
  */
 export type ProjectLoc = { loc: number; languages: Record<string, number> };
 
@@ -17,12 +19,36 @@ export const projectLoc: Record<string, ProjectLoc> = {
   "raichu": { loc: 23284, languages: {"TypeScript": 17114, "Swift": 4675, "CSS": 937, "Python": 316, "JavaScript": 173, "Shell": 69} },
   "nerdplexity": { loc: 22569, languages: {"TypeScript": 20115, "CSS": 1082, "JavaScript": 913, "SQL": 187, "Python": 171, "Shell": 83, "HTML": 18} },
   "preflight": { loc: 19918, languages: {"Vue": 8948, "Python": 8189, "JavaScript": 2777, "HTML": 4} },
+  "application-agent": { loc: 13082, languages: {"Python": 6910, "JavaScript": 3228, "CSS": 1539, "HTML": 1307, "Shell": 98} },
   "claimsignal": { loc: 10118, languages: {"TypeScript": 4289, "Python": 3418, "JavaScript": 1753, "CSS": 484, "HTML": 174} },
+  "claudos": { loc: 9912, languages: {"JavaScript": 7919, "CSS": 1891, "HTML": 102} },
   "funny-news": { loc: 9295, languages: {"TypeScript": 8900, "CSS": 172, "JavaScript": 120, "SQL": 103} },
   "kemlang": { loc: 8509, languages: {"TypeScript": 4830, "Python": 2873, "HTML": 392, "Shell": 147, "CSS": 141, "JavaScript": 126} },
+  "resume-customizer": { loc: 6004, languages: {"JavaScript": 4340, "CSS": 1394, "HTML": 270} },
   "airnet": { loc: 5889, languages: {"JavaScript": 3126, "CSS": 2227, "Python": 488, "HTML": 24, "TypeScript": 24} },
+  "house-price-pipeline": { loc: 5686, languages: {"Python": 5686} },
+  "tallycart": { loc: 5222, languages: {"Swift": 4821, "SQL": 401} },
+  "terminal": { loc: 4850, languages: {"CSS": 2468, "TypeScript": 2132, "JavaScript": 226, "HTML": 24} },
+  "ai-study-buddy": { loc: 4777, languages: {"TypeScript": 4620, "CSS": 117, "JavaScript": 31, "Shell": 9} },
+  "ruthie-realty": { loc: 4776, languages: {"CSS": 2284, "PHP": 1906, "JavaScript": 535, "Shell": 51} },
+  "lattice": { loc: 4276, languages: {"TypeScript": 4237, "SQL": 39} },
+  "linkedin-connections": { loc: 3581, languages: {"Python": 2297, "TypeScript": 1189, "Shell": 51, "CSS": 22, "JavaScript": 22} },
   "rtx-tracker": { loc: 3549, languages: {"JavaScript": 1205, "Python": 1149, "CSS": 865, "HTML": 330} },
+  "system-design-generator": { loc: 2832, languages: {"CSS": 1110, "TypeScript": 878, "JavaScript": 735, "HTML": 109} },
+  "ai-slop-detector": { loc: 2446, languages: {"Python": 2446} },
   "one-router": { loc: 2260, languages: {"TypeScript": 2260} },
+  "linkedin-assistant": { loc: 2236, languages: {"TypeScript": 2169, "CSS": 56, "JavaScript": 11} },
   "voice4-core": { loc: 999, languages: {"Python": 999} },
   "deliberation-engine": { loc: 916, languages: {"Python": 916} },
+  "ecc-lbfs": { loc: 837, languages: {"JavaScript": 500, "CSS": 213, "HTML": 124} },
+  "patent-classification": { loc: 746, languages: {"Python": 745, "Shell": 1} },
+  "filechat-ai": { loc: 707, languages: {"Python": 707} },
+  "agentic-system-patterns": { loc: 696, languages: {"Python": 696} },
+  "get-to-know-me-bot": { loc: 676, languages: {"Python": 676} },
+  "mirofish-api-server": { loc: 640, languages: {"Python": 640} },
+  "superstore-dashboard": { loc: 421, languages: {"R": 421} },
+  "rag-chatbot": { loc: 146, languages: {"Python": 146} },
+  "jobfit": { loc: 113, languages: {"Python": 74, "HTML": 30, "Shell": 9} },
+  "care-coordination": { loc: 71, languages: {"Python": 71} },
+  "game-analytics": { loc: 53, languages: {"Python": 53} },
 };

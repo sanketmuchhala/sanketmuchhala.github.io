@@ -1,5 +1,3 @@
-import { profile } from "./profile";
-
 /**
  * Project detail pages from the previous version of this site, mapped to
  * where that content lives now. Unlisted slugs fall back to /projects/.
@@ -8,7 +6,7 @@ export const legacyProjectTargets: Record<string, string> = {
   "00-lantern": "/projects/#project-nerdplexity",
   "01-funny-news-aggregator": "/projects/#project-funny-news",
   "17-kemlang": "/projects/#project-kemlang",
-  "19-programming-language-graph": "/projects/#project-language-lineage",
+  "19-programming-language-graph": "/building/#language-lineage",
   "21-raichu": "/projects/#project-raichu",
   "25-gtm-simulator": "/projects/#project-preflight",
   "25-preflight": "/projects/#project-preflight",
@@ -19,8 +17,30 @@ export const legacyProjectTargets: Record<string, string> = {
   "31-deliberation-engine": "/projects/#project-deliberation-engine",
   "32-voice4-core": "/projects/#project-voice4-core",
   "33-rtx-tracker": "/projects/#project-rtx-tracker",
-  "34-terminal-portfolio": profile.links.terminal,
+  "34-terminal-portfolio": "/projects/#project-terminal",
   "35-project-airnet": "/projects/#project-airnet",
+  "02-ai-study-buddy": "/projects/#project-ai-study-buddy",
+  "03-ai-system-design-generator": "/projects/#project-system-design-generator",
+  "04-customize-resume": "/projects/#project-resume-customizer",
+  "05-linkedin-assistant": "/projects/#project-linkedin-assistant",
+  "06-house-price-ml-pipeline": "/projects/#project-house-price-pipeline",
+  "07-mcp-project": "/projects/#project-application-agent",
+  "08-rag-search-engine": "/projects/#project-filechat-ai",
+  "09-playing-around-with-rag": "/projects/#project-rag-chatbot",
+  "10-care-coordination": "/projects/#project-care-coordination",
+  "11-game-analytics": "/projects/#project-game-analytics",
+  "12-job-description-keyword-extractor": "/projects/#project-jobfit",
+  "13-location-based-file-sharing": "/projects/#project-ecc-lbfs",
+  "14-regional-impact-of-patents": "/projects/#project-patent-classification",
+  "15-superstore-sales-dashboard": "/projects/#project-superstore-dashboard",
+  "16-ai-slop-detector": "/projects/#project-ai-slop-detector",
+  "20-claudos": "/projects/#project-claudos",
+  "22-linkedin-connections": "/projects/#project-linkedin-connections",
+  "23-tallycart": "/projects/#project-tallycart",
+  "24-ruthie-realty": "/projects/#project-ruthie-realty",
+  "27-mirofish-api-server": "/projects/#project-mirofish-api-server",
+  "36-agentic-system-patterns": "/projects/#project-agentic-system-patterns",
+  "37-get-to-know-me-bot": "/projects/#project-get-to-know-me-bot",
 };
 
 /** Every legacy project slug, including ones with no direct successor. */

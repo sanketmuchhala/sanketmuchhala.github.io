@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every 15 minutes on weekdays, 13:00–21:45 UTC, which covers the
+  # 09:30–16:00 New York session in both EST and EDT, so the homepage
+  # market chart stays current. Schedules only run from the default branch.
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"
 
 permissions:
   contents: read

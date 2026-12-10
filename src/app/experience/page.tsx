@@ -16,15 +16,15 @@ export default function ExperiencePage() {
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="flex h-full min-h-0 flex-col"
+        className="experience-page flex h-full min-h-0 flex-col"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
-          <h1 id="experience-heading" className="text-sm font-medium text-primary">
+          <h1 id="experience-heading" className="text-[clamp(1rem,4vw,1.25rem)] font-medium text-primary md:text-sm">
             Journey
           </h1>
           <p className="font-mono text-xs text-muted tabular-nums">
             2018 — Present ·{" "}
-            <a href="/resume/" className="transition-colors hover:text-primary">
+            <a href="/resume/" className="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-primary lg:min-h-0">
               resume ↗
             </a>
           </p>

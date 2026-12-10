@@ -19,26 +19,26 @@ function openJump() {
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-5 gap-y-3 px-6 pt-8 sm:pt-12">
+    <header className="page-gutter mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-5 gap-y-3 pt-[max(1rem,env(safe-area-inset-top))] md:pt-12">
       <Link
         href="/"
-        className="order-1 text-[15px] font-medium tracking-tight text-primary"
+        className="order-1 inline-flex min-h-11 items-center text-[15px] font-medium tracking-tight text-primary lg:inline lg:min-h-0"
       >
         {profile.name}
       </Link>
       <nav
         aria-label="Primary"
-        className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"
+        className="order-3 w-full md:order-2 md:ml-auto md:w-auto"
       >
         <NavLinks items={nav} />
       </nav>
-      <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0">
+      <div className="order-2 ml-auto flex items-center gap-2 md:order-3 md:ml-0">
         <button
           type="button"
           onClick={openJump}
           aria-label="Open quick jump"
           title="Jump to… ( / or ⌘K )"
-          className="inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:text-primary"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:text-primary lg:min-h-0 lg:min-w-0"
         >
           <span aria-hidden="true">⌘</span>K
         </button>

@@ -20,7 +20,7 @@ export function CenteredPage({
     <main
       id="main"
       tabIndex={-1}
-      className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 py-8 outline-none"
+      className="page-gutter mx-auto flex w-full max-w-3xl flex-1 flex-col py-8 outline-none"
     >
       <div
         className={`page-enter page-frame flex w-full flex-col sm:my-auto ${

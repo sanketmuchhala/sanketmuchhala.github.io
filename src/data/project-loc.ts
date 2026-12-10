@@ -5,13 +5,15 @@
  * output in public/ or static/ folders. PreFlight is a fork, so it counts
  * only the net lines added by the owner's own commits. ClaimSignal includes
  * its JevGate repo. Team projects count the whole repository.
- * Merchant is not counted. Counted 2026-12-09.
+ * Merchant counted from merchant-dev/Merchant on 2026-12-10.
+ * Other projects counted 2026-12-09.
  */
 export type ProjectLoc = { loc: number; languages: Record<string, number> };
 
 export const locCountedOn = "2026-12-09";
 
 export const projectLoc: Record<string, ProjectLoc> = {
+  "merchant": { loc: 717240, languages: {"Python": 209064, "TypeScript": 156667, "JavaScript": 128624, "Swift": 90149, "SQL": 82636, "HTML": 36449, "Shell": 7415, "CSS": 4410, "PowerShell": 1826} },
   "persona-pundit": { loc: 29597, languages: {"TypeScript": 26126, "JavaScript": 2253, "CSS": 1202, "HTML": 16} },
   "mattergraph": { loc: 28477, languages: {"TypeScript": 26664, "JavaScript": 859, "Python": 579, "CSS": 375} },
   "lex-orchestrator": { loc: 25020, languages: {"TypeScript": 24707, "CSS": 154, "Python": 138, "JavaScript": 21} },

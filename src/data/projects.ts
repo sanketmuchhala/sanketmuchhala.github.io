@@ -538,13 +538,14 @@ export const building: Project[] = [
     id: "merchant",
     name: "Merchant",
     summary:
-      "Compares ticket prices across resale marketplaces and shows what's playing near you tonight.",
-    category: "web",
+      "An AI ticket agent that tracks and predicts resale prices, then helps you book at the right time and price.",
+    category: "ai",
+    year: 2025,
     domain: "Consumer",
     live: "https://merchantgo.com",
-    stack: ["Web", "iOS"],
+    stack: ["React", "TypeScript", "Node.js", "Python", "Swift", "PostgreSQL"],
     highlight:
-      "Section-level price comparison, price trends, and alerts that check every seller every 15 minutes and notify once when a seat drops below your price.",
+      "Natural-language search compares listings across six major marketplaces, while price-history models forecast when to buy. Includes price-drop alerts, tracked events, iOS, and a human-confirmed checkout agent that stages purchases within your budget.",
   },
   {
     id: "language-lineage",

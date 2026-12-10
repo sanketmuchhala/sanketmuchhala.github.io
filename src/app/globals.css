@@ -79,6 +79,8 @@ html {
 }
 
 body {
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -86,6 +88,12 @@ body {
 
 /* In the base layer so utilities like outline-none can override them. */
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   ::selection {
     background: var(--text-primary);
     color: var(--bg);
@@ -135,31 +143,53 @@ body {
   min-height: 76dvh;
 }
 
+/* Shared gutters stay clear of notches; tablets get a wider reading margin. */
+.page-gutter {
+  padding-inline: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@media (min-width: 768px) {
+  .page-gutter {
+    padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+@media (min-width: 1024px) {
+  .page-gutter {
+    padding-inline: 1.5rem;
+  }
+}
+.experience-page img,
+.experience-page video,
+.experience-page canvas {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 /* One page size for the whole site. On screens with room for it, every
    page body is exactly --page-h tall, so the header, the section title,
    and the footer sit in the same place on every page. It steps down for
-   shorter windows; below 640px wide or 660px tall, pages take their natural
+   shorter windows; below 1024px wide or 660px tall, pages take their natural
    height and scroll. --figure-h is what a page's main figure gets after
    the section title row. */
 :root {
   --figure-h: 24.5rem;
 }
-@media (min-width: 640px) and (min-height: 660px) {
+@media (min-width: 1024px) and (min-height: 660px) {
   :root {
     --page-h: 25rem;
   }
 }
-@media (min-width: 640px) and (min-height: 741px) {
+@media (min-width: 1024px) and (min-height: 741px) {
   :root {
     --page-h: 28rem;
   }
 }
-@media (min-width: 640px) and (min-height: 861px) {
+@media (min-width: 1024px) and (min-height: 861px) {
   :root {
     --page-h: 32.5rem;
   }
 }
-@media (min-width: 640px) and (min-height: 660px) {
+@media (min-width: 1024px) and (min-height: 660px) {
   :root {
     /* Section title row (2.0625rem) plus its gap (1.25rem). */
     --figure-h: calc(var(--page-h) - 3.3125rem);

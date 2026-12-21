@@ -6,12 +6,17 @@ import type { Project } from "@/data/projects";
 import { ProjectIndex } from "./project-index";
 import { ProjectWave } from "./project-wave";
 import { SiteRace } from "./site-race";
+import { SiteRoster } from "./site-roster";
 
 type View = "wave" | "list";
 type Tab = "source" | "sites";
 
-/** Project wave/list, plus the approved public-site activity chart. */
-export function ProjectsView({ sites, items }: { sites?: Project[]; items?: Project[] } = {}) {
+/** Project wave/list, plus the Sites tab: a list with a preview card (or the commit race chart). */
+export function ProjectsView({
+  sites,
+  items,
+  sitesView = "list",
+}: { sites?: Project[]; items?: Project[]; sitesView?: "race" | "list" } = {}) {
   const [view, setView] = useState<View>("wave");
   const [tab, setTab] = useState<Tab>("source");
   const [selectedSite, setSelectedSite] = useState<string>();
@@ -122,7 +127,11 @@ export function ProjectsView({ sites, items }: { sites?: Project[]; items?: Proj
         className="flex min-h-0 flex-1 flex-col"
       >
         {showSites ? (
-          <SiteRace key={selectedSite ?? "sites"} sites={sites!} initialSiteId={selectedSite} />
+          sitesView === "list" ? (
+            <SiteRoster key={selectedSite ?? "sites"} sites={sites!} initialSiteId={selectedSite} />
+          ) : (
+            <SiteRace key={selectedSite ?? "sites"} sites={sites!} initialSiteId={selectedSite} />
+          )
         ) : view === "wave" ? (
           <ProjectWave items={items} />
         ) : (

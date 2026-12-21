@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/site-metadata";
 import { CenteredPage } from "@/components/centered-page";
 import { ProjectsView } from "@/components/projects-view";
-import { projectCategories, projects } from "@/data/projects";
+import { openSourceProjects, projectCategories, projects, sites } from "@/data/projects";
 
 export const metadata: Metadata = pageMetadata(
   "Projects · Sanket Muchhala",
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(
 export default function ProjectsPage() {
   return (
     <CenteredPage>
-      <ProjectsView />
+      <ProjectsView sites={sites} items={openSourceProjects} />
       <ProjectDirectory />
     </CenteredPage>
   );

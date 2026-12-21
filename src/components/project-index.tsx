@@ -14,7 +14,7 @@ type Filter = ProjectCategory | "all";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export function ProjectIndex() {
+export function ProjectIndex({ items = projects }: { items?: Project[] } = {}) {
   const [filter, setFilter] = useState<Filter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -22,7 +22,7 @@ export function ProjectIndex() {
   useEffect(() => {
     function openFromHash() {
       const match = window.location.hash.match(/^#project-(.+)$/);
-      const target = match && projects.find((p) => p.id === match[1]);
+      const target = match && items.find((p) => p.id === match[1]);
       if (!target) return;
       setFilter("all");
       setOpenId(target.id);
@@ -38,10 +38,10 @@ export function ProjectIndex() {
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", openFromHash);
     };
-  }, []);
+  }, [items]);
 
   const visible =
-    filter === "all" ? projects : projects.filter((p) => p.category === filter);
+    filter === "all" ? items : items.filter((p) => p.category === filter);
 
   return (
     <div>
@@ -54,8 +54,8 @@ export function ProjectIndex() {
           const active = filter === cat.id;
           const count =
             cat.id === "all"
-              ? projects.length
-              : projects.filter((p) => p.category === cat.id).length;
+              ? items.length
+              : items.filter((p) => p.category === cat.id).length;
           return (
             <button
               key={cat.id}

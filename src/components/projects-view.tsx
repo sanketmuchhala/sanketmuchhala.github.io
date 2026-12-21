@@ -6,6 +6,7 @@ import type { Project } from "@/data/projects";
 import { ProjectIndex } from "./project-index";
 import { ProjectWave } from "./project-wave";
 import { SiteRace } from "./site-race";
+import { SiteRoster } from "./site-roster";
 
 type View = "wave" | "list";
 type Tab = "sites" | "source";
@@ -15,7 +16,11 @@ type Tab = "sites" | "source";
  * Given `sites`, the title row splits into two tabs: Projects (the wave,
  * over `items`) first, then Sites, the ones live on their own domains.
  */
-export function ProjectsView({ sites, items }: { sites?: Project[]; items?: Project[] } = {}) {
+export function ProjectsView({
+  sites,
+  items,
+  sitesView = "list",
+}: { sites?: Project[]; items?: Project[]; sitesView?: "race" | "list" } = {}) {
   const [view, setView] = useState<View>("wave");
   const [tab, setTab] = useState<Tab>("source");
   const showSites = sites && tab === "sites";
@@ -91,7 +96,7 @@ export function ProjectsView({ sites, items }: { sites?: Project[]; items?: Proj
         </div>
       </div>
       {showSites ? (
-        <SiteRace sites={sites} />
+        sitesView === "list" ? <SiteRoster sites={sites} /> : <SiteRace sites={sites} />
       ) : view === "wave" ? (
         <ProjectWave items={items} />
       ) : (

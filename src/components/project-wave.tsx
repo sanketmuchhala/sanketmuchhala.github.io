@@ -54,47 +54,57 @@ const pctOf = (n: number, total: number) => {
   return v < 1 ? "<1%" : `${Math.round(v)}%`;
 };
 
-/** Oldest first, so the waveform reads as a timeline. Stable within a year. */
-const timeline = projects
-  .map((p, i) => ({ p, i }))
-  .sort((a, b) => (a.p.year ?? 0) - (b.p.year ?? 0) || a.i - b.i)
-  .map(({ p }) => p);
+/** Everything the wave derives from its project list. */
+function waveData(items: Project[]) {
+  /** Oldest first, so the waveform reads as a timeline. Stable within a year. */
+  const timeline = items
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.year ?? 0) - (b.p.year ?? 0) || a.i - b.i)
+    .map(({ p }) => p);
 
-const maxLoc = Math.max(...timeline.map((p) => projectLoc[p.id]?.loc ?? 0));
-const totalLoc = timeline.reduce((s, p) => s + (projectLoc[p.id]?.loc ?? 0), 0);
-const countedCodebases = timeline.filter((p) => projectLoc[p.id]).length;
+  const maxLoc = Math.max(1, ...timeline.map((p) => projectLoc[p.id]?.loc ?? 0));
+  const totalLoc = timeline.reduce((s, p) => s + (projectLoc[p.id]?.loc ?? 0), 0);
+  const countedCodebases = timeline.filter((p) => projectLoc[p.id]).length;
 
-/** Size rank among counted projects, 1 = largest. */
-const sizeRank = new Map(
-  timeline
-    .filter((p) => projectLoc[p.id])
-    .sort((a, b) => projectLoc[b.id].loc - projectLoc[a.id].loc)
-    .map((p, i) => [p.id, i + 1]),
-);
+  /** Size rank among counted projects, 1 = largest. */
+  const sizeRank = new Map(
+    timeline
+      .filter((p) => projectLoc[p.id])
+      .sort((a, b) => projectLoc[b.id].loc - projectLoc[a.id].loc)
+      .map((p, i) => [p.id, i + 1]),
+  );
 
-// Resting waveform, one bar per project. Length follows the square root of
-// lines of code, so a 50-line notebook still shows beside a 30,000-line app.
-const baseline = timeline.map((p) => {
-  const loc = projectLoc[p.id]?.loc ?? 0;
-  return Math.round((0.1 + 0.8 * Math.sqrt(loc / maxLoc)) * 1000) / 1000;
-});
-const BAR_COUNT = baseline.length;
+  // Resting waveform, one bar per project. Length follows the square root of
+  // lines of code, so a 50-line notebook still shows beside a 30,000-line app.
+  const baseline = timeline.map((p) => {
+    const loc = projectLoc[p.id]?.loc ?? 0;
+    return Math.round((0.1 + 0.8 * Math.sqrt(loc / maxLoc)) * 1000) / 1000;
+  });
+  const BAR_COUNT = baseline.length;
 
-/** Where each year starts along the timeline, for dividers and labels. */
-const yearMarks = timeline.reduce<{ year: number; at: number }[]>((marks, p, j) => {
-  if (p.year && p.year !== marks.at(-1)?.year) marks.push({ year: p.year, at: j });
-  return marks;
-}, []);
+  /** Where each year starts along the timeline, for dividers and labels. */
+  const yearMarks = timeline.reduce<{ year: number; at: number }[]>((marks, p, j) => {
+    if (p.year && p.year !== marks.at(-1)?.year) marks.push({ year: p.year, at: j });
+    return marks;
+  }, []);
 
-/** Bars leave for the spine one after another, oldest first. */
-const staggerCss = timeline
-  .map(
-    (_, i) =>
-      `::view-transition-group(wave-bar-${i}),::view-transition-old(wave-bar-${i}),::view-transition-new(wave-bar-${i}){animation-delay:${i * 9}ms}`,
-  )
-  .join("");
+  /** Bars leave for the spine one after another, oldest first. */
+  const staggerCss = timeline
+    .map(
+      (_, i) =>
+        `::view-transition-group(wave-bar-${i}),::view-transition-old(wave-bar-${i}),::view-transition-new(wave-bar-${i}){animation-delay:${i * 9}ms}`,
+    )
+    .join("");
+  return { timeline, maxLoc, totalLoc, countedCodebases, sizeRank, baseline, BAR_COUNT, yearMarks, staggerCss };
+}
+type WaveData = ReturnType<typeof waveData>;
+const defaultWave = waveData(projects);
 
-export function ProjectWave() {
+/** The projects wave. `items` defaults to every project in projects.ts. */
+export function ProjectWave({ items }: { items?: Project[] } = {}) {
+  // The list is fixed for a page's lifetime, so derive it once.
+  const [data] = useState<WaveData>(() => (items ? waveData(items) : defaultWave));
+  const { timeline, totalLoc, countedCodebases, baseline, BAR_COUNT, yearMarks, staggerCss } = data;
   const wrapRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   // The last painted scale and opacity of each bar. Opening the spine moves
@@ -170,7 +180,7 @@ export function ProjectWave() {
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", fromHash);
     };
-  }, []);
+  }, [timeline]);
 
   // Esc steps back (focus view, then pin); arrows switch projects in the focus view.
   useEffect(() => {
@@ -199,7 +209,7 @@ export function ProjectWave() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setFocusAnimated]);
+  }, [setFocusAnimated, BAR_COUNT]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -296,7 +306,7 @@ export function ProjectWave() {
       wrap.removeEventListener("pointerleave", onLeave);
       wrap.removeEventListener("pointercancel", onLeave);
     };
-  }, []);
+  }, [BAR_COUNT, baseline]);
 
   function onRadioKeys(event: KeyboardEvent) {
     const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
@@ -519,6 +529,7 @@ export function ProjectWave() {
             project={project}
             index={active}
             vertical={vertical}
+            data={data}
             onStep={(step) => select(active + step < 0 ? BAR_COUNT - 1 : (active + step) % BAR_COUNT, true)}
             onClose={() => setFocusAnimated(false)}
           />
@@ -588,18 +599,21 @@ function ProjectDetail({
   project,
   index,
   vertical,
+  data,
   onStep,
   onClose,
 }: {
   project: Project;
   index: number;
   vertical: boolean;
+  data: WaveData;
   onStep: (step: 1 | -1) => void;
   onClose: () => void;
 }) {
   const loc = projectLoc[project.id];
   const languages = loc ? Object.entries(loc.languages).sort((a, b) => b[1] - a[1]) : [];
   const category = projectCategories.find((c) => c.id === project.category)?.label;
+  const { sizeRank, BAR_COUNT, countedCodebases, totalLoc } = data;
   const rank = sizeRank.get(project.id);
   const navButton =
     "rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-secondary transition-colors hover:border-secondary hover:text-primary";

@@ -21,6 +21,7 @@ export const projectLoc: Record<string, ProjectLoc> = {
   "raichu": { loc: 23284, languages: {"TypeScript": 17114, "Swift": 4675, "CSS": 937, "Python": 316, "JavaScript": 173, "Shell": 69} },
   "nerdplexity": { loc: 22569, languages: {"TypeScript": 20115, "CSS": 1082, "JavaScript": 913, "SQL": 187, "Python": 171, "Shell": 83, "HTML": 18} },
   "preflight": { loc: 19918, languages: {"Vue": 8948, "Python": 8189, "JavaScript": 2777, "HTML": 4} },
+  "jobsboard": { loc: 19100, languages: {"Python": 13409, "JavaScript": 2723, "TypeScript": 1859, "CSS": 483, "HTML": 407, "SQL": 219} },
   "ai-job-application-agent": { loc: 13082, languages: {"Python": 6910, "JavaScript": 3228, "CSS": 1539, "HTML": 1307, "Shell": 98} },
   "claimsignal": { loc: 10118, languages: {"TypeScript": 4289, "Python": 3418, "JavaScript": 1753, "CSS": 484, "HTML": 174} },
   "claudos": { loc: 9912, languages: {"JavaScript": 7919, "CSS": 1891, "HTML": 102} },

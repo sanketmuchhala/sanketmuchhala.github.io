@@ -36,14 +36,29 @@ export const projects: Project[] = [
     id: "one-router",
     name: "OneRouter",
     summary:
-      "Multi-provider LLM inference router and TUI for latency and cost arbitrage across free and paid models.",
+      "One OpenAI- and Anthropic-compatible endpoint for free and local AI models, with automatic routing and a terminal model explorer.",
     category: "tools",
     year: 2026,
     domain: "Inference",
+    live: "https://one-router.dev",
     repo: "https://github.com/sanketmuchhala/one-router",
     stack: ["TypeScript", "Node.js", "TUI", "npm"],
     highlight:
-      "One OpenAI-compatible endpoint that profiles each request, picks the best healthy provider, and falls back on rate limits. The terminal dashboard tracks P95 latency, RPS, and cost savings live.",
+      "Profiles each request, ranks eligible providers, and falls back on rate limits. The terminal explorer shows provider availability, context limits, tool support, and ranking reasons, with model search and provider filters.",
+  },
+  {
+    id: "jobsboard",
+    name: "jobsboard.dev",
+    summary:
+      "Live tech jobs straight from employers' own ATS boards, for humans, curl, and AI agents. Hourly and free.",
+    category: "tools",
+    year: 2026,
+    domain: "Jobs",
+    live: "https://jobsboard.dev",
+    repo: "https://github.com/sanketmuchhala/jobboard",
+    stack: ["Python", "MCP", "Cloudflare Workers", "Static site"],
+    highlight:
+      "Reads company boards on Greenhouse, Lever, Ashby, and Workday every hour, keeps CS roles with a deterministic classifier, and publishes them as a site, JSON, Atom feeds, and an MCP server. Every Apply link goes to the employer.",
   },
   {
     id: "preflight",
@@ -565,6 +580,12 @@ export const building: Project[] = [
 
 /** Building products plus the full archive index. */
 export const allProjects: Project[] = [...building, ...projects];
+
+/** Projects live on their own domains, shown on the Projects page's Sites tab. */
+export const siteIds = ["language-lineage", "funny-news", "raichu", "kemlang", "one-router", "jobsboard"];
+export const sites: Project[] = siteIds.flatMap((id) => allProjects.find((p) => p.id === id) ?? []);
+/** Everything else, in the Projects tab's wave and list. */
+export const openSourceProjects: Project[] = projects.filter((p) => !siteIds.includes(p.id));
 
 /** Full archive of everything else lives on GitHub. */
 export const projectsArchiveUrl = "https://github.com/sanketmuchhala?tab=repositories";

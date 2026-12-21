@@ -219,6 +219,25 @@ body {
   --wave-rest: #3f3f46;
 }
 
+/* One color per live site on the Sites chart, echoing each site's own look. */
+:root,
+[data-theme="light"] {
+  --site-language-lineage: #257de0;
+  --site-funny-news: #d99a00;
+  --site-raichu: #1a7f37;
+  --site-kemlang: #bf3989;
+  --site-one-router: #8250df;
+  --site-jobsboard: #e8590c;
+}
+[data-theme="dark"] {
+  --site-language-lineage: #4493f8;
+  --site-funny-news: #f2b705;
+  --site-raichu: #3fb950;
+  --site-kemlang: #db61a2;
+  --site-one-router: #a371f7;
+  --site-jobsboard: #f0883e;
+}
+
 /* Market pulse on the homepage: ink up to the crosshair, sage after it;
    gains in sage, losses in terracotta. */
 :root,

@@ -9,7 +9,7 @@ import {
 import { CenteredPage } from "@/components/centered-page";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectsView } from "@/components/projects-view";
-import { projectCategories, projects } from "@/data/projects";
+import { openSourceProjects, projectCategories, projects, sites } from "@/data/projects";
 
 export const metadata: Metadata = pageMetadata(
   "Projects · Sanket Muchhala",
@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata(
 export default function ProjectsPage() {
   return (
     <CenteredPage>
-      <ProjectsView />
+      <ProjectsView sites={sites} items={openSourceProjects} />
       <ProjectDirectory />
       <JsonLd
         data={buildCollectionJsonLd({
